@@ -16,6 +16,8 @@ idf.py -p /dev/ttyUSB0 flash monitor     # Ctrl+] quits; Ctrl+T Ctrl+L toggles l
 
 If you change `sdkconfig.defaults`, delete `sdkconfig` (and `build_*/sdkconfig`) so the new defaults are applied.
 
+If `idf.py` says the project was configured with a different Python (`python` and `python3`), VS Code and the terminal have both used the same build folder. Run `idf.py fullclean` and build again. It deletes only generated files.
+
 ### Build profiles (one command each)
 
 | Profile | Command |
