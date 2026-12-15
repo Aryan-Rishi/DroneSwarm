@@ -1,3 +1,6 @@
+// time_sync.h - Unix time from an NTP server.
+// From Lab5. CW1 changes: it never waits for the server, a late reply still
+// counts, and every correction is logged.
 #ifndef TIME_SYNC_H
 #define TIME_SYNC_H
 
@@ -9,19 +12,18 @@
 extern "C" {
 #endif
 
-// Ask the SNTP time server for the time and wait until this board's clock has
-// been set. Call it after wifi_connect_psk(). The lab time server is
-// "192.168.1.2". Returns ESP_OK, or ESP_ERR_TIMEOUT if no reply arrived within
-// timeout_ms. The clock is then corrected again periodically in the background.
-esp_err_t time_sync_start(const char *server, int timeout_ms);
+// Start asking the server for the time, and return straight away. The node asks
+// again each time Wi-Fi connects, and then every hour. Every reply corrects the
+// clock and is logged as a TIME line.
+// Call once, after wifi_start().
+esp_err_t time_sync_start(const char *server);
 
-// The synchronised time: microseconds since 1 January 1970 (UTC).
-// Meaningful only after time_sync_start() has returned ESP_OK.
+// Microseconds since 1 January 1970 (UTC). Before the first sync after a
+// power-on it counts from 1970 instead, so check time_is_synced() if it matters.
 int64_t time_now_us(void);
 
-// CW1: true once the clock has been set by NTP at least once. Until then
-// time_now_us() is 1970 + time since boot, and the node must not transmit
-// packets (their ts_s/ts_ms would be meaningless).
+// True once the server has set the clock since this boot. Until then the node
+// must not send or publish packets: their timestamps would be wrong.
 bool time_is_synced(void);
 
 #ifdef __cplusplus

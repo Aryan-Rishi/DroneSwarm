@@ -55,6 +55,52 @@ menu "CW1 node"
             Uniform random jitter so that nodes do not stay synchronised and
             collide repeatedly.
 
+    config CW1_NTP_SERVER
+        string "NTP time server"
+        default "192.168.1.2"
+        help
+            The lab time server is 192.168.1.2. On a network with internet access
+            but without the lab server, use pool.ntp.org. The node does not send
+            any LoRa packet until this server has answered.
+
+    config CW1_BROKER_URI
+        string "MQTT broker"
+        depends on !CW1_ATTACK_BUILD
+        default "mqtt://192.168.1.2:1883"
+        help
+            mqtt://host:port. Plain TCP only: TLS and WebSocket are not compiled
+            in. If the broker needs a login, put it in main/secrets.h, not here:
+            this address is logged at boot.
+
+    config CW1_MQTT_TOPIC
+        string "MQTT topic"
+        depends on !CW1_ATTACK_BUILD
+        default "COMP0221/test/team20"
+        help
+            For testing: COMP0221/test/<your group>. The visualisation topic is
+            COMP0221/swarm/0/state. Use it only once the JSON number format has
+            been confirmed with the module lead (CW1_Context G8).
+
+    choice CW1_JSON_NODE_ID
+        prompt "node_id in the JSON message"
+        depends on !CW1_ATTACK_BUILD
+        default CW1_JSON_NODE_ID_HEX
+        help
+            The brief does not say which form the visualiser expects (G8).
+
+        config CW1_JSON_NODE_ID_HEX
+            bool "string of hex digits: \"f024f9ad69f0\""
+        config CW1_JSON_NODE_ID_COLONS
+            bool "string with colons: \"f0:24:f9:ad:69:f0\""
+        config CW1_JSON_NODE_ID_INT
+            bool "integer: 264041598380528"
+    endchoice
+
+    config CW1_JSON_MAC_TAG_INT
+        bool "mac_tag in the JSON message as an integer (default: hex string)"
+        depends on !CW1_ATTACK_BUILD
+        default n
+
     config CW1_ATTACK_BUILD
         bool "Attack firmware build (MQTT compiled out)"
         default n

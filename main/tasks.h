@@ -1,18 +1,16 @@
-// tasks.h - the swarm control and telemetry tasks.
-// (Physics is in physics.c, the radio in radio_task.cpp.)
+// tasks.h - the swarm control task.
+// (Physics is in physics.c, the radio in radio_task.cpp, telemetry in telemetry.c.)
 //
-// These are still STUBS that already have their final shape (priority,
-// core, period or wake-up rule, watchdog, timing monitor), so the timing
-// evidence collected now is representative. Their real bodies arrive in:
-//   swarm_ctrl -> Phase F (leader trajectory, boids + leader attraction)
-//   telemetry  -> Phase D (MQTT JSON to COMP0221/swarm/0/state)
+// Still a STUB, but with its final shape (priority, core, period, watchdog,
+// timing monitor), so the timing evidence collected now is representative. Its
+// real body arrives in Phase F: leader trajectory, boids + leader attraction.
 #pragma once
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-// Start swarm_ctrl and telemetry.
+// Start swarm_ctrl.
 // Call after logger_start() and physics_start().
 void tasks_start(void);
 

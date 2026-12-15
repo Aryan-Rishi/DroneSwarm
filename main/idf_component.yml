@@ -1,3 +1,5 @@
 dependencies:
   # Pinned at 7.3.x: newer RadioLib ships its own EspHal, which clashes with ours (HW-04).
   jgromes/radiolib: "~7.3.0"
+  # MQTT is no longer part of ESP-IDF 6, so it comes from the registry.
+  espressif/mqtt: "~1.1.0"

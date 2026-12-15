@@ -4,7 +4,7 @@ A simulated multirotor drone on a LILYGO LoRa32 v1.6.1 (ESP32 + SX1276). It runs
 
 The spec is `../Coursework/CW1_Context.md` and the phase plan is `../Coursework/CW1_Plan.md`.
 
-**Current state:** Phase A is done (task skeleton and timing harness). Phase B (LoRa link) is done, tested on two boards (`logs/2026-12-15_phaseB_two-board/`). Phase C (packet codec and CMAC) is written and passes its laptop and one-board tests (`logs/2026-12-15_phaseC_one-board/`); its two-board tests will be done together with Phase D's. NTP, MQTT, the replay window, the neighbour table and the swarm logic are still to come.
+**Current state:** Phase A is done (task skeleton and timing harness). Phase B (LoRa link) is done, tested on two boards (`logs/2026-12-15_phaseB_two-board/`). Phase C (packet codec and CMAC) is written and passes its laptop and one-board tests (`logs/2026-12-15_phaseC_one-board/`); its two-board tests will be done together with Phase D's. Phase D (Wi-Fi, NTP, MQTT) is written and passes its laptop tests; its tests on the board are still to be run. The replay window, the neighbour table and the swarm logic are still to come.
 
 ## Build, flash and monitor
 
@@ -14,7 +14,7 @@ idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor     # Ctrl+] quits; Ctrl+T Ctrl+L toggles logging to file
 ```
 
-If you change `sdkconfig.defaults`, delete `sdkconfig` so the new defaults are applied.
+If you change `sdkconfig.defaults`, delete `sdkconfig` (and `build_*/sdkconfig`) so the new defaults are applied.
 
 ### Build profiles (one command each)
 
@@ -32,6 +32,8 @@ All node options are under `idf.py menuconfig` → **CW1 node**:
 - broadcast interval and jitter
 - attack build
 - SUM period
+- NTP server, MQTT broker and topic
+- how `node_id` and `mac_tag` are written in the JSON
 
 ## Secrets
 
@@ -47,6 +49,8 @@ idf.py -p /dev/ttyACM0 flash monitor     # prints: static const uint8_t TEAM_KEY
 
 - Do not save that serial output or take a screenshot of it. Every reset prints a different key, so use one and then flash the node firmware over it.
 - Every board in the team needs the same key.
+- Every build needs `secrets.h` for the Wi-Fi details, including the demo build. A broker login is optional and goes there too.
+- Until the Wi-Fi details are filled in, the node flies but sends nothing, and logs `BOOT wifi=off reason=no_details`.
 - Without `secrets.h`, the default build stops with an error. With the key still all zero, the node runs but keeps its radio off and logs `BOOT radio=off reason=no_key`.
 
 The demo key is the module's published default (Lab10 p.1), selected by `CW1_USE_DEMO_KEY`.
@@ -58,7 +62,7 @@ The demo key is the module's published default (Lab10 p.1), selected by `CW1_USE
 | physics | 24 (highest) | 1 | 50 Hz, `xTaskDelayUntil` | Integrate x/y/z, velocity, yaw | Nothing except its own period |
 | radio_io | 20 | 0 | Woken by RX interrupt or every 50 ms; TX every 8 s + 0–1 s jitter | LoRa TX/RX; neighbour table *(Phase E)* | At most 50 ms |
 | swarm_ctrl | 15 | 1 | 10 Hz | Leader/follower commands *(stub: slow circle)* | Nothing except its period |
-| telemetry | 5 | 0 | 2 Hz | MQTT JSON *(stub: STATE log line)* | Nothing except its period |
+| telemetry | 5 | 0 | 2 Hz | MQTT JSON, and a STATE log line | Its period; at worst the MQTT client's lock, for at most 3 s |
 | logger | 2 | 0 | On demand | The only task that prints | Its queue |
 
 How data passes between tasks:
@@ -118,16 +122,38 @@ How data passes between tasks:
 
 - **Flags:** we send 0 and accept any value, which is shown in the `RX` line.
 - **Not checked yet:** a valid packet that is repeated or old is accepted until Phase E adds the replay window and timestamp check.
-- **Timestamps** count from 1970 plus time since boot until Phase D adds NTP.
+- **Timestamps** come from NTP. Nothing is sent before the first sync.
 - **Self-test:** at every boot, `selftest.c` runs known and broken packets through the same code on the chip, with the demo key. If it fails, the radio stays off.
+
+## Network
+
+The node never waits for the network. Wi-Fi, NTP and MQTT start in the background, and everything else runs whether or not they work.
+
+- **Wi-Fi** (`wifi_psk.c`): reconnects by itself, waiting 1, 2, then 4 s between attempts.
+- **Time** (`time_sync.c`): asks the NTP server each time Wi-Fi connects, and then every hour.
+  - The radio sends nothing until the clock has been set once (`SKIP at=no_time`), and telemetry publishes nothing.
+  - Wi-Fi power saving is off until the reply arrives, because the delay it adds would become clock error.
+- **MQTT** (`telemetry.c`): 2 Hz, QoS 0, client ID `cw1-<node_id>`.
+  - The message has exactly the 15 packet fields, and its `mac_tag` is correct for the values in it.
+  - States are handed to the MQTT client's own task, which does the sending. With no connection they are dropped, not queued.
+  - The node subscribes to nothing.
+- **`seq` in telemetry** is that of the last LoRa broadcast, so it repeats for about 16 messages.
+  - Anyone who can read the broker can turn a message back into a validly tagged packet. With a `seq` already used, replaying it over LoRa gains nothing once receivers have a replay window. With new numbers, it would make them reject our own next broadcasts.
+- **Attack build:** the MQTT code is not compiled in.
+- **MQTT client setting:** the client sends one queued message per loop and then waits for incoming data, by default for 1 s. That is too slow for 2 Hz, so `sdkconfig.defaults` shortens it to 100 ms.
+
+To test with a laptop as the broker, see `test/README.md`.
 
 ## Log format
 
-Every line has the form `<unix_ms> <TAG> key=value ...`. Before NTP sync (Phase D), `unix_ms` counts from 1970 plus time since boot.
+Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sync after a power-on, `unix_ms` counts from 1970; the log tools move those lines onto the real timeline.
 
 | Tag | When | Content |
 |---|---|---|
-| `BOOT` | Start-up | Reset reason, node_id, team_id, frequency, key mode, build flags |
+| `BOOT` | Start-up | Reset reason, node_id, team_id, frequency, key mode, build flags; broker and topic |
+| `WIFI` | Link up or lost, and each failed attempt | `up`, then the address, or the ESP-IDF `reason` (201: network not found; 15 or 204: usually a wrong password) and the wait before the next attempt |
+| `TIME` | Each NTP reply | Server, how far the clock moved (`step_us`), time since boot |
+| `MQTT` | Broker connected, lost or refused | `up`, number of connections since boot; `refused` 4 or 5 means a login problem |
 | `SUM` | Every 1 s per periodic task | See the field list below |
 | `HIST` | Every ~60 s per periodic task | Lateness histogram since boot, in 25 µs bins (the last bin is ≥ 1575 µs) |
 | `SYS` | Every ~60 s | Free heap, minimum free heap, log drops, each task's minimum free stack (bytes) |
@@ -136,10 +162,11 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before NTP sync (Phase 
 | `RADIO` | Radio started or failed | `up`, then the settings and `toa_us`, or where it failed and the RadioLib code |
 | `TX` | Each broadcast, when finished | `seq`, `ok`, airtime charged (`toa_us`) and measured (`air_us`), gap since the last one, credit left |
 | `PKT` | Each broadcast | `seq` and the exact 47 bytes sent, in hex |
-| `SKIP` | Broadcast refused by the airtime budget | Airtime needed and credit available |
+| `SKIP` | Broadcast not sent | Refused by the airtime budget: airtime needed and credit available. Clock not set yet: `at=no_time` |
 | `RX` | Each accepted packet | `from` (node_id), `seq`, `ts`, position, velocity (forward, left, up), heading, flags, RSSI, SNR |
-| `REJ` | Each rejected packet | `reason`: `CRC`, `NOCRC`, `RADIO` (reception), or `LEN`, `VER`, `TAG`, `RANGE`, `TEAM`. For 47-byte packets also the node_id, version and team_id it `claims`, which are not proven |
+| `REJ` | Each rejected packet | `reason`: `CRC`, `NOCRC`, `RADIO` (reception), or `LEN`, `VER`, `TAG`, `RANGE`, `TEAM`. For undamaged 47-byte packets also the node_id, version and team_id it `claims`, which are not proven |
 | `SUM task=radio` | Every 1 s | Counts since boot, measured airtime, duty cycle, credit |
+| `SUM task=mqtt` | Every 1 s | Wi-Fi, NTP and MQTT state; messages handed over (`pub`), skipped while not ready, failed; longest hand-over |
 
 `RX` and `REJ` lines are limited to 5 per second in total; the rest are counted in `hidden`.
 
@@ -155,7 +182,7 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before NTP sync (Phase 
 
 ```
 main/      firmware
-test/      laptop unit tests (airtime budget, packet codec and tag), overlays for the wrong-key and wrong-team runs
+test/      laptop unit tests (airtime budget, packet codec and tag, JSON), build overlays, local broker settings
 tools/     log analysis scripts, Python packet codec, key generator
 logs/      curated run logs (logs/raw/ is git-ignored)
 ```
@@ -166,10 +193,11 @@ logs/      curated run logs (logs/raw/ is git-ignored)
 |---|---|---|
 | `physics.c/.h` | Lab08 Ex1 | C++ guards, config.h priority, period_monitor, watchdog |
 | `EspHal.h` | Lab04 (IDF 6 patched) | `yield()`; correct interrupt handler, installed once |
-| `wifi_psk.c/.h` | Lab05 | no NVS init/erase; tolerate an existing event loop |
-| `time_sync.c/.h` | Lab05 | `time_is_synced()` |
+| `wifi_psk.c/.h` | Lab05 | never waits; back-off; no NVS init/erase; errors returned; details kept out of flash storage and logs |
+| `time_sync.c/.h` | Lab05 | never waits; late replies count; asks again on reconnection; corrections logged |
 | `airtime.c/.h` | Lab04 ex4 token bucket | separate module, time passed in so it can be tested on the laptop |
 | `tools/duty_cycle.py` | Lab04 Ex3 script | agreed settings, new log format, measured against calculated, per minute |
 | `auth.c/.h` | Lab06 Ex2 fragments | last four bytes, key check, CMAC moved to PSA Crypto (`cmac_psa.c`) |
 | `tools/keygen` | Lab06 Ex1 | prints `TEAM_KEY` |
-| `packet`, `selftest`, `radio_task`, `period_monitor`, `logger`, `tasks`, `main.cpp`, `config.h` | new | |
+| `telemetry.c/.h` | new, after Lab05 Ex5 | MAC-based client ID, QoS 0 |
+| `packet`, `packet_json`, `node`, `selftest`, `radio_task`, `period_monitor`, `logger`, `tasks`, `main.cpp`, `config.h` | new | |

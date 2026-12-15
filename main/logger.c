@@ -54,7 +54,7 @@ void log_line(const char *tag, const char *fmt, ...)
 void logger_watch(const char *name, TaskHandle_t task, period_monitor_t *pm)
 {
     int i = atomic_load(&s_nwatch);
-    if (i >= LOG_MAX_WATCH) return;
+    if (!task || i >= LOG_MAX_WATCH) return;
     s_watch[i] = (watch_t){ name, task, pm };
     atomic_store(&s_nwatch, i + 1);   // publish only once the entry is filled in
 }

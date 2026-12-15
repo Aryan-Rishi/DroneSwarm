@@ -37,6 +37,17 @@
 #define BCAST_INTERVAL_MS    CONFIG_CW1_BCAST_INTERVAL_MS
 #define BCAST_JITTER_MS      CONFIG_CW1_BCAST_JITTER_MS
 
+// ---------------------------------------------------------------------------
+// Network. The addresses and topic come from menuconfig; the Wi-Fi details and
+// any broker login come from secrets.h.
+// ---------------------------------------------------------------------------
+#define WIFI_RETRY_MIN_MS    1000    // first wait after losing Wi-Fi; doubles each time ...
+#define WIFI_RETRY_MAX_MS    4000    // ... up to this
+#define MQTT_KEEPALIVE_S     10      // a dead connection is noticed within about 15 s
+#define MQTT_TIMEOUT_MS      3000    // longest one network operation may take
+#define MQTT_RETRY_MS        3000    // wait between attempts to reach the broker
+#define MQTT_OUTBOX_BYTES    4096    // most data waiting to be sent: about 10 messages
+
 #define RADIO_RETRY_MS       5000    // wait between attempts to start a failed radio
 #define RADIO_LOG_PER_S      5       // RX + REJ lines per second; the rest are counted (RT-12)
 

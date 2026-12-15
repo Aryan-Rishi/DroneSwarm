@@ -5,8 +5,11 @@ idf_component_register(
     "period_monitor.c"
     "logger.c"
     "tasks.c"
+    "telemetry.c"
     "airtime.c"
+    "node.c"
     "packet.c"
+    "packet_json.c"
     "auth.c"
     "cmac_psa.c"
     "selftest.c"
@@ -21,6 +24,7 @@ idf_component_register(
     esp_wifi
     esp_netif
     esp_event
+    espressif__mqtt
     nvs_flash
     mbedtls
 )

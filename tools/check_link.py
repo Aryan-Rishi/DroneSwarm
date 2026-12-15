@@ -68,7 +68,7 @@ def main():
             sys.exit(f"{path}: no node log lines found")
         run = runs[-1]
         ids = [l.kv["node_id"] for l in run if l.tag == "BOOT" and "node_id" in l.kv]
-        reasons = [l.kv["reason"] for r in runs for l in r if l.tag == "BOOT" and "reason" in l.kv]
+        reasons = [l.kv["reason"] for r in runs for l in r if l.tag == "BOOT" and "reason" in l.kv and "node_id" in l.kv]
         crashed = [r for r in reasons if r in CRASHES]
         boards[path] = (ids[0] if ids else None, run)
 

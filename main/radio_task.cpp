@@ -14,20 +14,19 @@
 // Every wait is at most RADIO_WAIT_MS, so the watchdog is always fed (RT-06).
 #include "radio_task.h"
 #include <cstdio>
-#include <cstring>
 #include <RadioLib.h>
 #include "EspHal.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_attr.h"
 #include "esp_err.h"
-#include "esp_mac.h"
 #include "esp_random.h"
 #include "esp_task_wdt.h"
 #include "esp_timer.h"
 #include "airtime.h"
 #include "config.h"
 #include "logger.h"
+#include "node.h"
 #include "packet.h"
 #include "physics.h"
 #include "time_sync.h"
@@ -41,7 +40,6 @@ enum radio_state_t { DOWN, RX, TX };
 static TaskHandle_t  s_task;
 static radio_state_t s_state = DOWN;
 static airtime_t     s_budget;
-static uint8_t       s_node_id[6];
 
 // When things are due (esp_timer time)
 static int64_t s_next_init_us;     // DOWN: next attempt to start the radio
@@ -52,11 +50,10 @@ static int64_t s_tx_deadline_us;   // TX: give up waiting for "packet sent"
 static int64_t  s_tx_start_us, s_prev_tx_start_us;
 static uint32_t s_tx_toa_us;
 static uint16_t s_tx_seq;
-static uint16_t s_next_seq;        // Phase E: replaced by the NVS-backed counter
 
 // Counters since boot, for the SUM line
 static struct {
-    uint32_t tx, skip, tx_err, rx, rej, log_hidden;
+    uint32_t tx, skip, no_time, tx_err, rx, rej, log_hidden;
     uint64_t air_us;               // measured time on air
 } s_n;
 
@@ -85,21 +82,10 @@ static void id_to_hex(const uint8_t id[6], char hex[13])
 static bool build_packet(uint8_t buf[PACKET_BYTES])
 {
     phys_state_t s;
+    packet_t p;
     if (!physics_get(&s)) return false;   // physics has not run yet
-
-    packet_t p = {};
-    p.version = PACKET_VERSION;
-    p.flags = 0;
-    p.team_id = TEAM_ID;
-    memcpy(p.node_id, s_node_id, sizeof(p.node_id));
-    p.seq = s_tx_seq = s_next_seq++;
-    int64_t ms = time_now_us() / 1000;    // until NTP (Phase D): 1970 + time since boot
-    p.ts_s = ms / 1000;
-    p.ts_ms = ms % 1000;
-    for (int i = 0; i < 3; i++) p.pos_mm[i] = s.pos[i];   // physics keeps it in 0..100000
-    velocity_to_local(s.vel, s.heading, p.vel_mms);
-    p.heading_cd = s.heading;
-    return pack_state(&p, buf);
+    s_tx_seq = node_next_seq();
+    return node_packet(&s, s_tx_seq, &p, buf);
 }
 
 // The exact bytes sent, so that a receiver's decoding can be checked against
@@ -199,8 +185,9 @@ static void receive_packet(int64_t now)
     if (reason) {
         s_n.rej++;
         if (!may_log_packet(now)) return;
-        if (len == PACKET_BYTES) {
-            // Only what the packet claims: anyone could have written these bytes
+        if (err == RADIOLIB_ERR_NONE && len == PACKET_BYTES) {
+            // Only what the packet claims: anyone could have written these bytes.
+            // After a CRC error they are damaged, and identify no one.
             id_to_hex(buf + PACKET_OFS_NODE, from);
             log_line("REJ", "reason=%s len=%u rssi=%.1f snr=%.1f claims=%s ver=%u team=%u",
                      reason, (unsigned)len, (double)rssi, (double)snr, from,
@@ -235,6 +222,13 @@ static int64_t bcast_delay_us()
 static void start_broadcast(int64_t now)
 {
     s_next_bcast_us = now + bcast_delay_us();
+
+    // Without NTP the packet would say 1970, and receivers may check its age (G3)
+    if (!time_is_synced()) {
+        s_n.no_time++;
+        log_line("SKIP", "at=no_time");
+        return;
+    }
 
     // The budget decides first. A skipped broadcast is not sent late: by the
     // next slot there is a newer state to send instead.
@@ -296,10 +290,10 @@ static void end_broadcast(int64_t end_us, bool ok)
 
 static void log_summary(int64_t now)
 {
-    log_line("SUM", "task=radio up=%d tx=%lu skip=%lu tx_err=%lu rx=%lu rej=%lu hidden=%lu "
+    log_line("SUM", "task=radio up=%d tx=%lu skip=%lu no_time=%lu tx_err=%lu rx=%lu rej=%lu hidden=%lu "
              "air_ms=%llu duty_pct=%.3f credit_ms=%.0f",
              s_state != DOWN, (unsigned long)s_n.tx, (unsigned long)s_n.skip,
-             (unsigned long)s_n.tx_err, (unsigned long)s_n.rx, (unsigned long)s_n.rej,
+             (unsigned long)s_n.no_time, (unsigned long)s_n.tx_err, (unsigned long)s_n.rx, (unsigned long)s_n.rej,
              (unsigned long)s_n.log_hidden, (unsigned long long)(s_n.air_us / 1000),
              100.0 * (double)s_n.air_us / (double)now, airtime_credit_us(&s_budget, now) / 1000);
 }
@@ -322,7 +316,6 @@ static void radio_io_task(void *arg)
 {
     ESP_ERROR_CHECK(esp_task_wdt_add(NULL));
     s_task = xTaskGetCurrentTaskHandle();
-    ESP_ERROR_CHECK(esp_read_mac(s_node_id, ESP_MAC_WIFI_STA));
 
     int64_t now = esp_timer_get_time();
     int64_t next_sum_us = now + CONFIG_CW1_SUM_PERIOD_MS * 1000LL;

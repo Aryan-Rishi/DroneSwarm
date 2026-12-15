@@ -4,3 +4,6 @@
 CONFIG_CW1_LORA_FREQ_868_5=y
 CONFIG_CW1_USE_DEMO_KEY=y
 CONFIG_CW1_TEAM_ID=0
+# The visualiser's topic (MQ-02). Confirm the JSON number format (G8) and the
+# broker address on Moodle before the day, and set them here if they differ.
+CONFIG_CW1_MQTT_TOPIC="COMP0221/swarm/0/state"

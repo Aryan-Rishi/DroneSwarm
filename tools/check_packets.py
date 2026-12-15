@@ -86,9 +86,10 @@ def check_board(b, key):
                                        f"({'demo' if demo else 'team'} key)")
         else:
             print("  info  tags not checked: no team key in main/secrets.h")
-    why = collections.Counter((r["reason"], r.get("claims", "?")) for r in b.rej)
+    # Damaged packets identify no one, even if an older log shows what they claim
+    why = collections.Counter((r["reason"], None if r["reason"] in NOISE else r.get("claims")) for r in b.rej)
     for (reason, claims), n in why.most_common():
-        print(f"  info  rejected {n} x {reason}, claiming to be from {claims}")
+        print(f"  info  rejected {n} x {reason}" + (f", claiming to be from {claims}" if claims else ""))
 
 
 def check_decoding(rx, tx):

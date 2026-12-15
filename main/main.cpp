@@ -7,7 +7,7 @@
 //   physics      24   1    50 Hz            integrate kinematics (never waits)
 //   radio_io     20   0    event / 50 ms    LoRa TX/RX; neighbour table   [Phase E]
 //   swarm_ctrl   15   1    10 Hz            leader / follower commands    [Phase F]
-//   telemetry     5   0    2 Hz             MQTT JSON                     [Phase D]
+//   telemetry     5   0    2 Hz             MQTT JSON
 //   logger        2   0    on demand        the only task that prints
 //
 // Data paths (all non-blocking for the sender):
@@ -19,25 +19,39 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_idf_version.h"
-#include "esp_mac.h"
 #include "esp_system.h"
 #include "nvs_flash.h"
 #include "auth.h"
 #include "config.h"
 #include "logger.h"
+#include "node.h"
 #include "physics.h"
 #include "radio_task.h"
 #include "selftest.h"
 #include "tasks.h"
+#include "telemetry.h"
+#include "time_sync.h"
+#include "wifi_psk.h"
 
-// The packet key. The demo build uses the published key and needs no secrets.h.
-#if CONFIG_CW1_USE_DEMO_KEY
-#define NODE_KEY DEMO_KEY
-#elif __has_include("secrets.h")
+// Wi-Fi details, broker login (if any) and team key. Every build needs the file:
+// the demo build has its own key, but still needs Wi-Fi.
+#if __has_include("secrets.h")
 #include "secrets.h"
-#define NODE_KEY TEAM_KEY
 #else
 #error "No main/secrets.h. Copy main/secrets.example.h to main/secrets.h and fill it in (README, Secrets)."
+#endif
+
+#if CONFIG_CW1_USE_DEMO_KEY
+#define NODE_KEY DEMO_KEY
+#else
+#define NODE_KEY TEAM_KEY
+#endif
+
+#ifndef MQTT_USERNAME
+#define MQTT_USERNAME NULL
+#endif
+#ifndef MQTT_PASSWORD
+#define MQTT_PASSWORD NULL
 #endif
 
 static const char *reset_reason_str(esp_reset_reason_t r)
@@ -58,7 +72,7 @@ static const char *reset_reason_str(esp_reset_reason_t r)
 }
 
 // NVS is initialised exactly once, here, before anything that uses it
-// (Wi-Fi in Phase D, the sequence-number store in Phase E). Erasing is a last
+// (Wi-Fi, and the sequence-number store in Phase E). Erasing is a last
 // resort: it loses the stored seq reservation, so it is logged loudly.
 static bool nvs_init_once()
 {
@@ -83,12 +97,10 @@ extern "C" void app_main(void)
     // 3. Logging, so everything after this is timestamped and non-blocking
     logger_start();
 
-    uint8_t mac[6];
-    esp_read_mac(mac, ESP_MAC_WIFI_STA);   // node_id source (G7: to be agreed)
-    log_line("BOOT", "reason=%s nvs_erased=%d idf=%s node_id=%02x%02x%02x%02x%02x%02x "
+    node_init();
+    log_line("BOOT", "reason=%s nvs_erased=%d idf=%s node_id=%s "
              "team_id=%d freq_mhz=%.1f demo_key=%d attack_build=%d bcast_ms=%d+0..%d tick_hz=%d",
-             reset_reason_str(reason), nvs_erased, esp_get_idf_version(),
-             mac[0], mac[1], mac[2], mac[3], mac[4], mac[5],
+             reset_reason_str(reason), nvs_erased, esp_get_idf_version(), node_id_hex(),
              TEAM_ID, (double)LORA_FREQ_MHZ,
 #if CONFIG_CW1_USE_DEMO_KEY
              1,
@@ -102,26 +114,44 @@ extern "C" void app_main(void)
 #endif
              BCAST_INTERVAL_MS, BCAST_JITTER_MS, (int)configTICK_RATE_HZ);
 
-    // Phase D goes here: Wi-Fi connect, then NTP (time_sync_start), so that
-    // log timestamps and packet ts_s/ts_ms are real Unix time.
+    // 4. Network: started, not waited for. The node flies with or without it, but
+    // sends nothing until NTP has set the clock. It starts before physics because
+    // the very first Wi-Fi start writes calibration data to flash, which stops
+    // both cores for a moment.
+    esp_err_t err = wifi_start(WIFI_SSID, WIFI_PASSWORD);
+    if (err == ESP_OK) err = time_sync_start(CONFIG_CW1_NTP_SERVER);
+    bool net_ok = err == ESP_OK;
+    if (err == ESP_ERR_INVALID_ARG) {
+        log_line("BOOT", "wifi=off reason=no_details fix=fill_in_WIFI_SSID_in_main/secrets.h");
+    } else if (!net_ok) {
+        log_line("BOOT", "wifi=off reason=%s", esp_err_to_name(err));
+    }
+#if !CONFIG_CW1_ATTACK_BUILD
+    log_line("BOOT", "broker=%s topic=%s", CONFIG_CW1_BROKER_URI, CONFIG_CW1_MQTT_TOPIC);
+#endif
 
-    // 4. Physics first: everything else reads its state
+    // 5. Physics, before the tasks that read its state
     phys_t start = {};
     start.pos[0] = start.pos[1] = start.pos[2] = PHYS_CUBE_MM / 2;   // centre of the cube
     start.heading = 0;                                                // facing +x
     physics_start(&start);
     logger_watch("physics", physics_task_handle(), physics_monitor());
 
-    // 5. The other tasks. Without working tags or a key the radio stays off: the
+    // 6. The other tasks. Without working tags or a key the radio stays off: the
     // node must not send packets that no one can check, or trust ones it cannot.
+    bool key_ok = false;
     if (!selftest_run()) {
         log_line("BOOT", "radio=off reason=selftest_failed");
     } else if (!auth_init(NODE_KEY)) {
         log_line("BOOT", "radio=off reason=no_key fix=fill_in_TEAM_KEY_in_main/secrets.h");
     } else {
+        key_ok = true;
         radio_start();
     }
     tasks_start();
+    telemetry_start(net_ok && key_ok, MQTT_USERNAME, MQTT_PASSWORD);
+    logger_watch("sys_evt", xTaskGetHandle("sys_evt"), NULL);   // these two log or
+    logger_watch("tcpip", xTaskGetHandle("tiT"), NULL);         // call our code too
 
     log_line("BOOT", "tasks_started=1 free_heap=%lu", (unsigned long)esp_get_free_heap_size());
     // app_main returns; its task is deleted. Nothing else runs here.

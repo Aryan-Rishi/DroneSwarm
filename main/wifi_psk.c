@@ -1,105 +1,93 @@
+// wifi_psk.c - see wifi_psk.h
+#include "wifi_psk.h"
+#include <stdatomic.h>
 #include <string.h>
-#include "freertos/FreeRTOS.h"
-#include "freertos/event_groups.h"
+#include "esp_check.h"
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_netif.h"
+#include "esp_timer.h"
 #include "esp_wifi.h"
-#include "lwip/inet.h"
-#include "wifi_psk.h"
+#include "config.h"
+#include "logger.h"
 
 static const char *TAG = "wifi_psk";
-static EventGroupHandle_t s_ev;
-#define WIFI_CONNECTED_BIT BIT0
+static atomic_bool s_connected;
+static esp_timer_handle_t s_retry_timer;
+static int s_retry_ms = WIFI_RETRY_MIN_MS;   // only the event task uses it
 
-static volatile bool s_connected = false;
-static volatile bool s_auto_reconnect = true;
+// Try again in a while, waiting longer each time up to a limit. Each attempt
+// scans for the network, which costs energy and air time on the Wi-Fi channel.
+static void retry_later(void)
+{
+    esp_timer_start_once(s_retry_timer, s_retry_ms * 1000LL);   // no effect if already running
+}
 
-static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, void *data)
+static void on_retry_timer(void *arg)
+{
+    if (atomic_load(&s_connected)) return;
+    // If the attempt starts, its result arrives as an event. If it cannot even
+    // start there is no event, so the next attempt has to be arranged here.
+    if (esp_wifi_connect() != ESP_OK) retry_later();
+}
+
+static void on_event(void *arg, esp_event_base_t base, int32_t id, void *data)
 {
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) {
-        esp_wifi_connect();
+        if (esp_wifi_connect() != ESP_OK) retry_later();
     } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
-        s_connected = false;
-        xEventGroupClearBits(s_ev, WIFI_CONNECTED_BIT);
-        if (s_auto_reconnect) {
-            ESP_LOGW(TAG, "Disconnected, retrying...");
-            esp_wifi_connect();
-        } else {
-            ESP_LOGW(TAG, "Disconnected, auto-reconnect is off");
-        }
+        // Also the result of an attempt that failed
+        const wifi_event_sta_disconnected_t *e = data;
+        atomic_store(&s_connected, false);
+        log_line("WIFI", "up=0 reason=%d retry_ms=%d", e->reason, s_retry_ms);
+        retry_later();
+        s_retry_ms = s_retry_ms * 2 < WIFI_RETRY_MAX_MS ? s_retry_ms * 2 : WIFI_RETRY_MAX_MS;
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
-        const ip_event_got_ip_t *e = (const ip_event_got_ip_t *)data;
-        ESP_LOGI(TAG, "Got IP: " IPSTR, IP2STR(&e->ip_info.ip));
-        s_connected = true;
-        xEventGroupSetBits(s_ev, WIFI_CONNECTED_BIT);
+        const ip_event_got_ip_t *e = data;
+        atomic_store(&s_connected, true);
+        s_retry_ms = WIFI_RETRY_MIN_MS;
+        log_line("WIFI", "up=1 ip=" IPSTR, IP2STR(&e->ip_info.ip));
     }
 }
 
-esp_err_t wifi_connect_psk(const char *ssid,
-                           const char *password,
-                           int wait_ip_timeout_ms)
+esp_err_t wifi_start(const char *ssid, const char *password)
 {
-    if (!ssid || !password) return ESP_ERR_INVALID_ARG;
+    if (!ssid || !password || ssid[0] == '\0' || ssid[0] == '<') return ESP_ERR_INVALID_ARG;
 
-    // CW1: NVS is initialised ONCE in app_main (nvs_init_once), before this is
-    // called. The Lab5 version initialised (and could ERASE) NVS here, which
-    // would wipe the stored sequence-number reservation (Phase E).
+    // The driver's own messages include the network name
+    esp_log_level_set("wifi", ESP_LOG_WARN);
 
-    // Netif and default loop. CW1: tolerate a loop that already exists, so
-    // other modules (MQTT) can also make sure it is there.
-    ESP_ERROR_CHECK(esp_netif_init());
-    esp_err_t ret = esp_event_loop_create_default();
-    if (ret != ESP_OK && ret != ESP_ERR_INVALID_STATE) {
-        ESP_ERROR_CHECK(ret);
-    }
+    ESP_RETURN_ON_ERROR(esp_netif_init(), TAG, "netif");
+    esp_err_t err = esp_event_loop_create_default();
+    if (err != ESP_ERR_INVALID_STATE) ESP_RETURN_ON_ERROR(err, TAG, "event loop");   // may exist already
     esp_netif_create_default_wifi_sta();
 
-    // Wi-Fi init
-    wifi_init_config_t wcfg = WIFI_INIT_CONFIG_DEFAULT();
-    ESP_ERROR_CHECK(esp_wifi_init(&wcfg));
-    // Power save is left at the ESP-IDF default, WIFI_PS_MIN_MODEM.
-    // Exercise 2 changes it with esp_wifi_set_ps() after connecting.
+    wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_RETURN_ON_ERROR(esp_wifi_init(&init), TAG, "init");
+    // Keep the name and password out of flash storage: they are already in the
+    // firmware, and flash writes briefly stop both cores.
+    ESP_RETURN_ON_ERROR(esp_wifi_set_storage(WIFI_STORAGE_RAM), TAG, "storage");
 
-    // Create the event group before any event can try to use it
-    s_ev = xEventGroupCreate();
+    const esp_timer_create_args_t timer = { .callback = on_retry_timer, .name = "wifi_retry" };
+    ESP_RETURN_ON_ERROR(esp_timer_create(&timer, &s_retry_timer), TAG, "timer");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, on_event, NULL),
+                        TAG, "wifi events");
+    ESP_RETURN_ON_ERROR(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, on_event, NULL),
+                        TAG, "ip events");
 
-    // Events
-    ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &wifi_event_handler, NULL));
-    ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &wifi_event_handler, NULL));
-
-    // WPA2-PSK station config
-    wifi_config_t cfg = {0};
-    // Safe bounded copies
-    strncpy((char *)cfg.sta.ssid,     ssid,     sizeof(cfg.sta.ssid));
+    wifi_config_t cfg = { 0 };
+    // Bounded copies. A name or password that fills its field has no final zero,
+    // which the driver accepts.
+    strncpy((char *)cfg.sta.ssid, ssid, sizeof(cfg.sta.ssid));
     strncpy((char *)cfg.sta.password, password, sizeof(cfg.sta.password));
     cfg.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
 
-    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
-    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &cfg));
-    ESP_ERROR_CHECK(esp_wifi_start());
-
-    // Wait for an IP address
-    EventBits_t bits = xEventGroupWaitBits(
-        s_ev, WIFI_CONNECTED_BIT, pdFALSE, pdFALSE,
-        pdMS_TO_TICKS(wait_ip_timeout_ms > 0 ? wait_ip_timeout_ms : 30000));
-
-    if (!(bits & WIFI_CONNECTED_BIT)) {
-        ESP_LOGE(TAG, "Timed out waiting for IP");
-        return ESP_ERR_TIMEOUT;
-    }
-    return ESP_OK;
+    ESP_RETURN_ON_ERROR(esp_wifi_set_mode(WIFI_MODE_STA), TAG, "mode");
+    ESP_RETURN_ON_ERROR(esp_wifi_set_config(WIFI_IF_STA, &cfg), TAG, "config");
+    return esp_wifi_start();   // WIFI_EVENT_STA_START follows, and starts the first attempt
 }
 
 bool wifi_is_connected(void)
 {
-    return s_connected;
-}
-
-void wifi_set_auto_reconnect(bool enable)
-{
-    s_auto_reconnect = enable;
-    if (enable && !s_connected) {
-        esp_wifi_connect();   // bring the link back now, not at the next event
-    }
+    return atomic_load(&s_connected);
 }

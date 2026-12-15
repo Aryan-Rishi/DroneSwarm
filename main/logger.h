@@ -2,7 +2,7 @@
 //
 // Every line is  "<unix_ms> <TAG> key=value ..."  (the Lab09 Ex1 format), so
 // logs from different boards can be merged and compared on one timeline once
-// NTP is running (Phase D). Before NTP sync, unix_ms counts from 1970 + boot.
+// NTP has set the clock (the TIME line). Before that, unix_ms counts from 1970.
 //
 // Callers format into a fixed-size message and hand it to the logger task with
 // a ZERO timeout: if the queue is full the line is dropped and counted, never
@@ -39,7 +39,7 @@ void logger_watch(const char *name, TaskHandle_t task, period_monitor_t *pm);
 // Lines dropped because the queue was full, since boot.
 uint32_t logger_drops(void);
 
-// Wall-clock time used in log lines (NTP-synchronised once Phase D is done).
+// Wall-clock time used in log lines.
 int64_t log_time_ms(void);
 
 #ifdef __cplusplus
