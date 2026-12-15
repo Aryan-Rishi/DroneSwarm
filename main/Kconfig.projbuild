@@ -1,0 +1,76 @@
+menu "CW1 node"
+
+    config CW1_TEAM_ID
+        int "team_id (testing: >= 20, unique to your group; demo: 0-19 as assigned)"
+        range 0 255
+        default 20
+        help
+            team_id byte in every packet. Values 0-19 are reserved for the Week 10
+            demonstration and are assigned by the demonstrator (Lab10 p.1).
+            When testing, use a value >= 20 that is unique to your group.
+
+    choice CW1_LORA_FREQ
+        prompt "LoRa channel"
+        default CW1_LORA_FREQ_868_3
+        help
+            Testing: 868.1 or 868.3 MHz. Demo day ONLY: 868.5 MHz (Lab10 p.1).
+
+        config CW1_LORA_FREQ_868_1
+            bool "868.1 MHz (testing)"
+        config CW1_LORA_FREQ_868_3
+            bool "868.3 MHz (testing)"
+        config CW1_LORA_FREQ_868_5
+            bool "868.5 MHz (DEMO DAY ONLY)"
+    endchoice
+
+    config CW1_LORA_FREQ_KHZ
+        int
+        default 868100 if CW1_LORA_FREQ_868_1
+        default 868300 if CW1_LORA_FREQ_868_3
+        default 868500 if CW1_LORA_FREQ_868_5
+
+    config CW1_USE_DEMO_KEY
+        bool "Use the module's published demo key instead of the team key"
+        default n
+        help
+            Demo day uses the default key 000102...0f (Lab10 p.1), which the
+            visualiser expects. Testing uses the team key from secrets.h.
+
+    config CW1_BCAST_INTERVAL_MS
+        int "LoRa state broadcast interval (ms)"
+        range 4700 60000
+        default 8000
+        help
+            A 47-byte packet at SF7/250 kHz/CR4-5 is ~46.2 ms on air, so 1 % duty
+            cycle allows at most one every ~4.62 s. 8 s gives ~0.58 % average,
+            leaving headroom for test traffic.
+
+    config CW1_BCAST_JITTER_MS
+        int "Random extra delay added to each broadcast (0..N ms)"
+        range 0 5000
+        default 1000
+        help
+            Uniform random jitter so that nodes do not stay synchronised and
+            collide repeatedly.
+
+    config CW1_ATTACK_BUILD
+        bool "Attack firmware build (MQTT compiled out)"
+        default n
+        help
+            Attack firmware must never publish to the broker (Brief p.5,
+            Lab10 p.1). When set, the MQTT client is not compiled in at all.
+
+    config CW1_STRESS_TEST
+        bool "Timing stress test: add CPU and serial load tasks"
+        default n
+        help
+            Adds low-priority tasks that busy-loop and print heavily on both
+            cores, to show that the physics task still meets its 20 ms period
+            under load (Lab08 Ex1 test 4, RP-02 evidence).
+
+    config CW1_SUM_PERIOD_MS
+        int "Period of SUM timing lines (ms)"
+        range 200 10000
+        default 1000
+
+endmenu

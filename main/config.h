@@ -1,0 +1,84 @@
+// config.h - every tunable constant of the CW1 node in one place.
+//
+// Build-time choices that change between testing and demo day (team_id,
+// channel, key, broadcast interval) come from menuconfig (Kconfig.projbuild),
+// so switching to demo settings is one `idf.py menuconfig` (or -D) and rebuild.
+#pragma once
+
+#include <assert.h>   // static_assert in both C and C++
+#include "sdkconfig.h"
+#include "freertos/FreeRTOS.h"
+
+// ---------------------------------------------------------------------------
+// Radio: the class-agreed settings (CW1_Context §3.1). Do not change these
+// alone: every node in the class must match.
+// ---------------------------------------------------------------------------
+#define LORA_FREQ_MHZ        (CONFIG_CW1_LORA_FREQ_KHZ / 1000.0f)
+#define LORA_BW_KHZ          250.0f
+#define LORA_SF              7
+#define LORA_CR              5          // RadioLib denominator: 5 means 4/5
+#define LORA_POWER_DBM       5          // legal limit is 14 dBm (25 mW e.r.p.)
+#define LORA_SYNC_WORD       0x12
+#define LORA_PREAMBLE        8
+#define LORA_CRC_ON          1
+#define LORA_GAIN            0          // 0 = automatic gain control
+#define LORA_PACKET_BYTES    47         // the agreed state packet
+
+// LILYGO LoRa32 v1.6.1 pins (from Lab4 ex4.cpp)
+#define PIN_SPI_SCK          5
+#define PIN_SPI_MISO         19
+#define PIN_SPI_MOSI         27
+#define PIN_LORA_CS          18
+#define PIN_LORA_RST         23
+#define PIN_LORA_DIO0        26
+#define PIN_LORA_DIO1        33
+
+#define TEAM_ID              CONFIG_CW1_TEAM_ID
+#define BCAST_INTERVAL_MS    CONFIG_CW1_BCAST_INTERVAL_MS
+#define BCAST_JITTER_MS      CONFIG_CW1_BCAST_JITTER_MS
+
+// ---------------------------------------------------------------------------
+// Tasks (RT-01: at least 4, distinct roles and priorities).
+//
+// configMAX_PRIORITIES is 25 on ESP-IDF, so 24 is the highest. ESP-IDF's own
+// tasks that matter: Wi-Fi (23, core 0), esp_timer (22, core 0),
+// lwIP tcpip (18), event loop (20). Physics is pinned to core 1 so the Wi-Fi
+// stack on core 0 can never pre-empt it.
+// ---------------------------------------------------------------------------
+//                       priority                    core  stack  period
+#define PHYS_PRIO        (configMAX_PRIORITIES - 1)   // 24
+#define PHYS_CORE        1
+#define PHYS_STACK       4096
+// PHYS_PERIOD_MS (20) is defined in physics.h
+
+#define RADIO_PRIO       20
+#define RADIO_CORE       0
+#define RADIO_STACK      6144
+#define RADIO_WAIT_MS    50          // longest the radio task ever blocks at once
+
+#define CTRL_PRIO        15
+#define CTRL_CORE        1
+#define CTRL_STACK       6144
+#define CTRL_PERIOD_MS   100         // 10 Hz: see README "Task rates"
+
+#define TELEM_PRIO       5
+#define TELEM_CORE       0
+#define TELEM_STACK      6144
+#define TELEM_PERIOD_MS  500         // 2 Hz (Brief p.4, agreed)
+
+#define LOGGER_PRIO      2
+#define LOGGER_CORE      0
+#define LOGGER_STACK     4096
+
+#define STRESS_PRIO      1           // below everything we care about
+
+// The tick must divide every period exactly, or xTaskDelayUntil rounds.
+static_assert((20 * configTICK_RATE_HZ) % 1000 == 0, "physics period must be whole ticks");
+static_assert((CTRL_PERIOD_MS * configTICK_RATE_HZ) % 1000 == 0, "ctrl period must be whole ticks");
+static_assert((TELEM_PERIOD_MS * configTICK_RATE_HZ) % 1000 == 0, "telemetry period must be whole ticks");
+static_assert(configTICK_RATE_HZ == 1000, "sdkconfig.defaults sets CONFIG_FREERTOS_HZ=1000; delete sdkconfig to re-apply");
+
+// Legality checks (HW-07, HW-13)
+static_assert(LORA_POWER_DBM >= 2 && LORA_POWER_DBM <= 14, "power must be 2..14 dBm");
+static_assert(CONFIG_CW1_LORA_FREQ_KHZ == 868100 || CONFIG_CW1_LORA_FREQ_KHZ == 868300 ||
+               CONFIG_CW1_LORA_FREQ_KHZ == 868500, "agreed channels only");

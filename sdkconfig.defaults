@@ -1,0 +1,31 @@
+# Defaults applied when sdkconfig is first generated (delete sdkconfig to re-apply).
+CONFIG_IDF_TARGET="esp32"
+
+# 1 kHz tick: a 20 ms physics period is 20 ticks, not 2, and pdMS_TO_TICKS()
+# of short delays no longer rounds to 0. (The labs ran at 100 Hz.)
+CONFIG_FREERTOS_HZ=1000
+
+# Task watchdog: 5 s, and a stalled subscribed task PANICS (then reboots),
+# so a hung node restores itself well inside the 15 min rule (SEC-13, SEC-17).
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=y
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=y
+
+# After a panic, reboot instead of halting in the debugger stub.
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+
+# AES-CMAC for the packet tag (Phase C). Enabled now so nothing changes later.
+CONFIG_MBEDTLS_CMAC_C=y
+
+# app_main does set-up only, but Wi-Fi/NVS init in Phase D needs some stack.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=4096
+
+# The LILYGO LoRa32 v1.6.1 has 4 MB flash.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# Console at 115200 baud ≈ 11 kB/s. Our steady output is < 1 kB/s; the logger
+# counts any drops in its SUM line, so raise this only if drops appear.
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200

@@ -1,0 +1,6 @@
+# Overlay: Week 10 demo day ONLY (Lab10 p.1). Set CW1_TEAM_ID to the value the
+# demonstrator assigns (0-19) before building.
+# Build:  idf.py -B build_demo -D SDKCONFIG=build_demo/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.demo" build
+CONFIG_CW1_LORA_FREQ_868_5=y
+CONFIG_CW1_USE_DEMO_KEY=y
+CONFIG_CW1_TEAM_ID=0
