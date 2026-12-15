@@ -15,7 +15,7 @@ extern "C" {
 // auth_init(), which has the key.
 void radio_start(void);
 
-// Copy the neighbour table, as it was after the last change. *out is about 2 kB:
+// Copy the neighbour table, as it was after the last change. *out is 1.4 kB:
 // make it static, not a local variable. Returns false, leaving *out alone, if
 // the radio was never started or the copy is busy (for at most NB_COPY_WAIT_MS).
 bool radio_get_neighbours(neighbours_t *out);

@@ -65,7 +65,7 @@ The demo key is the module's published default (Lab10 p.1), selected by `CW1_USE
 |---|---|---|---|---|---|
 | physics | 24 (highest) | 1 | 50 Hz, `xTaskDelayUntil` | Integrate x/y/z, velocity, yaw | Nothing except its own period |
 | radio_io | 20 | 0 | Woken by RX interrupt or every 50 ms; TX every 8 s + 0–1 s jitter | LoRa TX/RX; neighbour table and leader | At most 50 ms, plus 5 ms for the table's mutex |
-| swarm_ctrl | 15 | 1 | 10 Hz | Leader/follower commands *(stub: slow circle)* | Nothing except its period |
+| swarm_ctrl | 15 | 1 | 10 Hz | Leader/follower commands *(stub: slow circle)* | Its period, plus at most 5 ms for the table's mutex |
 | telemetry | 5 | 0 | 2 Hz | MQTT JSON, and a STATE log line | Its period; at worst the MQTT client's lock, for at most 3 s |
 | logger | 2 | 0 | On demand | The only task that prints | Its queue |
 
@@ -79,7 +79,7 @@ How data passes between tasks:
   - physics reads them with `xQueuePeek(..., 0)` and keeps the last command if nothing new has arrived.
 - **Neighbour table:**
   - only radio_io changes it, and after each change it updates a shared copy;
-  - swarm_ctrl takes its own copy with `radio_get_neighbours()`. The mutex is held only while copying about 2 kB, and both sides give up after 5 ms.
+  - swarm_ctrl takes its own copy with `radio_get_neighbours()`. The mutex is held only while copying 1.4 kB, and both sides give up after 5 ms.
 - **Log lines:**
   - senders use `xQueueSend(..., 0)`;
   - when the queue is full, the line is dropped and counted.
@@ -88,6 +88,7 @@ How data passes between tasks:
 - It holds no mutexes and never prints.
 - Its queue operations all have a zero timeout.
 - It has the highest priority, on the core that does not run Wi-Fi.
+- The one thing that can hold it up is a flash write, which stops both cores: one about every 64 broadcasts (see Freshness).
 
 ### Task rates (justification to expand in the report)
 
@@ -183,7 +184,7 @@ The node never waits for the network. Wi-Fi, NTP and MQTT start in the backgroun
   - States are handed to the MQTT client's own task, which does the sending. With no connection they are dropped, not queued.
   - The node subscribes to nothing.
 - **`seq` in telemetry** is that of the last LoRa broadcast, so it repeats for about 16 messages.
-  - Anyone who can read the broker can turn a message back into a validly tagged packet. With a `seq` already used, replaying it over LoRa gains nothing once receivers have a replay window. With new numbers, it would make them reject our own next broadcasts.
+  - Anyone who can read the broker can turn a message back into a validly tagged packet. With a `seq` already used, replaying it over LoRa gains nothing: our receivers refuse it as `REPLAY`. With new numbers, it would make them reject our own next broadcasts.
 - **Attack build:** the MQTT code is not compiled in.
 - **MQTT client setting:** the client sends one queued message per loop and then waits for incoming data, by default for 1 s. That is too slow for 2 Hz, so `sdkconfig.defaults` shortens it to 100 ms.
 
