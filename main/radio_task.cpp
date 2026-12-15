@@ -13,6 +13,7 @@
 //
 // Every wait is at most RADIO_WAIT_MS, so the watchdog is always fed (RT-06).
 #include "radio_task.h"
+#include <cstdio>
 #include <cstring>
 #include <RadioLib.h>
 #include "EspHal.h"
@@ -27,6 +28,9 @@
 #include "airtime.h"
 #include "config.h"
 #include "logger.h"
+#include "packet.h"
+#include "physics.h"
+#include "time_sync.h"
 
 static EspHal s_hal(PIN_SPI_SCK, PIN_SPI_MISO, PIN_SPI_MOSI);
 static Module s_module(&s_hal, PIN_LORA_CS, PIN_LORA_DIO0, PIN_LORA_RST, PIN_LORA_DIO1);
@@ -47,7 +51,8 @@ static int64_t s_tx_deadline_us;   // TX: give up waiting for "packet sent"
 // The transmission in progress
 static int64_t  s_tx_start_us, s_prev_tx_start_us;
 static uint32_t s_tx_toa_us;
-static uint16_t s_seq;             // Phase E: replaced by the NVS-backed counter
+static uint16_t s_tx_seq;
+static uint16_t s_next_seq;        // Phase E: replaced by the NVS-backed counter
 
 // Counters since boot, for the SUM line
 static struct {
@@ -66,39 +71,44 @@ static void IRAM_ATTR on_dio0()
     portYIELD_FROM_ISR(woken);
 }
 
-// ---- Test frame (Phase B only) -----------------------------------------------
+// ---- Packet --------------------------------------------------------------------
 
-// Same length as the real packet, with team_id, node_id and seq in their agreed
-// places, so airtime and delivery figures carry over. Version 0 marks it as NOT
-// a state packet: other teams' nodes reject it at their version check.
-// The other bytes are a pattern derived from seq, so the receiver can check them.
-static const uint8_t TEST_VERSION = 0;
-enum { OFS_VERSION = 0, OFS_TEAM = 2, OFS_NODE = 3, OFS_SEQ = 9, OFS_PATTERN = 11 };
+static_assert(PACKET_BYTES == LORA_PACKET_BYTES);
 
-static uint8_t pattern(int i, uint16_t seq) { return (uint8_t)(i * 31 + seq); }
-
-static void test_frame_pack(uint8_t *b, uint16_t seq)
+static void id_to_hex(const uint8_t id[6], char hex[13])
 {
-    b[OFS_VERSION] = TEST_VERSION;
-    b[1] = 0;   // flags
-    b[OFS_TEAM] = TEAM_ID;
-    memcpy(b + OFS_NODE, s_node_id, 6);
-    b[OFS_SEQ] = seq >> 8;          // big-endian
-    b[OFS_SEQ + 1] = seq & 0xff;
-    for (int i = OFS_PATTERN; i < LORA_PACKET_BYTES; i++) b[i] = pattern(i, seq);
+    snprintf(hex, 13, "%02x%02x%02x%02x%02x%02x", id[0], id[1], id[2], id[3], id[4], id[5]);
 }
 
-// Returns NULL if the frame is one of ours, or the reason it is rejected
-static const char *test_frame_check(const uint8_t *b, size_t len, uint16_t *seq)
+// Our state now, as a tagged packet. Uses up a sequence number even if the
+// packet is then not sent: a number must never be used twice.
+static bool build_packet(uint8_t buf[PACKET_BYTES])
 {
-    if (len != LORA_PACKET_BYTES)       return "LEN";   // before reading anything
-    if (b[OFS_VERSION] != TEST_VERSION) return "VER";
-    if (b[OFS_TEAM] != TEAM_ID)         return "TEAM";
-    *seq = (uint16_t)(b[OFS_SEQ] << 8 | b[OFS_SEQ + 1]);
-    for (int i = OFS_PATTERN; i < LORA_PACKET_BYTES; i++) {
-        if (b[i] != pattern(i, *seq))   return "DATA";
-    }
-    return NULL;
+    phys_state_t s;
+    if (!physics_get(&s)) return false;   // physics has not run yet
+
+    packet_t p = {};
+    p.version = PACKET_VERSION;
+    p.flags = 0;
+    p.team_id = TEAM_ID;
+    memcpy(p.node_id, s_node_id, sizeof(p.node_id));
+    p.seq = s_tx_seq = s_next_seq++;
+    int64_t ms = time_now_us() / 1000;    // until NTP (Phase D): 1970 + time since boot
+    p.ts_s = ms / 1000;
+    p.ts_ms = ms % 1000;
+    for (int i = 0; i < 3; i++) p.pos_mm[i] = s.pos[i];   // physics keeps it in 0..100000
+    velocity_to_local(s.vel, s.heading, p.vel_mms);
+    p.heading_cd = s.heading;
+    return pack_state(&p, buf);
+}
+
+// The exact bytes sent, so that a receiver's decoding can be checked against
+// them (tools/check_packets.py)
+static void log_packet(const uint8_t buf[PACKET_BYTES])
+{
+    char hex[2 * PACKET_BYTES + 1];
+    for (int i = 0; i < PACKET_BYTES; i++) snprintf(hex + 2 * i, 3, "%02x", buf[i]);
+    log_line("PKT", "seq=%u hex=%s", s_tx_seq, hex);
 }
 
 // ---- Radio -------------------------------------------------------------------
@@ -175,14 +185,27 @@ static void receive_packet(int64_t now)
     float snr = s_lora.getSNR();
     enter_rx();   // listen again before spending time on this packet
 
-    uint16_t seq = 0;
-    const char *reason = err == RADIOLIB_ERR_CRC_MISMATCH        ? "CRC"
-                       : err == RADIOLIB_ERR_LORA_HEADER_DAMAGED ? "NOCRC"   // sent without a CRC
-                       : err != RADIOLIB_ERR_NONE                ? "RADIO"
-                       : test_frame_check(buf, len, &seq);
+    packet_t p;
+    const char *reason = NULL;
+    if (err == RADIOLIB_ERR_CRC_MISMATCH)             reason = "CRC";
+    else if (err == RADIOLIB_ERR_LORA_HEADER_DAMAGED) reason = "NOCRC";   // sent without a CRC
+    else if (err != RADIOLIB_ERR_NONE)                reason = "RADIO";
+    else {
+        packet_result_t r = unpack_state(buf, len, TEAM_ID, &p);
+        if (r != PACKET_OK) reason = packet_result_str(r);
+    }
+
+    char from[13];
     if (reason) {
         s_n.rej++;
-        if (may_log_packet(now)) {
+        if (!may_log_packet(now)) return;
+        if (len == PACKET_BYTES) {
+            // Only what the packet claims: anyone could have written these bytes
+            id_to_hex(buf + PACKET_OFS_NODE, from);
+            log_line("REJ", "reason=%s len=%u rssi=%.1f snr=%.1f claims=%s ver=%u team=%u",
+                     reason, (unsigned)len, (double)rssi, (double)snr, from,
+                     buf[PACKET_OFS_VERSION], buf[PACKET_OFS_TEAM]);
+        } else {
             log_line("REJ", "reason=%s len=%u rssi=%.1f snr=%.1f",
                      reason, (unsigned)len, (double)rssi, (double)snr);
         }
@@ -190,10 +213,13 @@ static void receive_packet(int64_t now)
     }
     s_n.rx++;
     if (may_log_packet(now)) {
-        const uint8_t *id = buf + OFS_NODE;
-        log_line("RX", "from=%02x%02x%02x%02x%02x%02x seq=%u len=%u rssi=%.1f snr=%.1f",
-                 id[0], id[1], id[2], id[3], id[4], id[5], seq, (unsigned)len,
-                 (double)rssi, (double)snr);
+        id_to_hex(p.node_id, from);
+        log_line("RX", "from=%s seq=%u ts=%lu.%03u pos=%lu,%lu,%lu vel=%ld,%ld,%ld hdg=%u "
+                 "flags=%u rssi=%.1f snr=%.1f",
+                 from, p.seq, (unsigned long)p.ts_s, p.ts_ms,
+                 (unsigned long)p.pos_mm[0], (unsigned long)p.pos_mm[1], (unsigned long)p.pos_mm[2],
+                 (long)p.vel_mms[0], (long)p.vel_mms[1], (long)p.vel_mms[2], p.heading_cd,
+                 p.flags, (double)rssi, (double)snr);
     }
 }
 
@@ -220,8 +246,12 @@ static void start_broadcast(int64_t now)
         return;
     }
 
-    uint8_t frame[LORA_PACKET_BYTES];
-    test_frame_pack(frame, s_seq);
+    uint8_t frame[PACKET_BYTES];
+    if (!build_packet(frame)) {
+        s_n.tx_err++;   // the credit stays spent: better to send too little
+        log_line("SKIP", "at=build_packet");
+        return;
+    }
 
     // Load the packet, then start the transmitter: two steps, so that the
     // measured airtime does not include loading it.
@@ -232,12 +262,13 @@ static void start_broadcast(int64_t now)
     s_tx_start_us = esp_timer_get_time();
     if (err == RADIOLIB_ERR_NONE) err = s_lora.launchMode();
     if (err != RADIOLIB_ERR_NONE) {
-        s_n.tx_err++;   // the credit stays spent: better to send too little
+        s_n.tx_err++;
         radio_down("start_tx", err, RADIO_RETRY_MS);
         return;
     }
     s_state = TX;
     s_tx_deadline_us = s_tx_start_us + 2 * (int64_t)s_tx_toa_us;
+    log_packet(frame);   // while it is being sent, so logging does not delay it
 }
 
 // The packet has left (ok), or DIO0 never said so (!ok)
@@ -248,11 +279,10 @@ static void end_broadcast(int64_t end_us, bool ok)
     if (ok) s_n.tx++; else s_n.tx_err++;
 
     log_line("TX", "seq=%u len=%d ok=%d toa_us=%lu air_us=%lu gap_ms=%lld credit_ms=%.0f",
-             s_seq, LORA_PACKET_BYTES, ok, (unsigned long)s_tx_toa_us, (unsigned long)air_us,
+             s_tx_seq, LORA_PACKET_BYTES, ok, (unsigned long)s_tx_toa_us, (unsigned long)air_us,
              s_prev_tx_start_us ? (s_tx_start_us - s_prev_tx_start_us) / 1000 : 0LL,
              airtime_credit_us(&s_budget, esp_timer_get_time()) / 1000);
     s_prev_tx_start_us = s_tx_start_us;
-    s_seq++;
 
     if (!ok) {
         radio_down("tx_timeout", 0, 0);   // reset the chip now, to be sure it stops sending

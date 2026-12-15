@@ -1,0 +1,1228 @@
+5130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=200 tot_miss=0 tot_late_max_us=1 tot_exec_max_us=73
+5130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=40 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+5130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/135 tot_n=7 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=153
+5228 STATE x=59022 y=52061 z=50000 vx=1820 vy=829 vz=0 hdg=2450
+5252 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=1 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=46
+5728 STATE x=59923 y=52497 z=50000 vx=1782 vy=908 vz=0 hdg=2700
+6130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=250 tot_miss=0 tot_late_max_us=1 tot_exec_max_us=73
+6130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=50 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+6130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/139 tot_n=9 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=153
+6228 STATE x=60803 y=52971 z=50000 vx=1741 vy=985 vz=0 hdg=2950
+6252 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=1 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=55
+6728 STATE x=61662 y=53483 z=50000 vx=1696 vy=1060 vz=0 hdg=3200
+6839 REJ reason=CRC len=47 rssi=-94.2 snr=-2.2 claims=90450cd85d14 ver=49 team=161
+7130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=300 tot_miss=0 tot_late_max_us=1 tot_exec_max_us=73
+7130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=60 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+7130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=133/135 tot_n=11 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=153
+7228 STATE x=62498 y=54032 z=50000 vx=1648 vy=1133 vz=0 hdg=3450
+7240 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=2 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=64
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 188777542, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+--- 0x40080400: _invalid_pc_placeholder at /home/ary1/.espressif/v6.1/esp-idf/components/xtensa/xtensa_vectors.S:2259
+entry 0x40080644
+--- 0x40080644: call_start_cpu0 at /home/ary1/.espressif/v6.1/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+[0;32mI (28) boot: ESP-IDF v6.1 2nd stage bootloader[0m
+[0;32mI (28) boot: compile time Dec 15 2026 14:08:18[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v1.1[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (48) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (69) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (76) boot: End of partition table[0m
+[0;32mI (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0e6f0h ( 59120) map[0m
+[0;32mI (108) esp_image: segment 1: paddr=0001e718 vaddr=3ffb0000 size=01900h (  6400) load[0m
+[0;32mI (111) esp_image: segment 2: paddr=00020020 vaddr=400d0020 size=2a528h (173352) map[0m
+[0;32mI (174) esp_image: segment 3: paddr=0004a550 vaddr=3ffb1900 size=013ach (  5036) load[0m
+[0;32mI (176) esp_image: segment 4: paddr=0004b904 vaddr=40080000 size=0baech ( 47852) load[0m
+[0;32mI (197) esp_image: segment 5: paddr=000573f8 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (203) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (204) boot: Disabling RNG early entropy source...[0m
+[0;32mI (215) cpu_start: Multicore app[0m
+[0;32mI (223) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (224) cpu_start: Pro cpu start user code[0m
+[0;32mI (224) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (226) app_init: Application information:[0m
+[0;32mI (229) app_init: Project name:     cw1_node[0m
+[0;32mI (233) app_init: App version:      363b849-dirty[0m
+[0;32mI (238) app_init: Compile time:     Dec 15 2026 14:07:48[0m
+[0;32mI (243) app_init: ELF file SHA256:  d9fbe597f...[0m
+[0;32mI (247) app_init: ESP-IDF:          v6.1[0m
+[0;32mI (251) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (255) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (259) efuse_init: Chip rev:         v1.1[0m
+[0;32mI (263) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (269) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (274) heap_init: At 3FFB4E90 len 0002B170 (172 KiB): DRAM[0m
+[0;32mI (279) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (284) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (290) heap_init: At 4008BAEC len 00014514 (81 KiB): IRAM[0m
+[0;32mI (297) spi_flash: detected chip: gd[0m
+[0;32mI (298) spi_flash: flash io: dio[0m
+[0;32mI (303) main_task: Started on CPU0[0m
+[0;32mI (305) main_task: Calling app_main()[0m
+131 BOOT reason=POWERON nvs_erased=0 idf=v6.1 node_id=f024f9ad69f0 team_id=20 freq_mhz=868.3 demo_key=0 attack_build=0 bcast_ms=8000+0..1000 tick_hz=1000
+226 TEST ok=1 vectors=3/3 bit_flips=376/376 short=LEN long=LEN version2=VER outside=RANGE other_team=TEAM check_us=230
+228 BOOT tasks_started=1 free_heap=258592
+[0;32mI (452) main_task: Returned from app_main()[0m
+240 RADIO up=1 freq_mhz=868.3 bw_khz=250 sf=7 cr=4/5 dbm=5 sync=0x12 preamble=8 crc=1 len=47 toa_us=47000
+728 STATE x=50336 y=50006 z=50000 vx=1599 vy=43 vz=0 hdg=200
+1228 STATE x=51318 y=50062 z=50000 vx=1994 vy=157 vz=0 hdg=450
+1241 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=0 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=9
+1728 STATE x=52313 y=50163 z=50000 vx=1985 vy=244 vz=0 hdg=700
+2130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=19991..20000 exec_us=19/73 tot_n=50 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=73
+2130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=99992..100000 exec_us=11/11 tot_n=10 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+2130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=499992..500000 exec_us=145/153 tot_n=2 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=153
+2228 STATE x=53302 y=50307 z=50000 vx=1973 vy=330 vz=0 hdg=950
+2241 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=0 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=18
+2728 STATE x=54285 y=50494 z=50000 vx=1956 vy=416 vz=0 hdg=1200
+3130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=100 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=73
+3130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=20 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+3213 REJ reason=CRC len=47 rssi=-74.0 snr=-3.0 claims=90450ad8a22a ver=48 team=161
+3228 STATE x=55258 y=50725 z=50000 vx=1936 vy=501 vz=0 hdg=1450
+3263 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=1 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=28
+3728 STATE x=56220 y=50997 z=50000 vx=1913 vy=585 vz=0 hdg=1700
+4130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=150 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=73
+4130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=30 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+4130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=139/154 tot_n=5 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=154
+4228 STATE x=57169 y=51311 z=50000 vx=1885 vy=668 vz=0 hdg=1950
+4263 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=1 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=37
+4728 STATE x=58104 y=51666 z=50000 vx=1854 vy=749 vz=0 hdg=2200
+5130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=200 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=73
+5130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=40 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+5130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/143 tot_n=8 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=154
+5228 STATE x=59022 y=52061 z=50000 vx=1820 vy=829 vz=0 hdg=2450
+5263 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=1 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=46
+5728 STATE x=59923 y=52497 z=50000 vx=1782 vy=908 vz=0 hdg=2700
+6108 REJ reason=CRC len=47 rssi=-79.0 snr=-2.0 claims=f00770ad5b3c ver=48 team=33
+6130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=250 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=73
+6130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=50 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+6130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/143 tot_n=10 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=154
+6228 STATE x=60803 y=52971 z=50000 vx=1741 vy=985 vz=0 hdg=2950
+6258 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=2 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=55
+6728 STATE x=61662 y=53483 z=50000 vx=1696 vy=1060 vz=0 hdg=3200
+7130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=300 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=73
+7130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=60 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+7228 STATE x=62498 y=54032 z=50000 vx=1648 vy=1133 vz=0 hdg=3450
+7258 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=2 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=64
+7728 STATE x=63309 y=54616 z=50000 vx=1597 vy=1204 vz=0 hdg=3700
+8130 SUM task=physics period_us=20000 n=51 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=351 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=73
+8130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=70 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+8130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=138/147 tot_n=13 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=154
+8228 STATE x=64093 y=55236 z=50000 vx=1543 vy=1272 vz=0 hdg=3950
+8258 SUM task=radio up=1 tx=0 skip=0 tx_err=0 rx=0 rej=2 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=74
+8419 REJ reason=CRC len=47 rssi=-95.0 snr=-2.0 claims=904500d05471 ver=1 team=169
+8480 REJ reason=CRC len=47 rssi=-72.5 snr=-2.5 claims=90450ad8924a ver=48 team=161
+8728 STATE x=64850 y=55890 z=50000 vx=1486 vy=1338 vz=0 hdg=4200
+8864 PKT seq=0 hex=010014f024f9ad69f0000000000008035d0000fe210000db0e0000c350000007d0000000000000000010aebca11f42
+8910 TX seq=0 len=47 ok=1 toa_us=47000 air_us=46492 gap_ms=0 credit_ms=33
+9130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=401 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=73
+9130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/11 tot_n=80 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=11
+9130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/136 tot_n=15 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=154
+9228 STATE x=65578 y=56575 z=50000 vx=1427 vy=1402 vz=0 hdg=4450
+9262 SUM task=radio up=1 tx=1 skip=0 tx_err=0 rx=0 rej=4 hidden=0 air_ms=46 duty_pct=0.506 credit_ms=36
+9728 STATE x=66275 y=57292 z=50000 vx=1364 vy=1463 vz=0 hdg=4700
+10130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/0 period_us_range=20000..20000 exec_us=17/19 tot_n=451 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=73
+10130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=11/15 tot_n=90 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+10130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/8/25/25/16 period_us_range=500000..500016 exec_us=176/188 tot_n=17 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+10228 STATE x=66940 y=58039 z=50000 vx=1299 vy=1521 vz=0 hdg=4950
+10262 SUM task=radio up=1 tx=1 skip=0 tx_err=0 rx=0 rej=4 hidden=0 air_ms=46 duty_pct=0.456 credit_ms=45
+10728 STATE x=67572 y=58814 z=50000 vx=1231 vy=1576 vz=0 hdg=5200
+11130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/2/25/25/4 period_us_range=19996..20004 exec_us=21/42 tot_n=501 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+11130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=100 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+11130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499984..500000 exec_us=134/140 tot_n=20 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+11228 STATE x=68170 y=59615 z=50000 vx=1161 vy=1628 vz=0 hdg=5450
+11262 SUM task=radio up=1 tx=1 skip=0 tx_err=0 rx=0 rej=4 hidden=0 air_ms=46 duty_pct=0.415 credit_ms=54
+11728 STATE x=68732 y=60442 z=50000 vx=1089 vy=1677 vz=0 hdg=5700
+12018 REJ reason=CRC len=47 rssi=-81.2 snr=-2.2 claims=f02479ad6a0a ver=1 team=169
+12130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=551 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+12130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=110 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+12130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/140 tot_n=22 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+12228 STATE x=69257 y=61293 z=50000 vx=1015 vy=1723 vz=0 hdg=5950
+12268 SUM task=radio up=1 tx=1 skip=0 tx_err=0 rx=0 rej=5 hidden=0 air_ms=46 duty_pct=0.381 credit_ms=63
+12728 STATE x=69745 y=62166 z=50000 vx=939 vy=1766 vz=0 hdg=6200
+13130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=601 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+13130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=120 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+13228 STATE x=70194 y=63059 z=50000 vx=861 vy=1805 vz=0 hdg=6450
+13268 SUM task=radio up=1 tx=1 skip=0 tx_err=0 rx=0 rej=5 hidden=0 air_ms=46 duty_pct=0.352 credit_ms=73
+13728 STATE x=70604 y=63971 z=50000 vx=781 vy=1841 vz=0 hdg=6700
+14130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=651 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+14130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=130 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+14130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=144/164 tot_n=25 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+14228 STATE x=70974 y=64900 z=50000 vx=700 vy=1873 vz=0 hdg=6950
+14268 SUM task=radio up=1 tx=1 skip=0 tx_err=0 rx=0 rej=5 hidden=0 air_ms=46 duty_pct=0.328 credit_ms=82
+14728 STATE x=71303 y=65845 z=50000 vx=618 vy=1902 vz=0 hdg=7200
+15130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=701 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+15130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=140 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+15130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=133/135 tot_n=27 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+15228 STATE x=71590 y=66802 z=50000 vx=534 vy=1927 vz=0 hdg=7450
+15268 SUM task=radio up=1 tx=1 skip=0 tx_err=0 rx=0 rej=5 hidden=0 air_ms=46 duty_pct=0.306 credit_ms=91
+15728 STATE x=71835 y=67772 z=50000 vx=450 vy=1949 vz=0 hdg=7700
+16130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=751 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+16130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=150 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+16130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/139 tot_n=29 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+16228 STATE x=72038 y=68751 z=50000 vx=364 vy=1967 vz=0 hdg=7950
+16268 SUM task=radio up=1 tx=1 skip=0 tx_err=0 rx=0 rej=5 hidden=0 air_ms=46 duty_pct=0.287 credit_ms=100
+16728 STATE x=72198 y=69738 z=50000 vx=278 vy=1981 vz=0 hdg=8200
+17130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=801 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+17130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=160 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+17130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=133/135 tot_n=31 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+17228 STATE x=72315 y=70731 z=50000 vx=192 vy=1991 vz=0 hdg=8450
+17268 SUM task=radio up=1 tx=1 skip=0 tx_err=0 rx=0 rej=5 hidden=0 air_ms=46 duty_pct=0.270 credit_ms=109
+17518 REJ reason=CRC len=47 rssi=-81.0 snr=-2.0 claims=f04470ad4b0a ver=48 team=161
+17728 STATE x=72388 y=71728 z=50000 vx=105 vy=1997 vz=0 hdg=8700
+17796 PKT seq=1 hex=010014f024f9ad69f0000100000011031a00011aca000118a80000c350000007d00000000000000000221a8eea8490
+17842 TX seq=1 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8932 credit_ms=67
+18130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=851 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+18130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=170 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+18130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/139 tot_n=33 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+18228 STATE x=72418 y=72728 z=50000 vx=17 vy=2000 vz=0 hdg=8950
+18245 SUM task=radio up=1 tx=2 skip=0 tx_err=0 rx=0 rej=6 hidden=0 air_ms=92 duty_pct=0.512 credit_ms=71
+18728 STATE x=72404 y=73728 z=50000 vx=-70 vy=1999 vz=0 hdg=9200
+19061 REJ reason=CRC len=47 rssi=-72.2 snr=-2.2 claims=804500d892ea ver=48 team=173
+19130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=901 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+19130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=180 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+19130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/8/25/25/16 period_us_range=500000..500016 exec_us=175/178 tot_n=35 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+19228 STATE x=72346 y=74726 z=50000 vx=-157 vy=1994 vz=0 hdg=9450
+19261 SUM task=radio up=1 tx=2 skip=0 tx_err=0 rx=0 rej=7 hidden=0 air_ms=92 duty_pct=0.485 credit_ms=80
+19728 STATE x=72245 y=75721 z=50000 vx=-244 vy=1985 vz=0 hdg=9700
+20130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=951 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+20130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=190 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+20130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499984..500000 exec_us=140/143 tot_n=38 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+20228 STATE x=72101 y=76710 z=50000 vx=-330 vy=1973 vz=0 hdg=9950
+20261 SUM task=radio up=1 tx=2 skip=0 tx_err=0 rx=0 rej=7 hidden=0 air_ms=92 duty_pct=0.461 credit_ms=90
+20728 STATE x=71913 y=77692 z=50000 vx=-416 vy=1956 vz=0 hdg=10200
+21130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=1001 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+21130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=200 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+21228 STATE x=71683 y=78666 z=50000 vx=-501 vy=1936 vz=0 hdg=10450
+21261 SUM task=radio up=1 tx=2 skip=0 tx_err=0 rx=0 rej=7 hidden=0 air_ms=92 duty_pct=0.439 credit_ms=99
+21728 STATE x=71411 y=79628 z=50000 vx=-585 vy=1913 vz=0 hdg=10700
+22130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=1051 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+22130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=210 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+22130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=129/136 tot_n=41 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+22228 STATE x=71097 y=80577 z=50000 vx=-668 vy=1885 vz=0 hdg=10950
+22261 SUM task=radio up=1 tx=2 skip=0 tx_err=0 rx=0 rej=7 hidden=0 air_ms=92 duty_pct=0.419 credit_ms=108
+22728 STATE x=70742 y=81512 z=50000 vx=-749 vy=1854 vz=0 hdg=11200
+23130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=1101 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+23130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=220 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+23130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=133/140 tot_n=44 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+23228 STATE x=70346 y=82430 z=50000 vx=-829 vy=1820 vz=0 hdg=11450
+23261 SUM task=radio up=1 tx=2 skip=0 tx_err=0 rx=0 rej=7 hidden=0 air_ms=92 duty_pct=0.401 credit_ms=117
+23728 STATE x=69911 y=83330 z=50000 vx=-908 vy=1782 vz=0 hdg=11700
+23880 REJ reason=CRC len=47 rssi=-82.2 snr=-2.2 claims=f02479ad6bcc ver=0 team=169
+24130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=1151 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+24130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=230 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+24130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/140 tot_n=46 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+24228 STATE x=69437 y=84211 z=50000 vx=-985 vy=1741 vz=0 hdg=11950
+24230 SUM task=radio up=1 tx=2 skip=0 tx_err=0 rx=0 rej=8 hidden=0 air_ms=92 duty_pct=0.385 credit_ms=126
+24728 STATE x=68924 y=85069 z=50000 vx=-1107 vy=1666 vz=0 hdg=12360
+25130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=1201 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=73
+25130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=240 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+25130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=145/148 tot_n=48 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+25228 STATE x=68218 y=85768 z=50000 vx=-1660 vy=1115 vz=0 hdg=14610
+25230 SUM task=radio up=1 tx=2 skip=0 tx_err=0 rx=0 rej=8 hidden=0 air_ms=92 duty_pct=0.370 credit_ms=135
+25728 STATE x=67298 y=86143 z=50000 vx=-1961 vy=395 vz=0 hdg=16860
+26130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=28/202 tot_n=1251 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=202
+26130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=250 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+26228 STATE x=66304 y=86138 z=50000 vx=-1963 vy=-385 vz=0 hdg=19110
+26230 SUM task=radio up=1 tx=2 skip=0 tx_err=0 rx=0 rej=8 hidden=0 air_ms=92 duty_pct=0.355 credit_ms=144
+26578 PKT seq=2 hex=010014f024f9ad69f000020000001a02400001005c00014f890000c350000007d0000000000000000050fa18ac9444
+26624 TX seq=2 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8782 credit_ms=101
+26728 STATE x=65388 y=85753 z=50000 vx=-1666 vy=-1107 vz=0 hdg=21360
+27130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=27/33 tot_n=1301 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=202
+27130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=260 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+27130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=131/136 tot_n=51 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=188
+27227 SUM task=radio up=1 tx=3 skip=0 tx_err=0 rx=0 rej=8 hidden=0 air_ms=139 duty_pct=0.514 credit_ms=107
+27228 STATE x=64689 y=85047 z=50000 vx=-1115 vy=-1660 vz=0 hdg=23610
+27728 STATE x=64174 y=84190 z=50000 vx=-994 vy=-1736 vz=0 hdg=24020
+28130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=27/33 tot_n=1351 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=202
+28130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=270 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+28130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/5/25/25/16 period_us_range=499984..500016 exec_us=152/205 tot_n=54 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+28227 SUM task=radio up=1 tx=3 skip=0 tx_err=0 rx=0 rej=8 hidden=0 air_ms=139 duty_pct=0.495 credit_ms=116
+28228 STATE x=63697 y=83311 z=50000 vx=-917 vy=-1777 vz=0 hdg=24270
+28728 STATE x=63258 y=82412 z=50000 vx=-839 vy=-1816 vz=0 hdg=24520
+29130 SUM task=physics period_us=20000 n=51 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/31 tot_n=1402 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=202
+29130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=280 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+29130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=127/129 tot_n=56 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+29227 SUM task=radio up=1 tx=3 skip=0 tx_err=0 rx=0 rej=8 hidden=0 air_ms=139 duty_pct=0.478 credit_ms=125
+29228 STATE x=62860 y=81495 z=50000 vx=-759 vy=-1850 vz=0 hdg=24770
+29727 REJ reason=CRC len=47 rssi=-73.2 snr=-2.2 claims=802680d49b89 ver=48 team=33
+29728 STATE x=62501 y=80562 z=50000 vx=-677 vy=-1882 vz=0 hdg=25020
+30130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=1452 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=202
+30130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=290 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+30130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=146/168 tot_n=58 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+30227 SUM task=radio up=1 tx=3 skip=0 tx_err=0 rx=0 rej=9 hidden=0 air_ms=139 duty_pct=0.463 credit_ms=134
+30228 STATE x=62184 y=79614 z=50000 vx=-595 vy=-1910 vz=0 hdg=25270
+30728 STATE x=61908 y=78652 z=50000 vx=-511 vy=-1934 vz=0 hdg=25520
+31130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=1502 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=202
+31130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=300 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+31227 SUM task=radio up=1 tx=3 skip=0 tx_err=0 rx=0 rej=9 hidden=0 air_ms=139 duty_pct=0.448 credit_ms=143
+31228 STATE x=61675 y=77680 z=50000 vx=-426 vy=-1954 vz=0 hdg=25770
+31728 STATE x=61484 y=76699 z=50000 vx=-340 vy=-1971 vz=0 hdg=26020
+31996 REJ reason=CRC len=47 rssi=-93.8 snr=-2.8 claims=90450ad05db1 ver=48 team=161
+32130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=1552 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=202
+32130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=310 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+32130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=129/132 tot_n=61 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+32228 STATE x=61336 y=75710 z=50000 vx=-254 vy=-1984 vz=0 hdg=26270
+32247 SUM task=radio up=1 tx=3 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=139 duty_pct=0.433 credit_ms=153
+32728 STATE x=61232 y=74715 z=50000 vx=-167 vy=-1993 vz=0 hdg=26520
+33130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/5 period_us_range=19996..20004 exec_us=23/25 tot_n=1602 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+33130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=320 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+33130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=144/160 tot_n=63 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+33228 STATE x=61171 y=73717 z=50000 vx=-80 vy=-1998 vz=0 hdg=26770
+33247 SUM task=radio up=1 tx=3 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=139 duty_pct=0.420 credit_ms=162
+33728 STATE x=61153 y=72717 z=50000 vx=7 vy=-2000 vz=0 hdg=27020
+34130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=1652 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+34130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=330 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+34130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=133/140 tot_n=66 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+34228 STATE x=61179 y=71718 z=50000 vx=94 vy=-1998 vz=0 hdg=27270
+34247 SUM task=radio up=1 tx=3 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=139 duty_pct=0.408 credit_ms=171
+34728 STATE x=61249 y=70720 z=50000 vx=181 vy=-1992 vz=0 hdg=27520
+34892 PKT seq=3 hex=010014f024f9ad69f0000300000022037a0000ef61000113020000c350000007d000000000000000006bd08975ea13
+34938 TX seq=3 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8313 credit_ms=130
+35130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/31 tot_n=1702 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+35130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=340 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+35130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=133/140 tot_n=68 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+35228 STATE x=61362 y=69727 z=50000 vx=268 vy=-1982 vz=0 hdg=27770
+35241 SUM task=radio up=1 tx=4 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=185 duty_pct=0.529 credit_ms=133
+35728 STATE x=61519 y=68739 z=50000 vx=354 vy=-1968 vz=0 hdg=28020
+36130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=1752 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+36130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=350 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+36130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/8/25/25/16 period_us_range=499984..500016 exec_us=160/180 tot_n=70 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+36228 STATE x=61718 y=67759 z=50000 vx=440 vy=-1951 vz=0 hdg=28270
+36241 SUM task=radio up=1 tx=4 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=185 duty_pct=0.514 credit_ms=142
+36728 STATE x=61960 y=66789 z=50000 vx=524 vy=-1930 vz=0 hdg=28520
+37130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=1802 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+37130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=360 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+37228 STATE x=62244 y=65830 z=50000 vx=608 vy=-1905 vz=0 hdg=28770
+37241 SUM task=radio up=1 tx=4 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=185 duty_pct=0.500 credit_ms=151
+37728 STATE x=62570 y=64885 z=50000 vx=691 vy=-1877 vz=0 hdg=29020
+38130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=1852 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+38130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=370 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+38130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/136 tot_n=73 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+38228 STATE x=62936 y=63955 z=50000 vx=772 vy=-1845 vz=0 hdg=29270
+38241 SUM task=radio up=1 tx=4 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=185 duty_pct=0.487 credit_ms=160
+38728 STATE x=63343 y=63041 z=50000 vx=852 vy=-1810 vz=0 hdg=29520
+39130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=1902 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+39130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=380 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+39130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/140 tot_n=76 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+39228 STATE x=63789 y=62146 z=50000 vx=930 vy=-1771 vz=0 hdg=29770
+39241 SUM task=radio up=1 tx=4 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=185 duty_pct=0.475 credit_ms=170
+39728 STATE x=64274 y=61272 z=50000 vx=1006 vy=-1729 vz=0 hdg=30020
+40130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=1952 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+40130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=390 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+40130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/141 tot_n=78 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+40228 STATE x=64796 y=60419 z=50000 vx=1080 vy=-1683 vz=0 hdg=30270
+40241 SUM task=radio up=1 tx=4 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=185 duty_pct=0.463 credit_ms=179
+40728 STATE x=65355 y=59590 z=50000 vx=1153 vy=-1634 vz=0 hdg=30520
+41130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2002 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+41130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=400 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+41228 STATE x=65950 y=58786 z=50000 vx=1223 vy=-1582 vz=0 hdg=30770
+41241 SUM task=radio up=1 tx=4 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=185 duty_pct=0.452 credit_ms=188
+41728 STATE x=66579 y=58009 z=50000 vx=1291 vy=-1528 vz=0 hdg=31020
+42130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2052 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+42130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=410 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+42130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/138 tot_n=81 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+42228 STATE x=67242 y=57260 z=50000 vx=1356 vy=-1470 vz=0 hdg=31270
+42241 SUM task=radio up=1 tx=4 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=185 duty_pct=0.441 credit_ms=197
+42728 STATE x=67937 y=56541 z=50000 vx=1419 vy=-1409 vz=0 hdg=31520
+43130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2102 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+43130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=420 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+43130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=138/142 tot_n=84 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+43228 STATE x=68662 y=55853 z=50000 vx=1479 vy=-1346 vz=0 hdg=31770
+43241 SUM task=radio up=1 tx=4 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=185 duty_pct=0.431 credit_ms=206
+43728 STATE x=69417 y=55197 z=50000 vx=1537 vy=-1280 vz=0 hdg=32020
+43816 PKT seq=4 hex=010014f024f9ad69f000040000002b032e00010fa40000d7370000c350000007cf00000000000000007d3c59e3452e
+43862 TX seq=4 len=47 ok=1 toa_us=47000 air_us=46489 gap_ms=8923 credit_ms=165
+44130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2152 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+44130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=430 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+44130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=137/141 tot_n=86 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+44228 STATE x=70199 y=54574 z=50000 vx=1591 vy=-1212 vz=0 hdg=32270
+44264 SUM task=radio up=1 tx=5 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=232 duty_pct=0.526 credit_ms=169
+44728 STATE x=71008 y=53987 z=50000 vx=1642 vy=-1141 vz=0 hdg=32520
+45130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2202 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+45130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=440 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+45130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/6/25/25/12 period_us_range=499988..500012 exec_us=159/177 tot_n=88 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+45228 STATE x=71842 y=53435 z=50000 vx=1691 vy=-1069 vz=0 hdg=32770
+45264 SUM task=radio up=1 tx=5 skip=0 tx_err=0 rx=0 rej=10 hidden=0 air_ms=232 duty_pct=0.514 credit_ms=178
+45728 STATE x=72699 y=52920 z=50000 vx=1736 vy=-994 vz=0 hdg=33020
+45769 REJ reason=CRC len=47 rssi=-74.0 snr=-3.0 claims=90450cd8a22a ver=49 team=161
+46130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2252 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+46130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=450 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+46228 STATE x=73578 y=52443 z=50000 vx=1777 vy=-917 vz=0 hdg=33270
+46269 SUM task=radio up=1 tx=5 skip=0 tx_err=0 rx=0 rej=11 hidden=0 air_ms=232 duty_pct=0.503 credit_ms=187
+46728 STATE x=74476 y=52004 z=50000 vx=1816 vy=-839 vz=0 hdg=33520
+47130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2302 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+47130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=460 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+47130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=140/160 tot_n=91 tot_miss=0 tot_late_max_us=16 tot_exec_max_us=205
+47228 STATE x=75393 y=51605 z=50000 vx=1850 vy=-759 vz=0 hdg=33770
+47269 SUM task=radio up=1 tx=5 skip=0 tx_err=0 rx=0 rej=11 hidden=0 air_ms=232 duty_pct=0.493 credit_ms=196
+47328 REJ reason=CRC len=47 rssi=-81.5 snr=-2.5 claims=f02479ad6b0c ver=0 team=169
+47728 STATE x=76327 y=51247 z=50000 vx=1882 vy=-677 vz=0 hdg=34020
+48130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2352 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+48130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=470 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=15
+48130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/9/25/50/28 period_us_range=500000..500028 exec_us=149/179 tot_n=94 tot_miss=0 tot_late_max_us=28 tot_exec_max_us=205
+48228 SUM task=radio up=1 tx=5 skip=0 tx_err=0 rx=0 rej=12 hidden=0 air_ms=232 duty_pct=0.483 credit_ms=205
+48228 STATE x=77275 y=50930 z=50000 vx=1910 vy=-595 vz=0 hdg=34270
+48728 STATE x=78236 y=50654 z=50000 vx=1934 vy=-511 vz=0 hdg=34520
+49130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2402 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+49130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/16 tot_n=480 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=16
+49228 SUM task=radio up=1 tx=5 skip=0 tx_err=0 rx=0 rej=12 hidden=0 air_ms=232 duty_pct=0.473 credit_ms=214
+49228 STATE x=79209 y=50421 z=50000 vx=1954 vy=-426 vz=0 hdg=34770
+49728 STATE x=80190 y=50230 z=50000 vx=1971 vy=-340 vz=0 hdg=35020
+50130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2452 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+50130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=490 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=16
+50130 SUM task=telem period_us=500000 n=3 miss=0 late_us=28/277/400/425/419 period_us_range=499609..500391 exec_us=128/132 tot_n=97 tot_miss=0 tot_late_max_us=419 tot_exec_max_us=205
+50228 SUM task=radio up=1 tx=5 skip=0 tx_err=0 rx=0 rej=12 hidden=0 air_ms=232 duty_pct=0.463 credit_ms=223
+50228 STATE x=81179 y=50082 z=50000 vx=1984 vy=-254 vz=0 hdg=35270
+50728 STATE x=82174 y=49978 z=50000 vx=1993 vy=-167 vz=0 hdg=35520
+51130 REJ reason=CRC len=47 rssi=-70.5 snr=-2.5 claims=90450cd892ec ver=48 team=161
+51130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2502 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+51130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=500 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=16
+51130 SUM task=telem period_us=500000 n=2 miss=0 late_us=28/207/50/400/386 period_us_range=499644..500358 exec_us=130/133 tot_n=99 tot_miss=0 tot_late_max_us=419 tot_exec_max_us=205
+51228 STATE x=83172 y=49917 z=50000 vx=1998 vy=-80 vz=0 hdg=35770
+51230 SUM task=radio up=1 tx=5 skip=0 tx_err=0 rx=0 rej=13 hidden=0 air_ms=232 duty_pct=0.454 credit_ms=233
+51728 STATE x=84171 y=49899 z=50000 vx=2000 vy=7 vz=0 hdg=20
+52130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2552 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+52130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/4 period_us_range=99996..100004 exec_us=15/15 tot_n=510 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+52130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/9/25/50/28 period_us_range=499642..500000 exec_us=139/159 tot_n=102 tot_miss=0 tot_late_max_us=419 tot_exec_max_us=205
+52228 STATE x=85171 y=49931 z=50000 vx=1989 vy=206 vz=0 hdg=590
+52230 SUM task=radio up=1 tx=5 skip=0 tx_err=0 rx=0 rej=13 hidden=0 air_ms=232 duty_pct=0.446 credit_ms=242
+52680 PKT seq=5 hex=010014f024f9ad69f000050000003402a60001501f0000c4120000c350000007d000000001000000000a64f213f449
+52726 TX seq=5 len=47 ok=1 toa_us=47000 air_us=46490 gap_ms=8863 credit_ms=199
+52729 STATE x=86118 y=50231 z=50000 vx=1759 vy=951 vz=0 hdg=2840
+52988 REJ reason=CRC len=47 rssi=-78.8 snr=-2.8 claims=f00770ad7b3c ver=48 team=33
+53130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/1/25/25/4 period_us_range=19996..20004 exec_us=20/29 tot_n=2602 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+53130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=13/15 tot_n=520 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+53130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/509/25/1025/1018 period_us_range=500000..501018 exec_us=171/217 tot_n=104 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+53228 STATE x=86878 y=50871 z=50000 vx=1261 vy=1552 vz=0 hdg=5090
+53238 SUM task=radio up=1 tx=6 skip=0 tx_err=0 rx=0 rej=14 hidden=0 air_ms=278 duty_pct=0.525 credit_ms=204
+53728 STATE x=87335 y=51754 z=50000 vx=571 vy=1917 vz=0 hdg=7340
+54130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=25/31 tot_n=2652 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+54130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=15/16 tot_n=530 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+54228 STATE x=87420 y=52744 z=50000 vx=-206 vy=1989 vz=0 hdg=9590
+54238 SUM task=radio up=1 tx=6 skip=0 tx_err=0 rx=0 rej=14 hidden=0 air_ms=278 duty_pct=0.515 credit_ms=213
+54728 STATE x=87119 y=53691 z=50000 vx=-951 vy=1759 vz=0 hdg=11840
+55130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=26/32 tot_n=2702 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+55130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=540 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+55130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=498982..500000 exec_us=143/160 tot_n=107 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+55228 STATE x=86479 y=54451 z=50000 vx=-1552 vy=1261 vz=0 hdg=14090
+55238 SUM task=radio up=1 tx=6 skip=0 tx_err=0 rx=0 rej=14 hidden=0 air_ms=278 duty_pct=0.506 credit_ms=222
+55618 REJ reason=CRC len=47 rssi=-92.2 snr=-3.2 claims=901500d8fd11 ver=0 team=161
+55728 STATE x=85597 y=54908 z=50000 vx=-1917 vy=571 vz=0 hdg=16340
+56130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=26/32 tot_n=2752 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+56130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=550 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+56130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=155/199 tot_n=110 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+56228 STATE x=84607 y=55018 z=50000 vx=-1999 vy=45 vz=0 hdg=17870
+56268 SUM task=radio up=1 tx=6 skip=0 tx_err=0 rx=0 rej=15 hidden=0 air_ms=278 duty_pct=0.496 credit_ms=232
+56728 STATE x=83607 y=55018 z=50000 vx=-2000 vy=-42 vz=0 hdg=18120
+57130 SUM task=physics period_us=20000 n=51 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=26/33 tot_n=2803 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+57130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=560 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+57228 STATE x=82608 y=54974 z=50000 vx=-1996 vy=-129 vz=0 hdg=18370
+57268 SUM task=radio up=1 tx=6 skip=0 tx_err=0 rx=0 rej=15 hidden=0 air_ms=278 duty_pct=0.488 credit_ms=241
+57728 STATE x=81612 y=54887 z=50000 vx=-1988 vy=-216 vz=0 hdg=18620
+58130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2853 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+58130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=570 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+58130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/139 tot_n=113 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+58228 STATE x=80621 y=54757 z=50000 vx=-1977 vy=-303 vz=0 hdg=18870
+58268 SUM task=radio up=1 tx=6 skip=0 tx_err=0 rx=0 rej=15 hidden=0 air_ms=278 duty_pct=0.479 credit_ms=250
+58578 REJ reason=CRC len=47 rssi=-80.5 snr=-2.5 claims=f02470ad4bcc ver=0 team=165
+58728 STATE x=79636 y=54583 z=50000 vx=-1962 vy=-388 vz=0 hdg=19120
+59130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2903 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+59130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=580 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+59130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=138/144 tot_n=115 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+59228 SUM task=radio up=1 tx=6 skip=0 tx_err=0 rx=0 rej=16 hidden=0 air_ms=278 duty_pct=0.472 credit_ms=259
+59228 STATE x=78660 y=54367 z=50000 vx=-1943 vy=-474 vz=0 hdg=19370
+59728 STATE x=77694 y=54108 z=50000 vx=-1921 vy=-558 vz=0 hdg=19620
+60130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=2953 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+60130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=590 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+60130 SUM task=telem period_us=500000 n=2 miss=0 late_us=28/223/50/425/418 period_us_range=500028..500390 exec_us=164/195 tot_n=117 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+60130 HIST task=physics bin_us=25 counts=2953
+60130 HIST task=ctrl bin_us=25 counts=590
+60130 HIST task=telem bin_us=25 counts=107,5,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+60130 SYS free_heap=263272 min_free_heap=258520 log_drops=0 stack_free=physics:3488,radio_io:4580,ctrl:5612,telem:5200
+60228 SUM task=radio up=1 tx=6 skip=0 tx_err=0 rx=0 rej=16 hidden=0 air_ms=278 duty_pct=0.464 credit_ms=268
+60228 STATE x=76740 y=53807 z=50000 vx=-1894 vy=-641 vz=0 hdg=19870
+60728 STATE x=75800 y=53465 z=50000 vx=-1865 vy=-723 vz=0 hdg=20120
+61130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3003 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+61130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=600 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+61130 SUM task=telem period_us=500000 n=2 miss=0 late_us=28/223/50/425/419 period_us_range=499610..500391 exec_us=130/137 tot_n=119 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+61228 SUM task=radio up=1 tx=6 skip=0 tx_err=0 rx=0 rej=16 hidden=0 air_ms=278 duty_pct=0.456 credit_ms=277
+61228 STATE x=74877 y=53082 z=50000 vx=-1831 vy=-804 vz=0 hdg=20370
+61261 PKT seq=6 hex=010014f024f9ad69f000060000003d0103000124330000cf3a0000c350000007d000000000000000004fa63df383db
+61307 TX seq=6 len=47 ok=1 toa_us=47000 air_us=46494 gap_ms=8581 credit_ms=231
+61728 STATE x=73970 y=52660 z=50000 vx=-1795 vy=-883 vz=0 hdg=20620
+62130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3053 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+62130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=610 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+62130 SUM task=telem period_us=500000 n=3 miss=0 late_us=16/143/50/400/387 period_us_range=499609..500359 exec_us=153/195 tot_n=122 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+62228 STATE x=73083 y=52198 z=50000 vx=-1754 vy=-960 vz=0 hdg=20870
+62260 SUM task=radio up=1 tx=7 skip=0 tx_err=0 rx=0 rej=16 hidden=0 air_ms=325 duty_pct=0.523 credit_ms=240
+62728 STATE x=72218 y=51698 z=50000 vx=-1711 vy=-1036 vz=0 hdg=21120
+63130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3103 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+63130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=620 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+63228 STATE x=71374 y=51161 z=50000 vx=-1664 vy=-1110 vz=0 hdg=21370
+63260 SUM task=radio up=1 tx=7 skip=0 tx_err=0 rx=0 rej=16 hidden=0 air_ms=325 duty_pct=0.515 credit_ms=249
+63728 STATE x=70555 y=50587 z=50000 vx=-1614 vy=-1181 vz=0 hdg=21620
+64130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3153 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+64130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=630 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+64130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499984..500000 exec_us=133/142 tot_n=125 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+64228 STATE x=69762 y=49979 z=50000 vx=-1561 vy=-1250 vz=0 hdg=21870
+64260 SUM task=radio up=1 tx=7 skip=0 tx_err=0 rx=0 rej=16 hidden=0 air_ms=325 duty_pct=0.507 credit_ms=258
+64728 STATE x=68996 y=49336 z=50000 vx=-1505 vy=-1317 vz=0 hdg=22120
+64747 REJ reason=CRC len=47 rssi=-88.2 snr=-2.2 claims=90450ad8fdb4 ver=48 team=161
+65130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3203 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+65130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=640 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+65130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/138 tot_n=127 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+65228 STATE x=68259 y=48660 z=50000 vx=-1446 vy=-1382 vz=0 hdg=22370
+65247 SUM task=radio up=1 tx=7 skip=0 tx_err=0 rx=0 rej=17 hidden=0 air_ms=325 duty_pct=0.499 credit_ms=267
+65728 STATE x=67552 y=47953 z=50000 vx=-1384 vy=-1444 vz=0 hdg=22620
+66130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3253 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+66130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=650 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+66130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=146/150 tot_n=129 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+66228 STATE x=66876 y=47216 z=50000 vx=-1320 vy=-1503 vz=0 hdg=22870
+66247 SUM task=radio up=1 tx=7 skip=0 tx_err=0 rx=0 rej=17 hidden=0 air_ms=325 duty_pct=0.492 credit_ms=276
+66728 STATE x=66233 y=46450 z=50000 vx=-1253 vy=-1559 vz=0 hdg=23120
+67130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3303 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+67130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=660 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+67130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/142 tot_n=132 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+67228 STATE x=65625 y=45657 z=50000 vx=-1184 vy=-1612 vz=0 hdg=23370
+67247 SUM task=radio up=1 tx=7 skip=0 tx_err=0 rx=0 rej=17 hidden=0 air_ms=325 duty_pct=0.484 credit_ms=285
+67728 STATE x=65051 y=44838 z=50000 vx=-1113 vy=-1662 vz=0 hdg=23620
+68130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3353 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+68130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=670 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+68130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/142 tot_n=134 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+68228 STATE x=64514 y=43994 z=50000 vx=-1039 vy=-1709 vz=0 hdg=23870
+68247 SUM task=radio up=1 tx=7 skip=0 tx_err=0 rx=0 rej=17 hidden=0 air_ms=325 duty_pct=0.477 credit_ms=295
+68728 STATE x=64014 y=43128 z=50000 vx=-964 vy=-1753 vz=0 hdg=24120
+69130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3403 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+69130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=680 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+69228 STATE x=63552 y=42242 z=50000 vx=-886 vy=-1793 vz=0 hdg=24370
+69247 SUM task=radio up=1 tx=7 skip=0 tx_err=0 rx=0 rej=17 hidden=0 air_ms=325 duty_pct=0.470 credit_ms=304
+69607 PKT seq=7 hex=010014f024f9ad69f0000700000045025d0000f6fb0000a2520000c350000007d000000000000000005ff07737c3e4
+69653 TX seq=7 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8345 credit_ms=260
+69728 STATE x=63130 y=41335 z=50000 vx=-807 vy=-1830 vz=0 hdg=24620
+70130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3453 tot_miss=0 tot_late_max_us=5 tot_exec_max_us=202
+70130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=690 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+70130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/137 tot_n=137 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+70228 STATE x=62747 y=40411 z=50000 vx=-727 vy=-1863 vz=0 hdg=24870
+70256 SUM task=radio up=1 tx=8 skip=0 tx_err=0 rx=0 rej=17 hidden=0 air_ms=371 duty_pct=0.530 credit_ms=266
+70388 REJ reason=CRC len=47 rssi=-80.2 snr=-2.2 claims=f02470ad6b6c ver=48 team=169
+70728 STATE x=62405 y=39472 z=50000 vx=-645 vy=-1893 vz=0 hdg=25120
+71130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/6 period_us_range=19996..20006 exec_us=23/25 tot_n=3503 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+71130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=700 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+71130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/8/25/25/16 period_us_range=499984..500016 exec_us=170/211 tot_n=139 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+71228 STATE x=62104 y=38518 z=50000 vx=-561 vy=-1920 vz=0 hdg=25370
+71238 SUM task=radio up=1 tx=8 skip=0 tx_err=0 rx=0 rej=18 hidden=0 air_ms=371 duty_pct=0.523 credit_ms=275
+71728 STATE x=61845 y=37552 z=50000 vx=-477 vy=-1942 vz=0 hdg=25620
+72130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3553 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+72130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=710 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+72130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=158/183 tot_n=141 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+72228 STATE x=61629 y=36576 z=50000 vx=-392 vy=-1961 vz=0 hdg=25870
+72238 SUM task=radio up=1 tx=8 skip=0 tx_err=0 rx=0 rej=18 hidden=0 air_ms=371 duty_pct=0.515 credit_ms=284
+72419 REJ reason=CRC len=47 rssi=-73.2 snr=-3.2 claims=904500d0922c ver=49 team=169
+72728 STATE x=61455 y=35591 z=50000 vx=-306 vy=-1976 vz=0 hdg=26120
+73130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3603 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+73130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=720 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+73130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=153/183 tot_n=144 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+73228 STATE x=61325 y=34600 z=50000 vx=-219 vy=-1988 vz=0 hdg=26370
+73269 SUM task=radio up=1 tx=8 skip=0 tx_err=0 rx=0 rej=19 hidden=0 air_ms=371 duty_pct=0.508 credit_ms=294
+73728 STATE x=61238 y=33604 z=50000 vx=-133 vy=-1996 vz=0 hdg=26620
+74130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3653 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+74130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=730 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+74228 STATE x=61194 y=32605 z=50000 vx=-45 vy=-1999 vz=0 hdg=26870
+74269 SUM task=radio up=1 tx=8 skip=0 tx_err=0 rx=0 rej=19 hidden=0 air_ms=371 duty_pct=0.501 credit_ms=303
+74406 REJ reason=CRC len=47 rssi=-88.2 snr=-2.2 claims=902506d85dd4 ver=1 team=165
+74728 STATE x=61194 y=31605 z=50000 vx=42 vy=-2000 vz=0 hdg=27120
+75130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3703 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+75130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=740 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+75130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/144 tot_n=147 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+75228 STATE x=61238 y=30606 z=50000 vx=129 vy=-1996 vz=0 hdg=27370
+75256 SUM task=radio up=1 tx=8 skip=0 tx_err=0 rx=0 rej=20 hidden=0 air_ms=371 duty_pct=0.495 credit_ms=312
+75728 STATE x=61325 y=29610 z=50000 vx=216 vy=-1988 vz=0 hdg=27620
+76108 REJ reason=CRC len=47 rssi=-79.2 snr=-3.2 claims=f04470ad4b3c ver=48 team=161
+76130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3753 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+76130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=750 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+76130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=151/182 tot_n=150 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+76228 STATE x=61455 y=28619 z=50000 vx=303 vy=-1977 vz=0 hdg=27870
+76258 SUM task=radio up=1 tx=8 skip=0 tx_err=0 rx=0 rej=21 hidden=0 air_ms=371 duty_pct=0.488 credit_ms=321
+76728 STATE x=61629 y=27634 z=50000 vx=388 vy=-1962 vz=0 hdg=28120
+77130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3803 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+77130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=760 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+77228 STATE x=61845 y=26658 z=50000 vx=474 vy=-1943 vz=0 hdg=28370
+77258 SUM task=radio up=1 tx=8 skip=0 tx_err=0 rx=0 rej=21 hidden=0 air_ms=371 duty_pct=0.482 credit_ms=330
+77728 STATE x=62104 y=25692 z=50000 vx=558 vy=-1921 vz=0 hdg=28620
+77807 REJ reason=CRC len=47 rssi=-73.5 snr=-2.5 claims=904506d0922c ver=0 team=161
+77817 PKT seq=8 hex=010014f024f9ad69f000080000004d032f0000f2c6000063c20000c350000007d000000000000000006ff44a8f84f5
+77863 TX seq=8 len=47 ok=1 toa_us=47000 air_us=46490 gap_ms=8210 credit_ms=289
+78130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3853 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+78130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=770 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+78130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=142/160 tot_n=153 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+78228 STATE x=62405 y=24738 z=50000 vx=641 vy=-1894 vz=0 hdg=28870
+78266 SUM task=radio up=1 tx=9 skip=0 tx_err=0 rx=0 rej=22 hidden=0 air_ms=418 duty_pct=0.535 credit_ms=292
+78728 STATE x=62747 y=23799 z=50000 vx=723 vy=-1865 vz=0 hdg=29120
+78836 REJ reason=CRC len=47 rssi=-91.8 snr=-2.8 claims=901500d0fd71 ver=0 team=169
+79130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3903 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+79130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=780 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+79130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/8/25/25/16 period_us_range=500000..500016 exec_us=162/188 tot_n=155 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+79228 STATE x=63130 y=22875 z=50000 vx=804 vy=-1831 vz=0 hdg=29370
+79237 SUM task=radio up=1 tx=9 skip=0 tx_err=0 rx=0 rej=23 hidden=0 air_ms=418 duty_pct=0.529 credit_ms=301
+79728 STATE x=63552 y=21969 z=50000 vx=883 vy=-1795 vz=0 hdg=29620
+80130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=3953 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+80130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=790 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+80130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499984..500000 exec_us=148/164 tot_n=158 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+80228 STATE x=64014 y=21082 z=50000 vx=960 vy=-1754 vz=0 hdg=29870
+80237 SUM task=radio up=1 tx=9 skip=0 tx_err=0 rx=0 rej=23 hidden=0 air_ms=418 duty_pct=0.522 credit_ms=310
+80728 STATE x=64514 y=20216 z=50000 vx=1036 vy=-1711 vz=0 hdg=30120
+81130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=4003 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+81130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=800 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+81228 STATE x=65051 y=19372 z=50000 vx=1110 vy=-1664 vz=0 hdg=30370
+81237 SUM task=radio up=1 tx=9 skip=0 tx_err=0 rx=0 rej=23 hidden=0 air_ms=418 duty_pct=0.516 credit_ms=320
+81728 STATE x=65625 y=18553 z=50000 vx=1181 vy=-1614 vz=0 hdg=30620
+82078 REJ reason=CRC len=47 rssi=-81.0 snr=-3.0 claims=f02470ad4b0a ver=1 team=169
+82130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=4053 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+82130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=810 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+82130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/138 tot_n=161 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+82228 SUM task=radio up=1 tx=9 skip=0 tx_err=0 rx=0 rej=24 hidden=0 air_ms=418 duty_pct=0.509 credit_ms=329
+82228 STATE x=66233 y=17760 z=50000 vx=1250 vy=-1561 vz=0 hdg=30870
+82728 STATE x=66876 y=16994 z=50000 vx=1317 vy=-1505 vz=0 hdg=31120
+83130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=4103 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+83130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/1 period_us_range=99999..100001 exec_us=15/16 tot_n=820 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+83130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/207/25/425/414 period_us_range=500000..500414 exec_us=153/166 tot_n=163 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+83228 SUM task=radio up=1 tx=9 skip=0 tx_err=0 rx=0 rej=24 hidden=0 air_ms=418 duty_pct=0.503 credit_ms=338
+83228 STATE x=67552 y=16257 z=50000 vx=1382 vy=-1446 vz=0 hdg=31370
+83728 STATE x=68259 y=15550 z=50000 vx=1444 vy=-1384 vz=0 hdg=31620
+84130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=4153 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+84130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=830 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+84130 SUM task=telem period_us=500000 n=3 miss=0 late_us=28/148/50/400/388 period_us_range=499614..500360 exec_us=128/130 tot_n=166 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+84228 SUM task=radio up=1 tx=9 skip=0 tx_err=0 rx=0 rej=24 hidden=0 air_ms=418 duty_pct=0.497 credit_ms=347
+84228 STATE x=68999 y=14878 z=50000 vx=1574 vy=-1234 vz=0 hdg=32190
+84728 STATE x=69889 y=14437 z=50000 vx=1926 vy=-538 vz=0 hdg=34440
+85130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/31 tot_n=4203 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+85130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=840 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+85130 SUM task=telem period_us=500000 n=2 miss=0 late_us=28/202/50/400/377 period_us_range=499651..500349 exec_us=130/133 tot_n=168 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+85228 SUM task=radio up=1 tx=9 skip=0 tx_err=0 rx=0 rej=24 hidden=0 air_ms=418 duty_pct=0.491 credit_ms=356
+85228 STATE x=70881 y=14369 z=50000 vx=1986 vy=240 vz=0 hdg=690
+85728 STATE x=71822 y=14686 z=50000 vx=1742 vy=982 vz=0 hdg=2940
+85826 PKT seq=9 hex=010014f024f9ad69f0000900000055033800011938000039c80000c350000007d000000000000000000d3e0cf4f59d
+85872 TX seq=9 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8008 credit_ms=315
+86130 SUM task=physics period_us=20000 n=51 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=27/33 tot_n=4254 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+86130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=850 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+86228 STATE x=72598 y=15313 z=50000 vx=1460 vy=1367 vz=0 hdg=4310
+86274 SUM task=radio up=1 tx=10 skip=0 tx_err=0 rx=0 rej=24 hidden=0 air_ms=464 duty_pct=0.539 credit_ms=319
+86728 STATE x=73312 y=16013 z=50000 vx=1399 vy=1429 vz=0 hdg=4560
+87130 SUM task=physics period_us=20000 n=51 miss=0 late_us=0/2/25/25/4 period_us_range=19996..20004 exec_us=23/32 tot_n=4305 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+87130 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=13/15 tot_n=861 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+87130 SUM task=telem period_us=500000 n=3 miss=0 late_us=16/143/50/400/387 period_us_range=499641..500359 exec_us=140/172 tot_n=171 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+87228 STATE x=73995 y=16743 z=50000 vx=1336 vy=1489 vz=0 hdg=4810
+87274 SUM task=radio up=1 tx=10 skip=0 tx_err=0 rx=0 rej=24 hidden=0 air_ms=464 duty_pct=0.533 credit_ms=328
+87728 STATE x=74646 y=17502 z=50000 vx=1269 vy=1545 vz=0 hdg=5060
+88130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/2/25/25/4 period_us_range=19996..20004 exec_us=20/23 tot_n=4355 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+88130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=14/15 tot_n=871 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+88130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499984..500000 exec_us=134/140 tot_n=174 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+88228 STATE x=75263 y=18289 z=50000 vx=1201 vy=1599 vz=0 hdg=5310
+88274 SUM task=radio up=1 tx=10 skip=0 tx_err=0 rx=0 rej=24 hidden=0 air_ms=464 duty_pct=0.527 credit_ms=337
+88331 REJ reason=CRC len=47 rssi=-72.0 snr=-3.0 claims=804689d0a0ba ver=48 team=33
+88728 STATE x=75845 y=19102 z=50000 vx=1130 vy=1650 vz=0 hdg=5560
+89130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4405 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+89130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=881 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+89130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=153/179 tot_n=176 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+89228 STATE x=76391 y=19940 z=50000 vx=1057 vy=1698 vz=0 hdg=5810
+89231 SUM task=radio up=1 tx=10 skip=0 tx_err=0 rx=0 rej=25 hidden=0 air_ms=464 duty_pct=0.521 credit_ms=346
+89728 STATE x=76900 y=20801 z=50000 vx=982 vy=1742 vz=0 hdg=6060
+90130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4455 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+90130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=891 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+90228 STATE x=77371 y=21683 z=50000 vx=905 vy=1784 vz=0 hdg=6310
+90231 SUM task=radio up=1 tx=10 skip=0 tx_err=0 rx=0 rej=25 hidden=0 air_ms=464 duty_pct=0.516 credit_ms=355
+90728 STATE x=77803 y=22584 z=50000 vx=826 vy=1821 vz=0 hdg=6560
+91130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4505 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+91130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=901 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+91130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/139 tot_n=179 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+91228 STATE x=78195 y=23504 z=50000 vx=746 vy=1856 vz=0 hdg=6810
+91231 SUM task=radio up=1 tx=10 skip=0 tx_err=0 rx=0 rej=25 hidden=0 air_ms=464 duty_pct=0.510 credit_ms=364
+91728 STATE x=78547 y=24440 z=50000 vx=664 vy=1886 vz=0 hdg=7060
+92130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4555 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+92130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=911 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+92130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=137/143 tot_n=181 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+92228 STATE x=78858 y=25391 z=50000 vx=581 vy=1914 vz=0 hdg=7310
+92231 SUM task=radio up=1 tx=10 skip=0 tx_err=0 rx=0 rej=25 hidden=0 air_ms=464 duty_pct=0.504 credit_ms=373
+92728 STATE x=79127 y=26354 z=50000 vx=497 vy=1937 vz=0 hdg=7560
+93130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4605 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+93130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=921 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+93130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/139 tot_n=183 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+93228 STATE x=79353 y=27328 z=50000 vx=412 vy=1957 vz=0 hdg=7810
+93231 SUM task=radio up=1 tx=10 skip=0 tx_err=0 rx=0 rej=25 hidden=0 air_ms=464 duty_pct=0.499 credit_ms=383
+93728 STATE x=79537 y=28310 z=50000 vx=327 vy=1973 vz=0 hdg=8060
+94130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4655 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+94130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=931 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+94130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=137/143 tot_n=185 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+94228 STATE x=79678 y=29300 z=50000 vx=240 vy=1986 vz=0 hdg=8310
+94231 SUM task=radio up=1 tx=10 skip=0 tx_err=0 rx=0 rej=25 hidden=0 air_ms=464 duty_pct=0.494 credit_ms=392
+94626 PKT seq=10 hex=010014f024f9ad69f0000a0000005e027000013790000075900000c350000007d00000000000000000213e7f26f1b6
+94672 TX seq=10 len=47 ok=1 toa_us=47000 air_us=46489 gap_ms=8800 credit_ms=349
+94728 STATE x=79776 y=30296 z=50000 vx=153 vy=1994 vz=0 hdg=8560
+95130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4705 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+95130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=941 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+95130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/139 tot_n=187 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+95228 STATE x=79830 y=31294 z=50000 vx=66 vy=1999 vz=0 hdg=8810
+95275 SUM task=radio up=1 tx=11 skip=0 tx_err=0 rx=0 rej=25 hidden=0 air_ms=511 duty_pct=0.537 credit_ms=354
+95728 STATE x=79840 y=32294 z=50000 vx=-21 vy=2000 vz=0 hdg=9060
+96130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4755 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+96130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=951 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+96130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/5/25/25/16 period_us_range=499984..500016 exec_us=155/206 tot_n=190 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+96228 STATE x=79807 y=33293 z=50000 vx=-108 vy=1997 vz=0 hdg=9310
+96275 SUM task=radio up=1 tx=11 skip=0 tx_err=0 rx=0 rej=25 hidden=0 air_ms=511 duty_pct=0.532 credit_ms=363
+96728 STATE x=79730 y=34290 z=50000 vx=-195 vy=1990 vz=0 hdg=9560
+97130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4805 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+97130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=961 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+97130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=133/139 tot_n=192 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+97228 STATE x=79610 y=35283 z=50000 vx=-282 vy=1980 vz=0 hdg=9810
+97275 SUM task=radio up=1 tx=11 skip=0 tx_err=0 rx=0 rej=25 hidden=0 air_ms=511 duty_pct=0.526 credit_ms=373
+97728 STATE x=79447 y=36269 z=50000 vx=-368 vy=1966 vz=0 hdg=10060
+97837 REJ reason=CRC len=47 rssi=-88.5 snr=-2.5 claims=904500d85dd4 ver=49 team=169
+98130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4855 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+98130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=971 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+98228 STATE x=79241 y=37248 z=50000 vx=-453 vy=1948 vz=0 hdg=10310
+98237 SUM task=radio up=1 tx=11 skip=0 tx_err=0 rx=0 rej=26 hidden=0 air_ms=511 duty_pct=0.521 credit_ms=381
+98728 STATE x=78992 y=38216 z=50000 vx=-538 vy=1926 vz=0 hdg=10560
+98969 REJ reason=CRC len=47 rssi=-71.5 snr=-2.5 claims=90150ad8a22c ver=48 team=161
+99130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4905 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+99130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=981 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+99130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=142/164 tot_n=195 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+99228 STATE x=78701 y=39173 z=50000 vx=-621 vy=1901 vz=0 hdg=10810
+99270 SUM task=radio up=1 tx=11 skip=0 tx_err=0 rx=0 rej=27 hidden=0 air_ms=511 duty_pct=0.516 credit_ms=391
+99728 STATE x=78369 y=40116 z=50000 vx=-704 vy=1872 vz=0 hdg=11060
+99958 REJ reason=CRC len=47 rssi=-80.5 snr=-2.5 claims=f02479ad6b0c ver=9 team=169
+100130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=4955 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+100130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=991 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+100130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=146/160 tot_n=198 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+100228 STATE x=77996 y=41044 z=50000 vx=-785 vy=1840 vz=0 hdg=11310
+100258 SUM task=radio up=1 tx=11 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=511 duty_pct=0.510 credit_ms=400
+100728 STATE x=77583 y=41955 z=50000 vx=-864 vy=1804 vz=0 hdg=11560
+101130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=5005 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+101130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1001 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+101130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=150/160 tot_n=200 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+101228 STATE x=77131 y=42846 z=50000 vx=-942 vy=1764 vz=0 hdg=11810
+101258 SUM task=radio up=1 tx=11 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=511 duty_pct=0.505 credit_ms=409
+101728 STATE x=76640 y=43717 z=50000 vx=-1018 vy=1721 vz=0 hdg=12060
+102130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=5055 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+102130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1011 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+102228 STATE x=76112 y=44566 z=50000 vx=-1092 vy=1675 vz=0 hdg=12310
+102258 SUM task=radio up=1 tx=11 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=511 duty_pct=0.500 credit_ms=418
+102728 STATE x=75547 y=45391 z=50000 vx=-1164 vy=1626 vz=0 hdg=12560
+103130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=5105 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+103130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1021 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+103130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/138 tot_n=203 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+103228 STATE x=74946 y=46191 z=50000 vx=-1234 vy=1574 vz=0 hdg=12810
+103248 PKT seq=11 hex=010014f024f9ad69f0000b0000006700f6000124aa0000b48e0000c350000007d0000000000000000032140ae95f53
+103249 SUM task=radio up=1 tx=11 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=511 duty_pct=0.496 credit_ms=380
+103294 TX seq=11 len=47 ok=1 toa_us=47000 air_us=46490 gap_ms=8621 credit_ms=381
+103728 STATE x=74312 y=46964 z=50000 vx=-1302 vy=1519 vz=0 hdg=13060
+104130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=5155 tot_miss=0 tot_late_max_us=6 tot_exec_max_us=202
+104130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1031 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+104130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/142 tot_n=205 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+104228 STATE x=73644 y=47708 z=50000 vx=-1367 vy=1460 vz=0 hdg=13310
+104246 SUM task=radio up=1 tx=12 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=557 duty_pct=0.536 credit_ms=390
+104728 STATE x=72944 y=48422 z=50000 vx=-1429 vy=1399 vz=0 hdg=13560
+105130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/8 period_us_range=19996..20004 exec_us=22/24 tot_n=5205 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+105130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1041 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+105130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/8/25/25/16 period_us_range=499984..500016 exec_us=161/192 tot_n=207 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+105228 STATE x=72214 y=49106 z=50000 vx=-1489 vy=1336 vz=0 hdg=13810
+105246 SUM task=radio up=1 tx=12 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=557 duty_pct=0.530 credit_ms=399
+105728 STATE x=71455 y=49756 z=50000 vx=-1545 vy=1269 vz=0 hdg=14060
+106130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=5255 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+106130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1051 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+106130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/138 tot_n=209 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+106228 STATE x=70668 y=50373 z=50000 vx=-1599 vy=1201 vz=0 hdg=14310
+106246 SUM task=radio up=1 tx=12 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=557 duty_pct=0.525 credit_ms=408
+106728 STATE x=69855 y=50955 z=50000 vx=-1650 vy=1130 vz=0 hdg=14560
+107130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5305 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+107130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1061 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+107130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/134 tot_n=211 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+107228 STATE x=69017 y=51501 z=50000 vx=-1698 vy=1057 vz=0 hdg=14810
+107246 SUM task=radio up=1 tx=12 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=557 duty_pct=0.521 credit_ms=417
+107728 STATE x=68157 y=52010 z=50000 vx=-1742 vy=982 vz=0 hdg=15060
+108130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5355 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+108130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1071 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+108130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/138 tot_n=213 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+108228 STATE x=67275 y=52481 z=50000 vx=-1784 vy=905 vz=0 hdg=15310
+108246 SUM task=radio up=1 tx=12 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=557 duty_pct=0.516 credit_ms=426
+108728 STATE x=66373 y=52913 z=50000 vx=-1821 vy=826 vz=0 hdg=15560
+109130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5405 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+109130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1081 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+109130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/136 tot_n=216 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+109228 STATE x=65453 y=53306 z=50000 vx=-1856 vy=746 vz=0 hdg=15810
+109246 SUM task=radio up=1 tx=12 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=557 duty_pct=0.511 credit_ms=435
+109728 STATE x=64517 y=53658 z=50000 vx=-1886 vy=664 vz=0 hdg=16060
+110130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5455 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+110130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1091 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+110228 STATE x=63567 y=53968 z=50000 vx=-1914 vy=581 vz=0 hdg=16310
+110246 SUM task=radio up=1 tx=12 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=557 duty_pct=0.506 credit_ms=445
+110728 STATE x=62604 y=54237 z=50000 vx=-1937 vy=497 vz=0 hdg=16560
+111130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5505 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+111130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1101 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+111130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=129/132 tot_n=219 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+111228 STATE x=61630 y=54464 z=50000 vx=-1957 vy=412 vz=0 hdg=16810
+111246 SUM task=radio up=1 tx=12 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=557 duty_pct=0.502 credit_ms=454
+111728 STATE x=60647 y=54648 z=50000 vx=-1973 vy=327 vz=0 hdg=17060
+112084 PKT seq=12 hex=010014f024f9ad69f0000c0000007000520000ea1f0000d5e10000c350000007d0ffffffff0000000043584e0c7008
+112130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5555 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+112130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1111 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+112130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/136 tot_n=221 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+112130 TX seq=12 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8835 credit_ms=415
+112228 STATE x=59657 y=54789 z=50000 vx=-1986 vy=240 vz=0 hdg=17310
+112233 SUM task=radio up=1 tx=13 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=604 duty_pct=0.539 credit_ms=416
+112728 STATE x=58662 y=54886 z=50000 vx=-1994 vy=153 vz=0 hdg=17560
+113130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5605 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+113130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1121 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+113130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/6/25/25/12 period_us_range=500000..500012 exec_us=167/203 tot_n=223 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+113228 STATE x=57663 y=54940 z=50000 vx=-1999 vy=66 vz=0 hdg=17810
+113233 SUM task=radio up=1 tx=13 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=604 duty_pct=0.534 credit_ms=425
+113728 STATE x=56663 y=54951 z=50000 vx=-2000 vy=-21 vz=0 hdg=18060
+114130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5655 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+114130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1131 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+114130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499988..500000 exec_us=136/144 tot_n=226 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+114228 STATE x=55664 y=54918 z=50000 vx=-1997 vy=-108 vz=0 hdg=18310
+114233 SUM task=radio up=1 tx=13 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=604 duty_pct=0.529 credit_ms=434
+114728 STATE x=54667 y=54841 z=50000 vx=-1990 vy=-195 vz=0 hdg=18560
+115130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5705 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+115130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1141 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+115130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/144 tot_n=228 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+115228 STATE x=53674 y=54721 z=50000 vx=-1980 vy=-282 vz=0 hdg=18810
+115233 SUM task=radio up=1 tx=13 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=604 duty_pct=0.525 credit_ms=443
+115728 STATE x=52688 y=54557 z=50000 vx=-1966 vy=-368 vz=0 hdg=19060
+116130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5755 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+116130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1151 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+116228 STATE x=51710 y=54351 z=50000 vx=-1948 vy=-453 vz=0 hdg=19310
+116233 SUM task=radio up=1 tx=13 skip=0 tx_err=0 rx=0 rej=28 hidden=0 air_ms=604 duty_pct=0.520 credit_ms=452
+116718 REJ reason=CRC len=47 rssi=-84.5 snr=-4.5 claims=802680d43411 ver=48 team=161
+116728 STATE x=50741 y=54103 z=50000 vx=-1926 vy=-538 vz=0 hdg=19560
+117130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5805 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+117130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1161 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+117130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/140 tot_n=231 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+117228 STATE x=49784 y=53812 z=50000 vx=-1901 vy=-621 vz=0 hdg=19810
+117268 SUM task=radio up=1 tx=13 skip=0 tx_err=0 rx=0 rej=29 hidden=0 air_ms=604 duty_pct=0.516 credit_ms=462
+117728 STATE x=48841 y=53480 z=50000 vx=-1872 vy=-704 vz=0 hdg=20060
+118118 REJ reason=CRC len=47 rssi=-81.5 snr=-2.5 claims=f06470ad6b9a ver=48 team=161
+118130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5855 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+118130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1171 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+118130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=156/179 tot_n=233 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+118228 STATE x=47913 y=53107 z=50000 vx=-1840 vy=-785 vz=0 hdg=20310
+118268 SUM task=radio up=1 tx=13 skip=0 tx_err=0 rx=0 rej=30 hidden=0 air_ms=604 duty_pct=0.511 credit_ms=471
+118728 STATE x=47003 y=52694 z=50000 vx=-1804 vy=-864 vz=0 hdg=20560
+119130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5905 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+119130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1181 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+119130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=154/164 tot_n=235 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+119228 STATE x=46111 y=52241 z=50000 vx=-1764 vy=-942 vz=0 hdg=20810
+119268 SUM task=radio up=1 tx=13 skip=0 tx_err=0 rx=0 rej=30 hidden=0 air_ms=604 duty_pct=0.507 credit_ms=480
+119728 STATE x=45240 y=51750 z=50000 vx=-1721 vy=-1018 vz=0 hdg=21060
+120130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=5955 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+120130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1191 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+120130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=138/144 tot_n=238 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+120130 HIST task=physics bin_us=25 counts=5955
+120130 HIST task=ctrl bin_us=25 counts=1191
+120130 HIST task=telem bin_us=25 counts=216,11,0,0,0,0,0,0,0,0,0,0,0,0,0,6,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+120130 SYS free_heap=263272 min_free_heap=258520 log_drops=0 stack_free=physics:3488,radio_io:4580,ctrl:5612,telem:5200
+120228 STATE x=44391 y=51222 z=50000 vx=-1675 vy=-1092 vz=0 hdg=21310
+120268 SUM task=radio up=1 tx=13 skip=0 tx_err=0 rx=0 rej=30 hidden=0 air_ms=604 duty_pct=0.503 credit_ms=489
+120451 REJ reason=CRC len=47 rssi=-73.8 snr=-2.8 claims=804580d4aa1c ver=48 team=33
+120728 STATE x=43566 y=50657 z=50000 vx=-1626 vy=-1164 vz=0 hdg=21560
+121028 PKT seq=13 hex=010014f024f9ad69f0000d00000079001a0000a84b0000c47d0000c350000007d0000000000000000054ce921ac9c5
+121074 TX seq=13 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8944 credit_ms=450
+121130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6005 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+121130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1201 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=16
+121130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=161/189 tot_n=240 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+121156 REJ reason=CRC len=47 rssi=-92.2 snr=-2.2 claims=90450ad8fd72 ver=1 team=161
+121228 STATE x=42766 y=50057 z=50000 vx=-1574 vy=-1234 vz=0 hdg=21810
+121257 SUM task=radio up=1 tx=14 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=650 duty_pct=0.537 credit_ms=451
+121728 STATE x=41994 y=49422 z=50000 vx=-1519 vy=-1302 vz=0 hdg=22060
+122130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/6 period_us_range=19996..20004 exec_us=23/25 tot_n=6055 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+122130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/3/25/50/39 period_us_range=99961..100039 exec_us=15/15 tot_n=1211 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+122228 STATE x=41249 y=48754 z=50000 vx=-1460 vy=-1367 vz=0 hdg=22310
+122257 SUM task=radio up=1 tx=14 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=650 duty_pct=0.533 credit_ms=461
+122728 STATE x=40535 y=48055 z=50000 vx=-1399 vy=-1429 vz=0 hdg=22560
+123130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6105 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+123130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1221 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+123130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/5/25/25/16 period_us_range=499984..500016 exec_us=155/189 tot_n=243 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+123228 STATE x=39852 y=47325 z=50000 vx=-1336 vy=-1489 vz=0 hdg=22810
+123257 SUM task=radio up=1 tx=14 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=650 duty_pct=0.528 credit_ms=470
+123728 STATE x=39201 y=46565 z=50000 vx=-1269 vy=-1545 vz=0 hdg=23060
+124130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6155 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+124130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1231 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+124130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/142 tot_n=246 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+124228 STATE x=38584 y=45778 z=50000 vx=-1201 vy=-1599 vz=0 hdg=23310
+124257 SUM task=radio up=1 tx=14 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=650 duty_pct=0.524 credit_ms=479
+124728 STATE x=38002 y=44965 z=50000 vx=-1130 vy=-1650 vz=0 hdg=23560
+125130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6205 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+125130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1241 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+125228 STATE x=37456 y=44128 z=50000 vx=-1057 vy=-1698 vz=0 hdg=23810
+125257 SUM task=radio up=1 tx=14 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=650 duty_pct=0.520 credit_ms=488
+125728 STATE x=36947 y=43267 z=50000 vx=-982 vy=-1742 vz=0 hdg=24060
+126130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6255 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+126130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1251 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+126130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/138 tot_n=249 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+126228 STATE x=36476 y=42385 z=50000 vx=-905 vy=-1784 vz=0 hdg=24310
+126257 SUM task=radio up=1 tx=14 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=650 duty_pct=0.516 credit_ms=497
+126728 STATE x=36044 y=41483 z=50000 vx=-826 vy=-1821 vz=0 hdg=24560
+127130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6305 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+127130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1261 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+127130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/140 tot_n=252 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+127228 STATE x=35652 y=40564 z=50000 vx=-746 vy=-1856 vz=0 hdg=24810
+127257 SUM task=radio up=1 tx=14 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=650 duty_pct=0.512 credit_ms=506
+127728 STATE x=35300 y=39628 z=50000 vx=-664 vy=-1886 vz=0 hdg=25060
+128130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6355 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+128130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1271 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+128130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/140 tot_n=254 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+128228 STATE x=34989 y=38677 z=50000 vx=-581 vy=-1914 vz=0 hdg=25310
+128257 SUM task=radio up=1 tx=14 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=650 duty_pct=0.508 credit_ms=516
+128728 STATE x=34720 y=37714 z=50000 vx=-497 vy=-1937 vz=0 hdg=25560
+129130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6405 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+129130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1281 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+129228 STATE x=34494 y=36740 z=50000 vx=-412 vy=-1957 vz=0 hdg=25810
+129257 SUM task=radio up=1 tx=14 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=650 duty_pct=0.504 credit_ms=525
+129595 PKT seq=14 hex=010014f024f9ad69f0000e0000008102510000863500008cc10000c350000007d0000000000000000065868945ea6e
+129641 TX seq=14 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8567 credit_ms=481
+129728 STATE x=34310 y=35757 z=50000 vx=-327 vy=-1973 vz=0 hdg=26060
+130130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6455 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+130130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1291 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+130130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/136 tot_n=257 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+130228 STATE x=34169 y=34767 z=50000 vx=-240 vy=-1986 vz=0 hdg=26310
+130244 SUM task=radio up=1 tx=15 skip=0 tx_err=0 rx=0 rej=32 hidden=0 air_ms=697 duty_pct=0.536 credit_ms=487
+130728 STATE x=34071 y=33772 z=50000 vx=-153 vy=-1994 vz=0 hdg=26560
+131130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/5 period_us_range=19996..20004 exec_us=23/25 tot_n=6505 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+131130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1301 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+131130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/4/25/25/12 period_us_range=499988..500012 exec_us=159/211 tot_n=260 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+131160 REJ reason=CRC len=47 rssi=-71.0 snr=-2.0 claims=90450ad8ab7c ver=48 team=173
+131228 STATE x=34017 y=32774 z=50000 vx=-66 vy=-1999 vz=0 hdg=26810
+131260 SUM task=radio up=1 tx=15 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=697 duty_pct=0.532 credit_ms=496
+131728 STATE x=34007 y=31774 z=50000 vx=21 vy=-2000 vz=0 hdg=27060
+132130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6555 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+132130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1311 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+132130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=162/178 tot_n=262 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+132228 STATE x=34040 y=30774 z=50000 vx=108 vy=-1997 vz=0 hdg=27310
+132260 SUM task=radio up=1 tx=15 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=697 duty_pct=0.528 credit_ms=505
+132728 STATE x=34117 y=29778 z=50000 vx=195 vy=-1990 vz=0 hdg=27560
+133130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6605 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+133130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1321 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+133228 STATE x=34237 y=28785 z=50000 vx=282 vy=-1980 vz=0 hdg=27810
+133260 SUM task=radio up=1 tx=15 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=697 duty_pct=0.524 credit_ms=514
+133728 STATE x=34400 y=27798 z=50000 vx=368 vy=-1966 vz=0 hdg=28060
+134130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6655 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+134130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1331 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+134130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=137/144 tot_n=265 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+134228 STATE x=34606 y=26820 z=50000 vx=453 vy=-1948 vz=0 hdg=28310
+134260 SUM task=radio up=1 tx=15 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=697 duty_pct=0.520 credit_ms=524
+134728 STATE x=34855 y=25851 z=50000 vx=538 vy=-1926 vz=0 hdg=28560
+135130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6705 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+135130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1341 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+135130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=141/148 tot_n=268 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+135228 STATE x=35146 y=24895 z=50000 vx=621 vy=-1901 vz=0 hdg=28810
+135260 SUM task=radio up=1 tx=15 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=697 duty_pct=0.516 credit_ms=533
+135728 STATE x=35478 y=23952 z=50000 vx=704 vy=-1872 vz=0 hdg=29060
+136130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6755 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+136130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1351 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+136130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=140/148 tot_n=270 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+136228 STATE x=35851 y=23024 z=50000 vx=785 vy=-1840 vz=0 hdg=29310
+136260 SUM task=radio up=1 tx=15 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=697 duty_pct=0.512 credit_ms=542
+136728 STATE x=36264 y=22113 z=50000 vx=864 vy=-1804 vz=0 hdg=29560
+137130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6805 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+137130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1361 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+137228 STATE x=36716 y=21221 z=50000 vx=942 vy=-1764 vz=0 hdg=29810
+137260 SUM task=radio up=1 tx=15 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=697 duty_pct=0.508 credit_ms=551
+137728 STATE x=37207 y=20350 z=50000 vx=1018 vy=-1721 vz=0 hdg=30060
+138130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6855 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+138130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1371 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+138130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=137/144 tot_n=273 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+138228 STATE x=37735 y=19501 z=50000 vx=1092 vy=-1675 vz=0 hdg=30310
+138260 SUM task=radio up=1 tx=15 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=697 duty_pct=0.505 credit_ms=560
+138289 PKT seq=15 hex=010014f024f9ad69f0000f0000008a011f000093a900004bc90000c350000007d000000000000000007684f1a95c93
+138335 TX seq=15 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8694 credit_ms=514
+138728 STATE x=38300 y=18676 z=50000 vx=1164 vy=-1626 vz=0 hdg=30560
+139130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=6905 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+139130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1381 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+139130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/5/25/25/16 period_us_range=500000..500016 exec_us=159/196 tot_n=276 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+139228 STATE x=38901 y=17877 z=50000 vx=1234 vy=-1574 vz=0 hdg=30810
+139238 SUM task=radio up=1 tx=16 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=743 duty_pct=0.535 credit_ms=522
+139728 STATE x=39535 y=17104 z=50000 vx=1302 vy=-1519 vz=0 hdg=31060
+140130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/26 tot_n=6955 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+140130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1391 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+140228 STATE x=40203 y=16360 z=50000 vx=1367 vy=-1460 vz=0 hdg=31310
+140238 SUM task=radio up=1 tx=16 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=743 duty_pct=0.531 credit_ms=531
+140728 STATE x=40903 y=15645 z=50000 vx=1429 vy=-1399 vz=0 hdg=31560
+141130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=7005 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+141130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1401 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+141130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499984..500000 exec_us=136/138 tot_n=279 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+141228 STATE x=41633 y=14963 z=50000 vx=1507 vy=-1315 vz=0 hdg=31890
+141238 SUM task=radio up=1 tx=16 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=743 duty_pct=0.527 credit_ms=541
+141728 STATE x=42499 y=14475 z=50000 vx=1896 vy=-638 vz=0 hdg=34140
+142130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/31 tot_n=7055 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+142130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1411 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+142130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/136 tot_n=282 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+142228 STATE x=43485 y=14355 z=50000 vx=1995 vy=136 vz=0 hdg=390
+142238 SUM task=radio up=1 tx=16 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=743 duty_pct=0.523 credit_ms=550
+142728 STATE x=44442 y=14623 z=50000 vx=1791 vy=889 vz=0 hdg=2640
+143130 SUM task=physics period_us=20000 n=51 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=26/33 tot_n=7106 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+143130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1421 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+143228 STATE x=45238 y=15221 z=50000 vx=1475 vy=1351 vz=0 hdg=4250
+143238 SUM task=radio up=1 tx=16 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=743 duty_pct=0.520 credit_ms=559
+143728 STATE x=45960 y=15913 z=50000 vx=1414 vy=1414 vz=0 hdg=4500
+144130 SUM task=physics period_us=20000 n=51 miss=0 late_us=0/2/25/25/4 period_us_range=19996..20004 exec_us=23/31 tot_n=7157 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+144130 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=13/15 tot_n=1432 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+144130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=132/136 tot_n=285 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+144228 STATE x=46651 y=16636 z=50000 vx=1351 vy=1475 vz=0 hdg=4750
+144238 SUM task=radio up=1 tx=16 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=743 duty_pct=0.516 credit_ms=568
+144728 STATE x=47309 y=17389 z=50000 vx=1286 vy=1532 vz=0 hdg=5000
+145130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/1/25/25/4 period_us_range=19996..20004 exec_us=20/23 tot_n=7207 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+145130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=14/15 tot_n=1442 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+145130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=133/136 tot_n=288 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+145228 STATE x=47935 y=18169 z=50000 vx=1218 vy=1587 vz=0 hdg=5250
+145238 SUM task=radio up=1 tx=16 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=743 duty_pct=0.512 credit_ms=577
+145728 STATE x=48525 y=18976 z=50000 vx=1147 vy=1638 vz=0 hdg=5500
+146130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7257 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+146130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1452 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+146130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/136 tot_n=290 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+146228 STATE x=49080 y=19808 z=50000 vx=1075 vy=1687 vz=0 hdg=5750
+146238 SUM task=radio up=1 tx=16 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=743 duty_pct=0.509 credit_ms=586
+146471 PKT seq=16 hex=010014f024f9ad69f000100000009201d50000c0b500004ef80000c350000007d0000000000000000016ee247f5d41
+146517 TX seq=16 len=47 ok=1 toa_us=47000 air_us=46490 gap_ms=8181 credit_ms=542
+146728 STATE x=49598 y=20663 z=50000 vx=1000 vy=1732 vz=0 hdg=6000
+147130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7307 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+147130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1462 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+147130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/6/25/25/12 period_us_range=500000..500012 exec_us=171/211 tot_n=292 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+147228 STATE x=50078 y=21540 z=50000 vx=923 vy=1774 vz=0 hdg=6250
+147269 SUM task=radio up=1 tx=17 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=790 duty_pct=0.537 credit_ms=549
+147728 STATE x=50520 y=22437 z=50000 vx=845 vy=1813 vz=0 hdg=6500
+148130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7357 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+148130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1472 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+148228 STATE x=50921 y=23353 z=50000 vx=765 vy=1848 vz=0 hdg=6750
+148269 SUM task=radio up=1 tx=17 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=790 duty_pct=0.533 credit_ms=558
+148728 STATE x=51283 y=24285 z=50000 vx=684 vy=1879 vz=0 hdg=7000
+149130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7407 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+149130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1482 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+149130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499988..500000 exec_us=135/143 tot_n=295 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+149228 STATE x=51604 y=25232 z=50000 vx=601 vy=1907 vz=0 hdg=7250
+149269 SUM task=radio up=1 tx=17 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=790 duty_pct=0.530 credit_ms=567
+149728 STATE x=51883 y=26193 z=50000 vx=518 vy=1932 vz=0 hdg=7500
+150130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7457 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+150130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1492 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+150130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/139 tot_n=297 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+150228 STATE x=52119 y=27164 z=50000 vx=433 vy=1953 vz=0 hdg=7750
+150269 SUM task=radio up=1 tx=17 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=790 duty_pct=0.526 credit_ms=576
+150728 STATE x=52314 y=28145 z=50000 vx=347 vy=1970 vz=0 hdg=8000
+151130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7507 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+151130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1502 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+151130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=137/143 tot_n=299 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+151228 STATE x=52465 y=29133 z=50000 vx=261 vy=1983 vz=0 hdg=8250
+151269 SUM task=radio up=1 tx=17 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=790 duty_pct=0.523 credit_ms=586
+151728 STATE x=52573 y=30127 z=50000 vx=174 vy=1992 vz=0 hdg=8500
+152130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7557 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+152130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1512 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+152130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/139 tot_n=301 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+152228 STATE x=52637 y=31125 z=50000 vx=87 vy=1998 vz=0 hdg=8750
+152269 SUM task=radio up=1 tx=17 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=790 duty_pct=0.519 credit_ms=595
+152728 STATE x=52658 y=32125 z=50000 vx=0 vy=2000 vz=0 hdg=9000
+153130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7607 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+153130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1522 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+153130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/143 tot_n=304 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+153228 STATE x=52636 y=33125 z=50000 vx=-87 vy=1998 vz=0 hdg=9250
+153269 SUM task=radio up=1 tx=17 skip=0 tx_err=0 rx=0 rej=33 hidden=0 air_ms=790 duty_pct=0.516 credit_ms=604
+153728 STATE x=52569 y=34122 z=50000 vx=-174 vy=1992 vz=0 hdg=9500
+154130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7657 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+154130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1532 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+154130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/143 tot_n=306 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+154177 REJ reason=CRC len=47 rssi=-87.2 snr=-2.2 claims=f02470ad6bcc ver=1 team=161
+154227 SUM task=radio up=1 tx=17 skip=0 tx_err=0 rx=0 rej=34 hidden=0 air_ms=790 duty_pct=0.513 credit_ms=613
+154228 STATE x=52460 y=35116 z=50000 vx=-261 vy=1983 vz=0 hdg=9750
+154728 STATE x=52307 y=36104 z=50000 vx=-347 vy=1970 vz=0 hdg=10000
+155083 PKT seq=17 hex=010014f024f9ad69f000110000009b00510000cbca00008fcb0000c350000007d0000000000000000027c43208dadb
+155129 TX seq=17 len=47 ok=1 toa_us=47000 air_us=46491 gap_ms=8612 credit_ms=574
+155132 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7707 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+155132 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1542 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+155228 STATE x=52111 y=37085 z=50000 vx=-433 vy=1953 vz=0 hdg=10250
+155231 SUM task=radio up=1 tx=18 skip=0 tx_err=0 rx=0 rej=34 hidden=0 air_ms=836 duty_pct=0.539 credit_ms=575
+155728 STATE x=51872 y=38056 z=50000 vx=-518 vy=1932 vz=0 hdg=10500
+156130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7757 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+156130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1552 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+156130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/5/25/25/16 period_us_range=500000..500016 exec_us=158/180 tot_n=309 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+156228 STATE x=51592 y=39016 z=50000 vx=-601 vy=1907 vz=0 hdg=10750
+156231 SUM task=radio up=1 tx=18 skip=0 tx_err=0 rx=0 rej=34 hidden=0 air_ms=836 duty_pct=0.536 credit_ms=584
+156728 STATE x=51269 y=39962 z=50000 vx=-684 vy=1879 vz=0 hdg=11000
+157130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7807 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+157130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1562 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+157130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499984..500000 exec_us=137/140 tot_n=312 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+157228 STATE x=50906 y=40894 z=50000 vx=-765 vy=1848 vz=0 hdg=11250
+157231 SUM task=radio up=1 tx=18 skip=0 tx_err=0 rx=0 rej=34 hidden=0 air_ms=836 duty_pct=0.532 credit_ms=593
+157728 STATE x=50503 y=41809 z=50000 vx=-845 vy=1813 vz=0 hdg=11500
+158130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7857 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+158130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1572 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+158130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=138/140 tot_n=314 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+158228 STATE x=50060 y=42705 z=50000 vx=-923 vy=1774 vz=0 hdg=11750
+158231 SUM task=radio up=1 tx=18 skip=0 tx_err=0 rx=0 rej=34 hidden=0 air_ms=836 duty_pct=0.529 credit_ms=602
+158728 STATE x=49578 y=43581 z=50000 vx=-1000 vy=1732 vz=0 hdg=12000
+159130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7907 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+159130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1582 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+159228 STATE x=49058 y=44436 z=50000 vx=-1075 vy=1687 vz=0 hdg=12250
+159231 SUM task=radio up=1 tx=18 skip=0 tx_err=0 rx=0 rej=34 hidden=0 air_ms=836 duty_pct=0.526 credit_ms=612
+159728 STATE x=48502 y=45267 z=50000 vx=-1147 vy=1638 vz=0 hdg=12500
+159788 REJ reason=CRC len=47 rssi=-91.2 snr=-2.2 claims=f02479ad6b5c ver=48 team=161
+160130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=7957 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+160130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1592 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+160130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=137/138 tot_n=317 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+160228 STATE x=47910 y=46073 z=50000 vx=-1218 vy=1587 vz=0 hdg=12750
+160238 SUM task=radio up=1 tx=18 skip=0 tx_err=0 rx=0 rej=35 hidden=0 air_ms=836 duty_pct=0.522 credit_ms=621
+160728 STATE x=47284 y=46852 z=50000 vx=-1286 vy=1532 vz=0 hdg=13000
+161130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=8007 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+161130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1602 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+161130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=147/153 tot_n=319 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+161228 STATE x=46624 y=47603 z=50000 vx=-1351 vy=1475 vz=0 hdg=13250
+161238 SUM task=radio up=1 tx=18 skip=0 tx_err=0 rx=0 rej=35 hidden=0 air_ms=836 duty_pct=0.519 credit_ms=630
+161728 STATE x=45932 y=48325 z=50000 vx=-1414 vy=1414 vz=0 hdg=13500
+162130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=8057 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+162130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1612 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+162130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/138 tot_n=322 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+162228 STATE x=45209 y=49016 z=50000 vx=-1475 vy=1351 vz=0 hdg=13750
+162238 SUM task=radio up=1 tx=18 skip=0 tx_err=0 rx=0 rej=35 hidden=0 air_ms=836 duty_pct=0.516 credit_ms=639
+162728 STATE x=44456 y=49674 z=50000 vx=-1532 vy=1286 vz=0 hdg=14000
+163108 REJ reason=CRC len=47 rssi=-71.8 snr=-2.8 claims=90450ad8a21c ver=48 team=173
+163130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=22/24 tot_n=8107 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+163130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1622 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+163130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/137 tot_n=324 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+163166 PKT seq=18 hex=010014f024f9ad69f00012000000a300a40000aafb0000c4320000c350000007d00000000000000000378c86ecbc5a
+163212 TX seq=18 len=47 ok=1 toa_us=47000 air_us=46492 gap_ms=8083 credit_ms=601
+163228 STATE x=43676 y=50299 z=50000 vx=-1587 vy=1218 vz=0 hdg=14250
+163265 SUM task=radio up=1 tx=19 skip=0 tx_err=0 rx=0 rej=36 hidden=0 air_ms=883 duty_pct=0.541 credit_ms=602
+163728 STATE x=42869 y=50890 z=50000 vx=-1638 vy=1147 vz=0 hdg=14500
+164130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8157 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+164130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1632 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+164130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/8/25/25/16 period_us_range=499984..500016 exec_us=162/180 tot_n=326 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+164228 STATE x=42037 y=51445 z=50000 vx=-1687 vy=1075 vz=0 hdg=14750
+164265 SUM task=radio up=1 tx=19 skip=0 tx_err=0 rx=0 rej=36 hidden=0 air_ms=883 duty_pct=0.538 credit_ms=611
+164728 STATE x=41182 y=51963 z=50000 vx=-1732 vy=1000 vz=0 hdg=15000
+165130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8207 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+165130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1642 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+165228 STATE x=40305 y=52443 z=50000 vx=-1774 vy=923 vz=0 hdg=15250
+165265 SUM task=radio up=1 tx=19 skip=0 tx_err=0 rx=0 rej=36 hidden=0 air_ms=883 duty_pct=0.535 credit_ms=620
+165728 STATE x=39408 y=52884 z=50000 vx=-1813 vy=845 vz=0 hdg=15500
+166130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8257 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+166130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1652 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+166130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=131/141 tot_n=329 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+166228 STATE x=38492 y=53286 z=50000 vx=-1848 vy=765 vz=0 hdg=15750
+166265 SUM task=radio up=1 tx=19 skip=0 tx_err=0 rx=0 rej=36 hidden=0 air_ms=883 duty_pct=0.532 credit_ms=629
+166728 STATE x=37560 y=53648 z=50000 vx=-1879 vy=684 vz=0 hdg=16000
+167130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8307 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+167130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1662 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+167130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/144 tot_n=332 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+167228 STATE x=36613 y=53969 z=50000 vx=-1907 vy=601 vz=0 hdg=16250
+167265 SUM task=radio up=1 tx=19 skip=0 tx_err=0 rx=0 rej=36 hidden=0 air_ms=883 duty_pct=0.528 credit_ms=638
+167728 STATE x=35652 y=54248 z=50000 vx=-1932 vy=518 vz=0 hdg=16500
+168130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8357 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+168130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1672 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+168130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=134/144 tot_n=334 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+168228 STATE x=34681 y=54484 z=50000 vx=-1953 vy=433 vz=0 hdg=16750
+168265 SUM task=radio up=1 tx=19 skip=0 tx_err=0 rx=0 rej=36 hidden=0 air_ms=883 duty_pct=0.525 credit_ms=647
+168346 REJ reason=CRC len=47 rssi=-89.2 snr=-2.2 claims=904500d05dd1 ver=1 team=161
+168524 REJ reason=CRC len=47 rssi=-73.5 snr=-2.5 claims=90450ad8922a ver=48 team=161
+168728 STATE x=33700 y=54679 z=50000 vx=-1970 vy=347 vz=0 hdg=17000
+169130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8407 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+169130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1682 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+169130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=142/160 tot_n=336 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+169228 STATE x=32712 y=54830 z=50000 vx=-1983 vy=261 vz=0 hdg=17250
+169274 SUM task=radio up=1 tx=19 skip=0 tx_err=0 rx=0 rej=38 hidden=0 air_ms=883 duty_pct=0.522 credit_ms=657
+169728 STATE x=31718 y=54938 z=50000 vx=-1992 vy=174 vz=0 hdg=17500
+170130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8457 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+170130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1692 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+170228 STATE x=30720 y=55002 z=50000 vx=-1998 vy=87 vz=0 hdg=17750
+170274 SUM task=radio up=1 tx=19 skip=0 tx_err=0 rx=0 rej=38 hidden=0 air_ms=883 duty_pct=0.519 credit_ms=666
+170728 STATE x=29720 y=55023 z=50000 vx=-2000 vy=0 vz=0 hdg=18000
+171130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8507 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+171130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1702 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+171130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=137/148 tot_n=339 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+171228 STATE x=28720 y=55001 z=50000 vx=-1998 vy=-87 vz=0 hdg=18250
+171274 SUM task=radio up=1 tx=19 skip=0 tx_err=0 rx=0 rej=38 hidden=0 air_ms=883 duty_pct=0.516 credit_ms=675
+171603 PKT seq=19 hex=010014f024f9ad69f00013000000ab025900006d3a0000d6aa0000c350000007d000000000000000004808bbe8e470
+171649 TX seq=19 len=47 ok=1 toa_us=47000 air_us=46489 gap_ms=8437 credit_ms=631
+171728 STATE x=27723 y=54934 z=50000 vx=-1992 vy=-174 vz=0 hdg=18500
+172130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8557 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+172130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1712 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+172130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=136/142 tot_n=341 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+172228 STATE x=26729 y=54825 z=50000 vx=-1983 vy=-261 vz=0 hdg=18750
+172252 SUM task=radio up=1 tx=20 skip=0 tx_err=0 rx=0 rej=38 hidden=0 air_ms=929 duty_pct=0.540 credit_ms=637
+172728 STATE x=25741 y=54672 z=50000 vx=-1970 vy=-347 vz=0 hdg=19000
+172988 REJ reason=CRC len=47 rssi=-89.2 snr=-2.2 claims=90450ad85dd1 ver=1 team=161
+173130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8607 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+173130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1722 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+173130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/5/25/25/16 period_us_range=499984..500016 exec_us=155/207 tot_n=344 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+173228 STATE x=24760 y=54476 z=50000 vx=-1953 vy=-433 vz=0 hdg=19250
+173238 SUM task=radio up=1 tx=20 skip=0 tx_err=0 rx=0 rej=39 hidden=0 air_ms=929 duty_pct=0.537 credit_ms=646
+173728 STATE x=23789 y=54237 z=50000 vx=-1932 vy=-518 vz=0 hdg=19500
+173760 REJ reason=CRC len=47 rssi=-73.0 snr=-2.0 claims=90250ad2a2ba ver=48 team=161
+174130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8657 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+174130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1732 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+174130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=148/160 tot_n=346 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+174228 STATE x=22829 y=53957 z=50000 vx=-1907 vy=-601 vz=0 hdg=19750
+174260 SUM task=radio up=1 tx=20 skip=0 tx_err=0 rx=0 rej=40 hidden=0 air_ms=929 duty_pct=0.534 credit_ms=655
+174728 STATE x=21883 y=53634 z=50000 vx=-1879 vy=-684 vz=0 hdg=20000
+175130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8707 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+175130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1742 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+175130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=148/160 tot_n=348 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+175228 STATE x=20951 y=53271 z=50000 vx=-1848 vy=-765 vz=0 hdg=20250
+175260 SUM task=radio up=1 tx=20 skip=0 tx_err=0 rx=0 rej=40 hidden=0 air_ms=929 duty_pct=0.531 credit_ms=664
+175728 STATE x=20036 y=52868 z=50000 vx=-1813 vy=-845 vz=0 hdg=20500
+176130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8757 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+176130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1752 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+176228 STATE x=19140 y=52425 z=50000 vx=-1774 vy=-923 vz=0 hdg=20750
+176260 SUM task=radio up=1 tx=20 skip=0 tx_err=0 rx=0 rej=40 hidden=0 air_ms=929 duty_pct=0.528 credit_ms=674
+176728 STATE x=18264 y=51943 z=50000 vx=-1732 vy=-1000 vz=0 hdg=21000
+177130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8807 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+177130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1762 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+177130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=129/132 tot_n=351 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+177138 REJ reason=CRC len=47 rssi=-90.0 snr=-2.0 claims=f02470ad6b0a ver=49 team=161
+177228 STATE x=17409 y=51423 z=50000 vx=-1687 vy=-1075 vz=0 hdg=21250
+177238 SUM task=radio up=1 tx=20 skip=0 tx_err=0 rx=0 rej=41 hidden=0 air_ms=929 duty_pct=0.525 credit_ms=683
+177728 STATE x=16578 y=50867 z=50000 vx=-1638 vy=-1147 vz=0 hdg=21500
+178130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8857 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+178130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1772 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+178130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=161/185 tot_n=353 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+178228 STATE x=15772 y=50275 z=50000 vx=-1587 vy=-1218 vz=0 hdg=21750
+178238 SUM task=radio up=1 tx=20 skip=0 tx_err=0 rx=0 rej=41 hidden=0 air_ms=929 duty_pct=0.522 credit_ms=692
+178728 STATE x=14993 y=49649 z=50000 vx=-1532 vy=-1286 vz=0 hdg=22000
+179130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=23/25 tot_n=8907 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+179130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1782 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+179130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=135/138 tot_n=356 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+179228 STATE x=14377 y=48869 z=50000 vx=-923 vy=-1774 vz=0 hdg=24250
+179238 SUM task=radio up=1 tx=20 skip=0 tx_err=0 rx=0 rej=41 hidden=0 air_ms=929 duty_pct=0.519 credit_ms=701
+179691 PKT seq=20 hex=010014f024f9ad69f00014000000b302b1000037220000bb780000c350000007d0000000000000000066d0fd19afb4
+179728 STATE x=14107 y=47913 z=50000 vx=-174 vy=-1992 vz=0 hdg=26500
+179737 TX seq=20 len=47 ok=1 toa_us=47000 air_us=46492 gap_ms=8087 credit_ms=659
+180130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=25/31 tot_n=8957 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+180130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1792 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+180130 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/6/25/25/12 period_us_range=500000..500012 exec_us=160/187 tot_n=358 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+180130 HIST task=physics bin_us=25 counts=8957
+180130 HIST task=ctrl bin_us=25 counts=1791,1
+180130 HIST task=telem bin_us=25 counts=336,11,0,0,0,0,0,0,0,0,0,0,0,0,0,6,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+180130 SYS free_heap=263272 min_free_heap=258520 log_drops=0 stack_free=physics:3488,radio_io:4580,ctrl:5612,telem:5200
+180228 STATE x=14223 y=46926 z=50000 vx=601 vy=-1907 vz=0 hdg=28750
+180240 SUM task=radio up=1 tx=21 skip=0 tx_err=0 rx=0 rej=41 hidden=0 air_ms=976 duty_pct=0.542 credit_ms=663
+180728 STATE x=14707 y=46059 z=50000 vx=1286 vy=-1532 vz=0 hdg=31000
+181130 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=26/32 tot_n=9007 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+181130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1802 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+181228 STATE x=15453 y=45395 z=50000 vx=1561 vy=-1250 vz=0 hdg=32130
+181240 SUM task=radio up=1 tx=21 skip=0 tx_err=0 rx=0 rej=41 hidden=0 air_ms=976 duty_pct=0.539 credit_ms=672
+181728 STATE x=16248 y=44788 z=50000 vx=1614 vy=-1181 vz=0 hdg=32380
+182130 SUM task=physics period_us=20000 n=51 miss=0 late_us=0/3/25/25/4 period_us_range=19996..20004 exec_us=25/32 tot_n=9058 tot_miss=0 tot_late_max_us=8 tot_exec_max_us=202
+182130 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=15/15 tot_n=1812 tot_miss=0 tot_late_max_us=39 tot_exec_max_us=16
+182130 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/8 period_us_range=499992..500000 exec_us=146/155 tot_n=361 tot_miss=0 tot_late_max_us=1018 tot_exec_max_us=217
+182228 STATE x=17068 y=44216 z=50000 vx=1664 vy=-1110 vz=0 hdg=32630
+182240 SUM task=radio up=1 tx=21 skip=0 tx_err=0 rx=0 rej=41 hidden=0 air_ms=976 duty_pct=0.536 credit_ms=681
+182386 REJ reason=CRC len=47 rssi=-95.8 snr=-2.8 claims=90450ad85471 ver=0 team=161

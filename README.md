@@ -4,7 +4,7 @@ A simulated multirotor drone on a LILYGO LoRa32 v1.6.1 (ESP32 + SX1276). It runs
 
 The spec is `../Coursework/CW1_Context.md` and the phase plan is `../Coursework/CW1_Plan.md`.
 
-**Current state:** Phase A is done (task skeleton and timing harness). Phase B (LoRa link) is done, tested on two boards (`logs/2026-12-15_phaseB_two-board/`). The radio sends a 47-byte test frame; the real packet, MQTT and swarm logic are still to come.
+**Current state:** Phase A is done (task skeleton and timing harness). Phase B (LoRa link) is done, tested on two boards (`logs/2026-12-15_phaseB_two-board/`). Phase C (packet codec and CMAC) is written and passes its laptop and one-board tests (`logs/2026-12-15_phaseC_one-board/`); its two-board tests will be done together with Phase D's. NTP, MQTT, the replay window, the neighbour table and the swarm logic are still to come.
 
 ## Build, flash and monitor
 
@@ -36,6 +36,18 @@ All node options are under `idf.py menuconfig` → **CW1 node**:
 ## Secrets
 
 Copy `main/secrets.example.h` to `main/secrets.h` and fill it in. `secrets.h` is git-ignored and is never submitted; the submitted zip contains only the template.
+
+To make a team key (once per team), run the separate key generator and paste the line it prints over the `TEAM_KEY` definition in `secrets.h`:
+
+```bash
+cd tools/keygen
+idf.py build
+idf.py -p /dev/ttyACM0 flash monitor     # prints: static const uint8_t TEAM_KEY[16] = { ... };
+```
+
+- Do not save that serial output or take a screenshot of it. Every reset prints a different key, so use one and then flash the node firmware over it.
+- Every board in the team needs the same key.
+- Without `secrets.h`, the default build stops with an error. With the key still all zero, the node runs but keeps its radio off and logs `BOOT radio=off reason=no_key`.
 
 The demo key is the module's published default (Lab10 p.1), selected by `CW1_USE_DEMO_KEY`.
 
@@ -85,7 +97,29 @@ How data passes between tasks:
   - If there is not enough credit, the broadcast is skipped, not delayed, and logged as `SKIP`.
 - **Airtime figures:** the exact value for 47 bytes is 46.21 ms. RadioLib's `getTimeOnAir()` rounds up to whole milliseconds, so the node prints and charges 47 ms. `air_us` in each `TX` line is measured.
 - **Faults:** if the radio does not start, the node keeps running and tries again every 5 s. If a packet is never reported as sent, the chip is reset.
-- **Test frame (Phase B only):** 47 bytes with `version` 0, so other teams' nodes reject it. `team_id`, `node_id` and `seq` are in their agreed places and the rest is a checkable pattern.
+
+## Packet and tag
+
+`packet.c` writes and reads the agreed 47-byte packet; the layout is at the top of `packet.h`. `auth.c` makes and checks its tag. Neither calls ESP-IDF, so the laptop tests run the same code.
+
+- **Byte order:** big-endian, written field by field. A struct is never copied into the buffer.
+- **Tag:** AES-128-CMAC of bytes 0 to 42, keeping the **last** four of its 16 bytes (`tag16[12..15]`). It is compared in constant time.
+- **CMAC on the board:** `cmac_psa.c` uses PSA Crypto. The `mbedtls_cipher_cmac_*()` calls from Lab06 are private in the mbedTLS 4 that ESP-IDF 6 ships.
+- **Velocity:** physics keeps it along the world axes. The packet carries forward / left / up relative to the heading, so it is rotated first.
+- **Receiving:** checks run in this order, and the first failure is the logged reason.
+
+| Reason | Check |
+|---|---|
+| `LEN` | exactly 47 bytes |
+| `VER` | version is 1 |
+| `TAG` | the tag is correct for our key; no field is used before this |
+| `RANGE` | position 0..100000 mm, heading 0..35999, `ts_ms` 0..999, each velocity within ±30 m/s |
+| `TEAM` | `team_id` is ours |
+
+- **Flags:** we send 0 and accept any value, which is shown in the `RX` line.
+- **Not checked yet:** a valid packet that is repeated or old is accepted until Phase E adds the replay window and timestamp check.
+- **Timestamps** count from 1970 plus time since boot until Phase D adds NTP.
+- **Self-test:** at every boot, `selftest.c` runs known and broken packets through the same code on the chip, with the demo key. If it fails, the radio stays off.
 
 ## Log format
 
@@ -98,11 +132,13 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before NTP sync (Phase 
 | `HIST` | Every ~60 s per periodic task | Lateness histogram since boot, in 25 µs bins (the last bin is ≥ 1575 µs) |
 | `SYS` | Every ~60 s | Free heap, minimum free heap, log drops, each task's minimum free stack (bytes) |
 | `STATE` | 2 Hz | Own position, velocity and heading |
+| `TEST` | Start-up | Packet self-test: `ok`, vectors matched, bit flips rejected, time to check one packet (`check_us`) |
 | `RADIO` | Radio started or failed | `up`, then the settings and `toa_us`, or where it failed and the RadioLib code |
 | `TX` | Each broadcast, when finished | `seq`, `ok`, airtime charged (`toa_us`) and measured (`air_us`), gap since the last one, credit left |
+| `PKT` | Each broadcast | `seq` and the exact 47 bytes sent, in hex |
 | `SKIP` | Broadcast refused by the airtime budget | Airtime needed and credit available |
-| `RX` | Each accepted packet | `from` (node_id), `seq`, RSSI, SNR |
-| `REJ` | Each rejected packet | `reason`: `CRC`, `NOCRC`, `RADIO`, `LEN`, `VER`, `TEAM`, `DATA` |
+| `RX` | Each accepted packet | `from` (node_id), `seq`, `ts`, position, velocity (forward, left, up), heading, flags, RSSI, SNR |
+| `REJ` | Each rejected packet | `reason`: `CRC`, `NOCRC`, `RADIO` (reception), or `LEN`, `VER`, `TAG`, `RANGE`, `TEAM`. For 47-byte packets also the node_id, version and team_id it `claims`, which are not proven |
 | `SUM task=radio` | Every 1 s | Counts since boot, measured airtime, duty cycle, credit |
 
 `RX` and `REJ` lines are limited to 5 per second in total; the rest are counted in `hidden`.
@@ -119,8 +155,8 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before NTP sync (Phase 
 
 ```
 main/      firmware
-test/      host-side unit tests (airtime budget; Phase C: codec, CMAC vectors)
-tools/     log-parsing / analysis scripts
+test/      laptop unit tests (airtime budget, packet codec and tag), overlays for the wrong-key and wrong-team runs
+tools/     log analysis scripts, Python packet codec, key generator
 logs/      curated run logs (logs/raw/ is git-ignored)
 ```
 
@@ -134,4 +170,6 @@ logs/      curated run logs (logs/raw/ is git-ignored)
 | `time_sync.c/.h` | Lab05 | `time_is_synced()` |
 | `airtime.c/.h` | Lab04 ex4 token bucket | separate module, time passed in so it can be tested on the laptop |
 | `tools/duty_cycle.py` | Lab04 Ex3 script | agreed settings, new log format, measured against calculated, per minute |
-| `radio_task`, `period_monitor`, `logger`, `tasks`, `main.cpp`, `config.h` | new | |
+| `auth.c/.h` | Lab06 Ex2 fragments | last four bytes, key check, CMAC moved to PSA Crypto (`cmac_psa.c`) |
+| `tools/keygen` | Lab06 Ex1 | prints `TEAM_KEY` |
+| `packet`, `selftest`, `radio_task`, `period_monitor`, `logger`, `tasks`, `main.cpp`, `config.h` | new | |

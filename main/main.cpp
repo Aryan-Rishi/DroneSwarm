@@ -22,11 +22,23 @@
 #include "esp_mac.h"
 #include "esp_system.h"
 #include "nvs_flash.h"
+#include "auth.h"
 #include "config.h"
 #include "logger.h"
 #include "physics.h"
 #include "radio_task.h"
+#include "selftest.h"
 #include "tasks.h"
+
+// The packet key. The demo build uses the published key and needs no secrets.h.
+#if CONFIG_CW1_USE_DEMO_KEY
+#define NODE_KEY DEMO_KEY
+#elif __has_include("secrets.h")
+#include "secrets.h"
+#define NODE_KEY TEAM_KEY
+#else
+#error "No main/secrets.h. Copy main/secrets.example.h to main/secrets.h and fill it in (README, Secrets)."
+#endif
 
 static const char *reset_reason_str(esp_reset_reason_t r)
 {
@@ -100,8 +112,15 @@ extern "C" void app_main(void)
     physics_start(&start);
     logger_watch("physics", physics_task_handle(), physics_monitor());
 
-    // 5. The other tasks
-    radio_start();
+    // 5. The other tasks. Without working tags or a key the radio stays off: the
+    // node must not send packets that no one can check, or trust ones it cannot.
+    if (!selftest_run()) {
+        log_line("BOOT", "radio=off reason=selftest_failed");
+    } else if (!auth_init(NODE_KEY)) {
+        log_line("BOOT", "radio=off reason=no_key fix=fill_in_TEAM_KEY_in_main/secrets.h");
+    } else {
+        radio_start();
+    }
     tasks_start();
 
     log_line("BOOT", "tasks_started=1 free_heap=%lu", (unsigned long)esp_get_free_heap_size());
