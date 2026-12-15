@@ -25,7 +25,9 @@ import nodelog
 import packet
 
 SECRETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "main", "secrets.h")
-NOISE = ("CRC", "NOCRC", "RADIO")   # damaged on the way, so the contents prove nothing
+# Damaged on the way, so the contents prove nothing; or refused because the
+# receiver had only just booted and had no time from NTP yet
+NOISE = ("CRC", "NOCRC", "RADIO", "NOTIME")
 failed = False
 
 
@@ -72,7 +74,7 @@ def check_board(b, key):
     print(f"\n{b.name}: node_id {b.id or 'unknown'}")
     if not b.id:
         check(False, "cannot tell which board this is: start logging before resetting the board")
-    tests = [l.kv for l in b.run if l.tag == "TEST"]
+    tests = [l.kv for l in b.run if l.tag == "TEST" and "vectors" in l.kv]
     if tests:
         check(tests[-1]["ok"] == "1", f"self-test at boot: {tests[-1].get('bit_flips')} bit flips rejected, "
                                       f"{tests[-1].get('check_us')} us to check a packet")

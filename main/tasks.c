@@ -8,13 +8,14 @@
 #include "logger.h"
 #include "period_monitor.h"
 #include "physics.h"
+#include "radio_task.h"
 
 static period_monitor_t s_ctrl_mon;
 
 // ---- swarm_ctrl ------------------------------------------------------------
-// 10 Hz. Reads own state (and, from Phase E, a snapshot of the neighbour
-// table), computes a velocity / yaw-rate command, hands it to physics with
-// xQueueOverwrite. Physics always uses the newest command it has.
+// 10 Hz. Reads own state and a copy of the neighbour table, computes a velocity
+// and yaw-rate command, and hands it to physics with xQueueOverwrite. Physics
+// always uses the newest command it has.
 static void swarm_ctrl_task(void *arg)
 {
     ESP_ERROR_CHECK(esp_task_wdt_add(NULL));
@@ -23,6 +24,11 @@ static void swarm_ctrl_task(void *arg)
     while (1) {
         BaseType_t delayed = xTaskDelayUntil(&wake, pdMS_TO_TICKS(CTRL_PERIOD_MS));
         pm_release(&s_ctrl_mon, delayed);
+
+        // The stub does not use the table yet, but takes the copy so that the
+        // timing figures include it. If it is busy, the previous copy remains.
+        static neighbours_t nbrs;   // static: too big for the stack
+        radio_get_neighbours(&nbrs);
 
         phys_state_t self;
         if (physics_get(&self)) {

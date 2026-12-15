@@ -49,6 +49,11 @@
 #define MQTT_OUTBOX_BYTES    4096    // most data waiting to be sent: about 10 messages
 
 #define RADIO_RETRY_MS       5000    // wait between attempts to start a failed radio
+// Receiving (replay.h, neighbours.h have the rest)
+#define MAX_SKEW_MS          CONFIG_CW1_MAX_SKEW_MS
+#define NB_LOG_PERIOD_MS     10000   // one NBR line per neighbour this often
+#define NB_COPY_WAIT_MS      5       // longest wait for the shared copy of the table
+
 #define RADIO_LOG_PER_S      5       // RX + REJ lines per second; the rest are counted (RT-12)
 
 // ---------------------------------------------------------------------------

@@ -5,7 +5,7 @@
 //
 //   task        prio core  rate             role
 //   physics      24   1    50 Hz            integrate kinematics (never waits)
-//   radio_io     20   0    event / 50 ms    LoRa TX/RX; neighbour table   [Phase E]
+//   radio_io     20   0    event / 50 ms    LoRa TX/RX; neighbour table, leader
 //   swarm_ctrl   15   1    10 Hz            leader / follower commands    [Phase F]
 //   telemetry     5   0    2 Hz             MQTT JSON
 //   logger        2   0    on demand        the only task that prints
@@ -13,6 +13,7 @@
 // Data paths (all non-blocking for the sender):
 //   physics  --xQueueOverwrite(state)-->  radio_io, swarm_ctrl, telemetry (xQueuePeek, 0)
 //   swarm_ctrl --xQueueOverwrite(cmd)-->  physics (xQueuePeek, 0)
+//   radio_io --copy of the neighbour table, mutex held for one memcpy--> swarm_ctrl
 //   everyone --xQueueSend(line, 0)-->     logger (dropped + counted if full)
 
 #include <cstdio>
@@ -28,6 +29,7 @@
 #include "physics.h"
 #include "radio_task.h"
 #include "selftest.h"
+#include "seqstore.h"
 #include "tasks.h"
 #include "telemetry.h"
 #include "time_sync.h"
@@ -72,8 +74,8 @@ static const char *reset_reason_str(esp_reset_reason_t r)
 }
 
 // NVS is initialised exactly once, here, before anything that uses it
-// (Wi-Fi, and the sequence-number store in Phase E). Erasing is a last
-// resort: it loses the stored seq reservation, so it is logged loudly.
+// (Wi-Fi, and the sequence numbers in seqstore.c). Erasing is a last resort:
+// numbers start from 0 again, so it is logged (nvs_erased=1).
 static bool nvs_init_once()
 {
     esp_err_t err = nvs_flash_init();
@@ -113,6 +115,10 @@ extern "C" void app_main(void)
              0,
 #endif
              BCAST_INTERVAL_MS, BCAST_JITTER_MS, (int)configTICK_RATE_HZ);
+
+    // Reserve sequence numbers now: it writes to flash, which stops both cores
+    if (CONFIG_CW1_SEQ_FORCE >= 0) log_line("BOOT", "seq_forced=%d", CONFIG_CW1_SEQ_FORCE);
+    if (!seq_init(CONFIG_CW1_SEQ_FORCE)) log_line("BOOT", "seq=off reason=flash_error");
 
     // 4. Network: started, not waited for. The node flies with or without it, but
     // sends nothing until NTP has set the clock. It starts before physics because

@@ -1,0 +1,7 @@
+# Overlay: every boot starts at sequence number 65530, so the rollover to 0 comes
+# after about a minute. See test/README.md, run 2. It keeps its own number in flash,
+# so the normal build carries on from where it was.
+# The time comes from the internet; in the lab, delete the NTP line.
+# Build:  idf.py -B build_rollover -D SDKCONFIG=build_rollover/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.rollover" build
+CONFIG_CW1_SEQ_FORCE=65530
+CONFIG_CW1_NTP_SERVER="pool.ntp.org"

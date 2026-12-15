@@ -5,6 +5,7 @@
 #include "logger.h"
 #include "packet.h"
 #include "packet_vectors.h"
+#include "replay.h"
 
 // A correctly tagged packet, changed by the caller, as the receiver sees it
 static packet_result_t receive(packet_t p, size_t len, uint8_t our_team)
@@ -13,6 +14,42 @@ static packet_result_t receive(packet_t p, size_t len, uint8_t our_team)
     packet_t out;
     if (!pack_state(&p, buf)) return PACKET_OK;   // counts as a failure: no caller expects OK
     return unpack_state(buf, len, our_team, &out);
+}
+
+// ---- Freshness ---------------------------------------------------------------
+
+#define T0_MS  1765800000000LL
+static replay_t s_r;   // static: 1 kB
+
+// A packet numbered seq, made at_s seconds into the test and received now_s into it
+static replay_result_t arrive(uint16_t seq, int at_s, int now_s)
+{
+    packet_t p = PACKET_VECTORS[0].p;
+    p.seq = seq;
+    p.ts_s = T0_MS / 1000 + at_s;
+    p.ts_ms = 0;
+    return replay_check(&s_r, &p, T0_MS + now_s * 1000LL);
+}
+
+static bool fresh_test(void)
+{
+    replay_init(&s_r, 2000);
+    bool replay = arrive(100, 0, 0) == REPLAY_NEW && arrive(100, 0, 1) == REPLAY_SEEN;
+    bool reorder = arrive(102, 2, 2) == REPLAY_NEW && arrive(101, 1, 2) == REPLAY_LATE &&
+                   arrive(101, 1, 2) == REPLAY_SEEN;
+    bool reboot = arrive(164, 20, 20) == REPLAY_NEW && arrive(102, 2, 21) == REPLAY_SEEN;   // numbers kept
+    bool lost = arrive(0, 40, 40) == REPLAY_RESTART && arrive(1, 50, 50) == REPLAY_NEW &&   // numbers lost
+                arrive(164, 20, 51) == REPLAY_SEEN;
+    replay_init(&s_r, 2000);
+    bool rollover = arrive(65535, 60, 60) == REPLAY_NEW && arrive(0, 68, 68) == REPLAY_NEW &&
+                    arrive(65535, 60, 69) == REPLAY_SEEN;
+    replay_init(&s_r, 2000);   // we reboot: the windows are empty
+    bool receiver = arrive(0, 68, 80) == REPLAY_SKEW && arrive(1, 80, 80) == REPLAY_NEW;
+
+    bool ok = replay && reorder && reboot && lost && rollover && receiver;
+    log_line("TEST", "part=fresh ok=%d replay=%d reorder=%d sender_reboot=%d seq_lost=%d rollover=%d "
+             "receiver_reboot=%d", ok, replay, reorder, reboot, lost, rollover, receiver);
+    return ok;
 }
 
 bool selftest_run(void)
@@ -63,5 +100,5 @@ bool selftest_run(void)
              ok, vectors, (unsigned)PACKET_VECTOR_COUNT, flips, 8 * PACKET_BYTES,
              packet_result_str(shorter), packet_result_str(longer), packet_result_str(version),
              packet_result_str(range), packet_result_str(team), check_us);
-    return ok;
+    return fresh_test() && ok;
 }

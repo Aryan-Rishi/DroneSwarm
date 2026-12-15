@@ -14,9 +14,11 @@
 // Every wait is at most RADIO_WAIT_MS, so the watchdog is always fed (RT-06).
 #include "radio_task.h"
 #include <cstdio>
+#include <cstring>
 #include <RadioLib.h>
 #include "EspHal.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "esp_attr.h"
 #include "esp_err.h"
@@ -26,9 +28,12 @@
 #include "airtime.h"
 #include "config.h"
 #include "logger.h"
+#include "neighbours.h"
 #include "node.h"
 #include "packet.h"
 #include "physics.h"
+#include "replay.h"
+#include "seqstore.h"
 #include "time_sync.h"
 
 static EspHal s_hal(PIN_SPI_SCK, PIN_SPI_MISO, PIN_SPI_MOSI);
@@ -51,9 +56,18 @@ static int64_t  s_tx_start_us, s_prev_tx_start_us;
 static uint32_t s_tx_toa_us;
 static uint16_t s_tx_seq;
 
+// Who we hear. Only this task uses these two.
+static replay_t     s_replay;
+static neighbours_t s_table;
+
+// The copy for other tasks. The mutex is held only while copying.
+static neighbours_t s_shared;
+static SemaphoreHandle_t s_shared_lock;
+static bool s_shared_old;          // s_table has changed since it was copied
+
 // Counters since boot, for the SUM line
 static struct {
-    uint32_t tx, skip, no_time, tx_err, rx, rej, log_hidden;
+    uint32_t tx, skip, no_time, tx_err, rx, rej, log_hidden, table_full;
     uint64_t air_us;               // measured time on air
 } s_n;
 
@@ -79,13 +93,14 @@ static void id_to_hex(const uint8_t id[6], char hex[13])
 
 // Our state now, as a tagged packet. Uses up a sequence number even if the
 // packet is then not sent: a number must never be used twice.
-static bool build_packet(uint8_t buf[PACKET_BYTES])
+// Returns NULL, or what went wrong.
+static const char *build_packet(uint8_t buf[PACKET_BYTES])
 {
     phys_state_t s;
     packet_t p;
-    if (!physics_get(&s)) return false;   // physics has not run yet
-    s_tx_seq = node_next_seq();
-    return node_packet(&s, s_tx_seq, &p, buf);
+    if (!physics_get(&s)) return "no_state";       // physics has not run yet
+    if (!seq_take(&s_tx_seq)) return "seq_store";   // flash failed
+    return node_packet(&s, s_tx_seq, &p, buf) ? NULL : "tag";
 }
 
 // The exact bytes sent, so that a receiver's decoding can be checked against
@@ -142,6 +157,83 @@ static void radio_up()
              (unsigned long)s_lora.getTimeOnAir(LORA_PACKET_BYTES));
 }
 
+// ---- Neighbours --------------------------------------------------------------
+
+// Give other tasks the latest table. If one of them is copying it right now and
+// takes too long, try again at the next wake.
+static void share_table()
+{
+    if (xSemaphoreTake(s_shared_lock, pdMS_TO_TICKS(NB_COPY_WAIT_MS)) != pdTRUE) return;
+    memcpy(&s_shared, &s_table, sizeof(s_shared));
+    xSemaphoreGive(s_shared_lock);
+    s_shared_old = false;
+}
+
+bool radio_get_neighbours(neighbours_t *out)
+{
+    if (!s_shared_lock || xSemaphoreTake(s_shared_lock, pdMS_TO_TICKS(NB_COPY_WAIT_MS)) != pdTRUE) return false;
+    memcpy(out, &s_shared, sizeof(*out));
+    xSemaphoreGive(s_shared_lock);
+    return true;
+}
+
+static void update_leader()
+{
+    char old_id[13], new_id[13];
+    id_to_hex(s_table.leader, old_id);
+    if (!neighbours_select_leader(&s_table)) return;
+    id_to_hex(s_table.leader, new_id);
+    log_line("LEADER", "old=%s new=%s self=%d", old_id, new_id,
+             memcmp(s_table.leader, s_table.self, 6) == 0);
+}
+
+static void update_table(const packet_t *p, int64_t now, float rssi, float snr)
+{
+    nb_update_t r = neighbours_update(&s_table, p, now, rssi, snr, NULL);
+    if (r == NB_FULL) {
+        s_n.table_full++;
+        return;
+    }
+    if (r != NB_KNOWN) {
+        char id[13];
+        id_to_hex(p->node_id, id);
+        log_line("NEW", "id=%s back=%d seq=%u active=%d", id, r == NB_BACK, p->seq,
+                 neighbours_active(&s_table));
+    }
+    update_leader();
+    s_shared_old = true;
+}
+
+static void expire_neighbours(int64_t now)
+{
+    bool changed = false;
+    while (const neighbour_t *n = neighbours_expire(&s_table, now)) {
+        char id[13];
+        id_to_hex(n->state.node_id, id);
+        log_line("GONE", "id=%s silent_ms=%lld limit_ms=%lld interval_ms=%lu rx=%lu missed=%lu active=%d",
+                 id, (now - n->heard_us) / 1000, neighbour_timeout_us(n) / 1000,
+                 (unsigned long)n->interval_ms, (unsigned long)n->rx, (unsigned long)n->missed,
+                 neighbours_active(&s_table));
+        changed = true;
+    }
+    if (!changed) return;
+    update_leader();
+    s_shared_old = true;
+}
+
+static void log_neighbours(int64_t now)
+{
+    for (int i = 0; i < NB_MAX; i++) {
+        const neighbour_t *n = &s_table.nb[i];
+        if (!n->active) continue;
+        char id[13];
+        id_to_hex(n->state.node_id, id);
+        log_line("NBR", "id=%s age_ms=%lld interval_ms=%lu rx=%lu missed=%lu rssi=%.1f snr=%.1f",
+                 id, (now - n->heard_us) / 1000, (unsigned long)n->interval_ms, (unsigned long)n->rx,
+                 (unsigned long)n->missed, (double)n->rssi, (double)n->snr);
+    }
+}
+
 // ---- Receive -----------------------------------------------------------------
 
 // At most RADIO_LOG_PER_S lines a second, so a flood cannot fill the log queue
@@ -161,6 +253,19 @@ static bool may_log_packet(int64_t now)
     return false;
 }
 
+// Is this correctly tagged packet new, and from someone else? Returns NULL if
+// so, else the reason to reject it.
+static const char *check_fresh(const packet_t *p, int64_t now_ms, bool *restarted)
+{
+    if (memcmp(p->node_id, node_id(), 6) == 0) return "SELF";   // our own, sent back to us
+    // Our replay windows are empty after a reboot, so until NTP has set the clock
+    // there is nothing to tell a new packet from a recorded one.
+    if (!time_is_synced()) return "NOTIME";
+    replay_result_t r = replay_check(&s_replay, p, now_ms);
+    *restarted = r == REPLAY_RESTART;
+    return replay_accepted(r) ? NULL : r == REPLAY_SKEW ? "SKEW" : "REPLAY";
+}
+
 static void receive_packet(int64_t now)
 {
     static uint8_t buf[RADIOLIB_SX127X_MAX_PACKET_LENGTH];
@@ -173,19 +278,33 @@ static void receive_packet(int64_t now)
 
     packet_t p;
     const char *reason = NULL;
+    bool restarted = false;
+    bool decoded = false;          // p is filled in, and its sender has the key
+    int64_t age_ms = 0;            // arrival minus the sender's ts
     if (err == RADIOLIB_ERR_CRC_MISMATCH)             reason = "CRC";
     else if (err == RADIOLIB_ERR_LORA_HEADER_DAMAGED) reason = "NOCRC";   // sent without a CRC
     else if (err != RADIOLIB_ERR_NONE)                reason = "RADIO";
     else {
         packet_result_t r = unpack_state(buf, len, TEAM_ID, &p);
         if (r != PACKET_OK) reason = packet_result_str(r);
+        else {
+            decoded = true;
+            int64_t now_ms = time_now_us() / 1000;
+            age_ms = now_ms - packet_ts_ms(&p);
+            reason = check_fresh(&p, now_ms, &restarted);
+        }
     }
 
     char from[13];
     if (reason) {
         s_n.rej++;
         if (!may_log_packet(now)) return;
-        if (err == RADIOLIB_ERR_NONE && len == PACKET_BYTES) {
+        if (decoded) {
+            id_to_hex(p.node_id, from);
+            log_line("REJ", "reason=%s len=%u rssi=%.1f snr=%.1f claims=%s ver=%u team=%u seq=%u age_ms=%lld",
+                     reason, (unsigned)len, (double)rssi, (double)snr, from, p.version, p.team_id,
+                     p.seq, age_ms);
+        } else if (err == RADIOLIB_ERR_NONE && len == PACKET_BYTES) {
             // Only what the packet claims: anyone could have written these bytes.
             // After a CRC error they are damaged, and identify no one.
             id_to_hex(buf + PACKET_OFS_NODE, from);
@@ -202,12 +321,17 @@ static void receive_packet(int64_t now)
     if (may_log_packet(now)) {
         id_to_hex(p.node_id, from);
         log_line("RX", "from=%s seq=%u ts=%lu.%03u pos=%lu,%lu,%lu vel=%ld,%ld,%ld hdg=%u "
-                 "flags=%u rssi=%.1f snr=%.1f",
+                 "flags=%u rssi=%.1f snr=%.1f age_ms=%lld",
                  from, p.seq, (unsigned long)p.ts_s, p.ts_ms,
                  (unsigned long)p.pos_mm[0], (unsigned long)p.pos_mm[1], (unsigned long)p.pos_mm[2],
                  (long)p.vel_mms[0], (long)p.vel_mms[1], (long)p.vel_mms[2], p.heading_cd,
-                 p.flags, (double)rssi, (double)snr);
+                 p.flags, (double)rssi, (double)snr, age_ms);
     }
+    if (restarted) {
+        id_to_hex(p.node_id, from);
+        log_line("RESTART", "id=%s seq=%u", from, p.seq);   // it lost its numbers in a reboot
+    }
+    update_table(&p, now, rssi, snr);
 }
 
 // ---- Transmit ----------------------------------------------------------------
@@ -241,9 +365,10 @@ static void start_broadcast(int64_t now)
     }
 
     uint8_t frame[PACKET_BYTES];
-    if (!build_packet(frame)) {
+    const char *problem = build_packet(frame);
+    if (problem) {
         s_n.tx_err++;   // the credit stays spent: better to send too little
-        log_line("SKIP", "at=build_packet");
+        log_line("SKIP", "at=%s", problem);
         return;
     }
 
@@ -296,6 +421,11 @@ static void log_summary(int64_t now)
              (unsigned long)s_n.no_time, (unsigned long)s_n.tx_err, (unsigned long)s_n.rx, (unsigned long)s_n.rej,
              (unsigned long)s_n.log_hidden, (unsigned long long)(s_n.air_us / 1000),
              100.0 * (double)s_n.air_us / (double)now, airtime_credit_us(&s_budget, now) / 1000);
+
+    char leader[13];
+    id_to_hex(s_table.leader, leader);
+    log_line("SUM", "task=nbr active=%d leader=%s self=%d full=%lu", neighbours_active(&s_table), leader,
+             memcmp(s_table.leader, s_table.self, 6) == 0, (unsigned long)s_n.table_full);
 }
 
 // Sleep until DIO0 rises, `until_us` arrives or RADIO_WAIT_MS passes.
@@ -319,6 +449,7 @@ static void radio_io_task(void *arg)
 
     int64_t now = esp_timer_get_time();
     int64_t next_sum_us = now + CONFIG_CW1_SUM_PERIOD_MS * 1000LL;
+    int64_t next_nbr_us = now + NB_LOG_PERIOD_MS * 1000LL;
     airtime_init(&s_budget, now);
     s_next_bcast_us = now + bcast_delay_us();   // jittered too: boards may boot together
     radio_up();
@@ -343,6 +474,14 @@ static void radio_io_task(void *arg)
         // After any packet that was waiting, so a due broadcast never destroys it
         if (s_state == RX && now >= s_next_bcast_us) start_broadcast(now);
 
+        // After receiving, so a neighbour whose packet was waiting is not lost
+        expire_neighbours(now);
+        if (s_shared_old) share_table();
+
+        if (now >= next_nbr_us) {
+            next_nbr_us += NB_LOG_PERIOD_MS * 1000LL;
+            log_neighbours(now);
+        }
         if (now >= next_sum_us) {
             next_sum_us += CONFIG_CW1_SUM_PERIOD_MS * 1000LL;
             log_summary(now);
@@ -352,6 +491,15 @@ static void radio_io_task(void *arg)
 
 void radio_start(void)
 {
+    char id[13];
+    replay_init(&s_replay, MAX_SKEW_MS);
+    neighbours_init(&s_table, node_id());
+    s_shared = s_table;
+    s_shared_lock = xSemaphoreCreateMutex();   // a mutex: priority inheritance
+    configASSERT(s_shared_lock);
+    id_to_hex(s_table.leader, id);
+    log_line("LEADER", "old=none new=%s self=1", id);
+
     TaskHandle_t h;
     BaseType_t ok = xTaskCreatePinnedToCore(radio_io_task, "radio_io", RADIO_STACK, NULL,
                                             RADIO_PRIO, &h, RADIO_CORE);

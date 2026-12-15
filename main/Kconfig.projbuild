@@ -55,6 +55,25 @@ menu "CW1 node"
             Uniform random jitter so that nodes do not stay synchronised and
             collide repeatedly.
 
+    config CW1_MAX_SKEW_MS
+        int "Largest accepted difference between a packet's time and ours (ms)"
+        range 500 60000
+        default 2000
+        help
+            Packets outside it are rejected as SKEW. It is also how much newer a
+            packet must be for a sequence number that went backwards to count as
+            a restarted sender. Raise it if a team's clocks are poor, but a
+            recorded packet can be replayed for this long to a node that has
+            just rebooted.
+
+    config CW1_SEQ_FORCE
+        int "Start from this sequence number at every boot (-1: off)"
+        range -1 65535
+        default -1
+        help
+            For the rollover test only (test/sdkconfig.rollover). It repeats
+            numbers after a reboot, which the node otherwise never does.
+
     config CW1_NTP_SERVER
         string "NTP time server"
         default "192.168.1.2"

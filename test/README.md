@@ -25,6 +25,18 @@ gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_json.c main/pack
 
 - `test_json.c`: exact JSON text, the three ways of writing `node_id` and `mac_tag`, and the longest message.
 
+The Phase E tests need nothing extra either:
+
+```bash
+gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_seqstore.c main/seqstore.c -o /tmp/test_seqstore && /tmp/test_seqstore
+gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_replay.c main/replay.c -o /tmp/test_replay && /tmp/test_replay
+gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_neighbours.c main/neighbours.c main/replay.c -o /tmp/test_neighbours && /tmp/test_neighbours
+```
+
+- `test_seqstore.c`: no number is repeated, whenever the board reboots or the flash write is cut off; rollover; flash errors.
+- `test_replay.c`: replay, reordering, rollover, sender and receiver reboots, clock differences, more senders than slots.
+- `test_neighbours.c`: expiry with jitter and losses, the measured interval, leader changes, a full table, replay after `GONE`.
+
 ## Testing the network with a laptop
 
 `mosquitto.conf` runs a local broker and `sdkconfig.laptop` builds a node that uses it. The run is checked with `tools/check_net.py`.
@@ -39,5 +51,28 @@ Flash one board with an overlay build and the other with the normal one, then ch
 | `sdkconfig.otherteam` | our key, team_id 21 | `TEAM` |
 
 The build command is at the top of each file.
+
+## Two-board tests for Phase E
+
+Both boards need the same build and working NTP. Away from the lab, use the `sdkconfig.laptop` build: its time comes from the internet. Start logging in both monitors (Ctrl+T Ctrl+L), then reset both boards (Ctrl+T Ctrl+R).
+
+**Run 1: normal build.** L is the board with the lower `node_id`, H the other.
+
+1. Let both fly for 12 min. Each needs more than 64 packets, so that it writes to flash while flying.
+2. Reset L three times, 40 s apart.
+3. Hold L's reset button down for 60 s, then let go. Wait 1 min.
+4. Reset H once. Wait 1 min.
+5. `python3 tools/check_table.py H.txt L.txt --reboots 3` must end with "All checks passed".
+
+Expected: L leads on both boards. H logs `GONE` about 27.5 s after L's last packet, leads, and hands over when L is back. Neither rejects the other, except as `NOTIME` in the first seconds after a reset.
+
+**Run 2: rollover and repeated numbers.** Flash L with `sdkconfig.rollover`; H keeps the normal build.
+
+1. Wait until L has sent `seq=2`, about 90 s.
+2. Reset L. H accepts 65530 and logs `RESTART`.
+3. As soon as L logs its first `TX` line, reset it again. It sends 65530 a second time, and H must log `REJ reason=REPLAY`, then accept 65531.
+4. `python3 tools/check_table.py H.txt L.txt --expect REPLAY`
+
+Flash the normal build again afterwards.
 
 `sdkconfig.friend` is the build used for the joint test of Phases C and D: 868.1 MHz, team 169, demo key, a public broker.

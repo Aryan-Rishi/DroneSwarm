@@ -4,7 +4,7 @@ A simulated multirotor drone on a LILYGO LoRa32 v1.6.1 (ESP32 + SX1276). It runs
 
 The spec is `../Coursework/CW1_Context.md` and the phase plan is `../Coursework/CW1_Plan.md`.
 
-**Current state:** Phases A to D are done: task skeleton, LoRa link, packet codec and tag, and Wi-Fi, NTP and MQTT. The last test was with a friend's board (`logs/2026-12-15_phaseCD_two-board/`); its notes list what was not shown. Phase E is next. The replay window, the neighbour table and the swarm logic are still to come.
+**Current state:** Phases A to D are done. Phase E (replay protection, stored sequence numbers, neighbour table and leader) is written and tested on the laptop and on one board; its two-board tests are still to do (`test/README.md`). The swarm controller (Phase F) is still a stub.
 
 ## Build, flash and monitor
 
@@ -36,6 +36,8 @@ All node options are under `idf.py menuconfig` → **CW1 node**:
 - SUM period
 - NTP server, MQTT broker and topic
 - how `node_id` and `mac_tag` are written in the JSON
+- largest accepted clock difference (`SKEW`)
+- forced sequence number, for the rollover test only
 
 ## Secrets
 
@@ -62,7 +64,7 @@ The demo key is the module's published default (Lab10 p.1), selected by `CW1_USE
 | Task | Prio | Core | Rate | Role | Blocks on |
 |---|---|---|---|---|---|
 | physics | 24 (highest) | 1 | 50 Hz, `xTaskDelayUntil` | Integrate x/y/z, velocity, yaw | Nothing except its own period |
-| radio_io | 20 | 0 | Woken by RX interrupt or every 50 ms; TX every 8 s + 0–1 s jitter | LoRa TX/RX; neighbour table *(Phase E)* | At most 50 ms |
+| radio_io | 20 | 0 | Woken by RX interrupt or every 50 ms; TX every 8 s + 0–1 s jitter | LoRa TX/RX; neighbour table and leader | At most 50 ms, plus 5 ms for the table's mutex |
 | swarm_ctrl | 15 | 1 | 10 Hz | Leader/follower commands *(stub: slow circle)* | Nothing except its period |
 | telemetry | 5 | 0 | 2 Hz | MQTT JSON, and a STATE log line | Its period; at worst the MQTT client's lock, for at most 3 s |
 | logger | 2 | 0 | On demand | The only task that prints | Its queue |
@@ -75,6 +77,9 @@ How data passes between tasks:
 - **Commands:**
   - swarm_ctrl writes them with `xQueueOverwrite`;
   - physics reads them with `xQueuePeek(..., 0)` and keeps the last command if nothing new has arrived.
+- **Neighbour table:**
+  - only radio_io changes it, and after each change it updates a shared copy;
+  - swarm_ctrl takes its own copy with `radio_get_neighbours()`. The mutex is held only while copying about 2 kB, and both sides give up after 5 ms.
 - **Log lines:**
   - senders use `xQueueSend(..., 0)`;
   - when the queue is full, the line is dropped and counted.
@@ -121,11 +126,49 @@ How data passes between tasks:
 | `TAG` | the tag is correct for our key; no field is used before this |
 | `RANGE` | position 0..100000 mm, heading 0..35999, `ts_ms` 0..999, each velocity within ±30 m/s |
 | `TEAM` | `team_id` is ours |
+| `SELF` | the sender is not ourselves: someone is sending our own packets back |
+| `NOTIME` | our clock has been set by NTP; normal for a few seconds after a boot |
+| `REPLAY` | the packet is new (see Freshness) |
+| `SKEW` | `ts` is within 2 s of our clock |
 
 - **Flags:** we send 0 and accept any value, which is shown in the `RX` line.
-- **Not checked yet:** a valid packet that is repeated or old is accepted until Phase E adds the replay window and timestamp check.
 - **Timestamps** come from NTP. Nothing is sent before the first sync.
 - **Self-test:** at every boot, `selftest.c` runs known and broken packets through the same code on the chip, with the demo key. If it fails, the radio stays off.
+
+## Freshness
+
+A recorded packet still has a correct tag, so the tag alone does not stop a replay.
+
+- **Our own numbers** (`seqstore.c`): `seq` is reserved in flash 64 at a time, and the reservation is written before any number in it is used.
+  - A reboot skips at most 64 numbers and never repeats one. Receivers see a jump forwards.
+  - That is one flash write per 64 packets, about 160 a day. If a write fails, the node does not broadcast (`SKIP at=seq_store`) and tries again at the next slot.
+  - A write takes 0.6 to 2.4 ms, and both cores may stop for part of it. Roughly every 126 writes NVS also has to erase a flash page, which can take tens of ms and may cost physics a deadline or two. That is about once in 19 h of broadcasting, and has not been measured.
+  - `idf.py erase-flash` resets the numbers to 0.
+- **Other nodes' numbers** (`replay.c`): for each sender, a window of 32 numbers, compared across the rollover from 65535 to 0.
+
+| Packet | Result |
+|---|---|
+| Higher `seq`, and `ts` not older | accepted |
+| Higher `seq`, older `ts` | `REPLAY`: recorded before the sender restarted its numbers |
+| Same `seq` as the last one | `REPLAY`, whatever its `ts` |
+| Lower `seq`, `ts` more than 2 s newer than any accepted | accepted and logged as `RESTART`: the sender lost its numbers in a reboot |
+| Lower `seq`, within the window, not seen yet | accepted once: it arrived out of order |
+| Any other lower `seq` | `REPLAY` |
+
+- **After our own reboot** the windows are empty. The clock check still refuses a recording more than 2 s old, and nothing is accepted before NTP has set the clock.
+- **After a neighbour goes**, its window is kept.
+- **Known limit:** a sender that loses its numbers after sending only one packet repeats that number, so one genuine packet is refused.
+- The class has not published its freshness rules (G1), so these are our own. If it does, change `judge()` in `replay.c`.
+
+## Neighbours and leader
+
+- **Table** (`neighbours.c`): 16 entries. Only packets that pass every check above get in. If 16 neighbours are active, a new one is ignored and counted (`full` in `SUM task=nbr`).
+- **Expiry:** a neighbour may miss two broadcasts in a row and is `GONE` at the third, after 3 × its interval + 2 s.
+  - The interval is measured for each sender, because teams broadcast at different rates. It is kept between 4.6 s (the fastest that 1 % duty cycle allows for 47 bytes) and 60 s.
+  - For our own 8 to 9 s schedule the limit is about 27.5 s. The airtime sets this: the interval cannot be much shorter, so a lost leader cannot be noticed much sooner.
+  - The 2 s cover jitter. With 1 s, about 1 in 20 neighbours that missed two broadcasts was dropped too early in simulation; with 2 s, none.
+- **Leader:** the lowest `node_id` among ourselves and the active neighbours, compared as a 48-bit big-endian number (G7). A change is logged as `LEADER`.
+- **Limit of this rule:** any node with the key can become leader by using a low `node_id` (G14).
 
 ## Network
 
@@ -160,13 +203,20 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 | `HIST` | Every ~60 s per periodic task | Lateness histogram since boot, in 25 µs bins (the last bin is ≥ 1575 µs) |
 | `SYS` | Every ~60 s | Free heap, minimum free heap, log drops, each task's minimum free stack (bytes) |
 | `STATE` | 2 Hz | Own position, velocity and heading |
-| `TEST` | Start-up | Packet self-test: `ok`, vectors matched, bit flips rejected, time to check one packet (`check_us`) |
+| `TEST` | Start-up | Packet self-test, then the freshness rules (`part=fresh`): `ok`, vectors matched, bit flips rejected, time to check one packet (`check_us`) |
 | `RADIO` | Radio started or failed | `up`, then the settings and `toa_us`, or where it failed and the RadioLib code |
 | `TX` | Each broadcast, when finished | `seq`, `ok`, airtime charged (`toa_us`) and measured (`air_us`), gap since the last one, credit left |
 | `PKT` | Each broadcast | `seq` and the exact 47 bytes sent, in hex |
-| `SKIP` | Broadcast not sent | Refused by the airtime budget: airtime needed and credit available. Clock not set yet: `at=no_time` |
-| `RX` | Each accepted packet | `from` (node_id), `seq`, `ts`, position, velocity (forward, left, up), heading, flags, RSSI, SNR |
-| `REJ` | Each rejected packet | `reason`: `CRC`, `NOCRC`, `RADIO` (reception), or `LEN`, `VER`, `TAG`, `RANGE`, `TEAM`. For undamaged 47-byte packets also the node_id, version and team_id it `claims`, which are not proven |
+| `SEQ` | Each sequence number reservation | First number of the block, the value `stored`, flash writes since boot, time taken |
+| `SKIP` | Broadcast not sent | Refused by the airtime budget: airtime needed and credit available. Clock not set yet: `at=no_time`. Flash failed: `at=seq_store` |
+| `RX` | Each accepted packet | `from` (node_id), `seq`, `ts`, position, velocity (forward, left, up), heading, flags, RSSI, SNR, and `age_ms`: arrival minus the sender's `ts` |
+| `REJ` | Each rejected packet | `reason`: `CRC`, `NOCRC`, `RADIO` (reception), or one from the table under Packet and tag. For undamaged 47-byte packets also the node_id, version and team_id it `claims`, which are not proven. From `SELF` on the tag was correct, and `seq` and `age_ms` are added |
+| `RESTART` | A sender's numbers started again | node_id and its new `seq` |
+| `NEW` | A neighbour appears | node_id, `back=1` if it had been there before, number of active neighbours |
+| `GONE` | A neighbour has expired | Time since it was last heard, the limit, its interval, packets received and missed |
+| `LEADER` | Start-up, and each change | `old`, `new`, `self=1` if we lead |
+| `NBR` | Every 10 s per active neighbour | Age, interval, packets received and missed, RSSI, SNR |
+| `SUM task=nbr` | Every 1 s | Active neighbours, leader, packets ignored because the table was full |
 | `SUM task=radio` | Every 1 s | Counts since boot, measured airtime, duty cycle, credit |
 | `SUM task=mqtt` | Every 1 s | Wi-Fi, NTP and MQTT state; messages handed over (`pub`), skipped while not ready, failed; longest hand-over |
 
@@ -184,7 +234,7 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 
 ```
 main/      firmware
-test/      laptop unit tests (airtime budget, packet codec and tag, JSON), build overlays, local broker settings
+test/      laptop unit tests (airtime budget, packet codec and tag, JSON, sequence numbers, replay window, neighbour table), build overlays, local broker settings
 tools/     log analysis scripts, Python packet codec, key generator
 logs/      curated run logs (logs/raw/ is git-ignored)
 ```
@@ -202,4 +252,5 @@ logs/      curated run logs (logs/raw/ is git-ignored)
 | `auth.c/.h` | Lab06 Ex2 fragments | last four bytes, key check, CMAC moved to PSA Crypto (`cmac_psa.c`) |
 | `tools/keygen` | Lab06 Ex1 | prints `TEAM_KEY` |
 | `telemetry.c/.h` | new, after Lab05 Ex5 | MAC-based client ID, QoS 0 |
+| `seqstore`, `replay`, `neighbours` | new, after Lab06 Ex3, Lab07 Ex2 and Lab08 Ex2 | |
 | `packet`, `packet_json`, `node`, `selftest`, `radio_task`, `period_monitor`, `logger`, `tasks`, `main.cpp`, `config.h` | new | |

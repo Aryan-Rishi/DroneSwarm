@@ -22,6 +22,7 @@
 #include "packet_json.h"
 #include "period_monitor.h"
 #include "physics.h"
+#include "seqstore.h"
 #include "time_sync.h"
 #include "wifi_psk.h"
 
@@ -122,7 +123,7 @@ static void publish(const phys_state_t *s)
     packet_t p;
     uint8_t buf[PACKET_BYTES];
     char json[PACKET_JSON_MAX];
-    int len = node_packet(s, node_last_seq(), &p, buf)
+    int len = node_packet(s, seq_last(), &p, buf)
                   ? packet_to_json(&p, NODE_ID_AS, MAC_TAG_AS, json, sizeof(json)) : -1;
     if (len < 0) {
         s_n.err++;
