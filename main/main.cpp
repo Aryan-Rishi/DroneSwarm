@@ -151,7 +151,7 @@ extern "C" void app_main(void)
     tasks_start();
     telemetry_start(net_ok && key_ok, MQTT_USERNAME, MQTT_PASSWORD);
     logger_watch("sys_evt", xTaskGetHandle("sys_evt"), NULL);   // these two log or
-    logger_watch("tcpip", xTaskGetHandle("tiT"), NULL);         // call our code too
+    logger_watch("tcpip", xTaskGetHandle("tcpip"), NULL);         // call our code too
 
     log_line("BOOT", "tasks_started=1 free_heap=%lu", (unsigned long)esp_get_free_heap_size());
     // app_main returns; its task is deleted. Nothing else runs here.

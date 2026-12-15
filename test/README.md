@@ -39,3 +39,5 @@ Flash one board with an overlay build and the other with the normal one, then ch
 | `sdkconfig.otherteam` | our key, team_id 21 | `TEAM` |
 
 The build command is at the top of each file.
+
+`sdkconfig.friend` is the build used for the joint test of Phases C and D: 868.1 MHz, team 169, demo key, a public broker.

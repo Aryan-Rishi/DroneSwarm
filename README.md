@@ -4,7 +4,7 @@ A simulated multirotor drone on a LILYGO LoRa32 v1.6.1 (ESP32 + SX1276). It runs
 
 The spec is `../Coursework/CW1_Context.md` and the phase plan is `../Coursework/CW1_Plan.md`.
 
-**Current state:** Phase A is done (task skeleton and timing harness). Phase B (LoRa link) is done, tested on two boards (`logs/2026-12-15_phaseB_two-board/`). Phase C (packet codec and CMAC) is written and passes its laptop and one-board tests (`logs/2026-12-15_phaseC_one-board/`); its two-board tests will be done together with Phase D's. Phase D (Wi-Fi, NTP, MQTT) is written and passes its laptop tests; its tests on the board are still to be run. The replay window, the neighbour table and the swarm logic are still to come.
+**Current state:** Phases A to D are done: task skeleton, LoRa link, packet codec and tag, and Wi-Fi, NTP and MQTT. The last test was with a friend's board (`logs/2026-12-15_phaseCD_two-board/`); its notes list what was not shown. Phase E is next. The replay window, the neighbour table and the swarm logic are still to come.
 
 ## Build, flash and monitor
 

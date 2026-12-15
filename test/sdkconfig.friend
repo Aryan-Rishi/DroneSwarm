@@ -1,0 +1,13 @@
+# Overlay: the joint test of Phases C and D with a friend's board and visualiser.
+# It uses his MQTT topic on a public broker, so anyone can read the messages, and
+# the module's public demo key, which his node uses too. The Wi-Fi details are in
+# main/secrets.h.
+# Build:  idf.py -B build_friend -D SDKCONFIG=build_friend/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.friend" build
+# If you change this file after building, delete build_friend/sdkconfig first.
+# 868.1 MHz for this test only. The default builds stay on 868.3 MHz.
+CONFIG_CW1_LORA_FREQ_868_1=y
+CONFIG_CW1_TEAM_ID=169
+CONFIG_CW1_USE_DEMO_KEY=y
+CONFIG_CW1_BROKER_URI="mqtt://broker.emqx.io:1883"
+CONFIG_CW1_MQTT_TOPIC="aayan_cw1_test/state"
+CONFIG_CW1_NTP_SERVER="pool.ntp.org"
