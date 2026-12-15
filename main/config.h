@@ -70,8 +70,6 @@
 #define LOGGER_CORE      0
 #define LOGGER_STACK     4096
 
-#define STRESS_PRIO      1           // below everything we care about
-
 // The tick must divide every period exactly, or xTaskDelayUntil rounds.
 static_assert((20 * configTICK_RATE_HZ) % 1000 == 0, "physics period must be whole ticks");
 static_assert((CTRL_PERIOD_MS * configTICK_RATE_HZ) % 1000 == 0, "ctrl period must be whole ticks");

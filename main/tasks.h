@@ -12,7 +12,7 @@
 extern "C" {
 #endif
 
-// Start radio_io, swarm_ctrl, telemetry (and stress tasks if configured).
+// Start radio_io, swarm_ctrl, telemetry.
 // Call after logger_start() and physics_start().
 void tasks_start(void);
 

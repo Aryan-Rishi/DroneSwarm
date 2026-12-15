@@ -60,14 +60,6 @@ menu "CW1 node"
             Attack firmware must never publish to the broker (Brief p.5,
             Lab10 p.1). When set, the MQTT client is not compiled in at all.
 
-    config CW1_STRESS_TEST
-        bool "Timing stress test: add CPU and serial load tasks"
-        default n
-        help
-            Adds low-priority tasks that busy-loop and print heavily on both
-            cores, to show that the physics task still meets its 20 ms period
-            under load (Lab08 Ex1 test 4, RP-02 evidence).
-
     config CW1_SUM_PERIOD_MS
         int "Period of SUM timing lines (ms)"
         range 200 10000

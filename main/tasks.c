@@ -1,11 +1,9 @@
 // tasks.c - radio_io, swarm_ctrl and telemetry task stubs (see tasks.h)
 #include "tasks.h"
-#include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_err.h"
 #include "esp_random.h"
-#include "esp_rom_sys.h"
 #include "esp_task_wdt.h"
 #include "esp_timer.h"
 #include "config.h"
@@ -101,25 +99,6 @@ static void telemetry_task(void *arg)
     }
 }
 
-// ---- stress test (CONFIG_CW1_STRESS_TEST) ----------------------------------
-// One task per core at the lowest application priority. Each busy-waits 5 ms
-// then prints a long line straight to the UART (bypassing the logger, to load
-// the console), then sleeps 1 tick so the idle task can still run and feed the
-// watchdog. If physics is truly isolated, its SUM lines do not change.
-#if CONFIG_CW1_STRESS_TEST
-static void stress_task(void *arg)
-{
-    int core = (int)(intptr_t)arg;
-    uint32_t n = 0;
-    while (1) {
-        esp_rom_delay_us(5000);   // CPU load
-        printf("stress core=%d n=%lu ................................................................\n",
-               core, (unsigned long)n++);
-        vTaskDelay(1);
-    }
-}
-#endif
-
 // ---- start -----------------------------------------------------------------
 
 void tasks_start(void)
@@ -144,13 +123,4 @@ void tasks_start(void)
                                  TELEM_PRIO, &h, TELEM_CORE);
     configASSERT(ok == pdPASS);
     logger_watch("telem", h, &s_telem_mon);
-
-#if CONFIG_CW1_STRESS_TEST
-    for (int core = 0; core < 2; core++) {
-        ok = xTaskCreatePinnedToCore(stress_task, "stress", 3072, (void *)(intptr_t)core,
-                                     STRESS_PRIO, NULL, core);
-        configASSERT(ok == pdPASS);
-    }
-    log_line("BOOT", "stress_test=1");
-#endif
 }

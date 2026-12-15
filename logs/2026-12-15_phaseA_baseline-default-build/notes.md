@@ -1,7 +1,7 @@
 # Phase A baseline: default build, no radio or Wi-Fi
 
 - **Captured:** 2026-12-15 12:20 (local), `idf.py monitor` log, originally `log.cw1_node.20261215122001.txt`.
-- **Firmware:** default profile (no stress test), built 12:19 from the sources in the commit that adds this file.
+- **Firmware:** default profile, built 12:19 from the sources in the commit that adds this file.
 - **Board:** one board. Its node_id is not recorded, because logging started ~19.6 s after boot and missed the `BOOT` lines.
 - **Span:** 19.6 s to 95.1 s since boot (75.5 s). Timestamps are time since boot (no NTP until Phase D).
 - **Load:** radio, MQTT and swarm logic are stubs, so this is the best case to compare later phases against.
@@ -27,4 +27,4 @@
 
 ## Not covered
 
-- The stress build (`sdkconfig.stress`) has no capture yet.
+- Timing under artificial CPU and serial load. That test was removed from the firmware; it is optional evidence in `CW1_Plan.md` (Phase J).

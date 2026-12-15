@@ -21,7 +21,6 @@ If you change `sdkconfig.defaults`, delete `sdkconfig` so the new defaults are a
 | Profile | Command |
 |---|---|
 | Testing (default): team 20, 868.3 MHz, team key | `idf.py build` |
-| Timing stress test | `idf.py -B build_stress -D SDKCONFIG=build_stress/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.stress" build` |
 | **Demo day**: 868.5 MHz, demo key. First edit `CW1_TEAM_ID` in `sdkconfig.demo` to the assigned ID | `idf.py -B build_demo -D SDKCONFIG=build_demo/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.demo" build` |
 
 To flash a profile build, add `-B build_<x>` to `flash`.
@@ -32,7 +31,6 @@ All node options are under `idf.py menuconfig` → **CW1 node**:
 - demo key
 - broadcast interval and jitter
 - attack build
-- stress test
 - SUM period
 
 ## Secrets
