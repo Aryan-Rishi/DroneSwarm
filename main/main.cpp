@@ -5,7 +5,7 @@
 //
 //   task        prio core  rate             role
 //   physics      24   1    50 Hz            integrate kinematics (never waits)
-//   radio_io     20   0    event / 50 ms    LoRa TX/RX, neighbour table   [Phase B+]
+//   radio_io     20   0    event / 50 ms    LoRa TX/RX; neighbour table   [Phase E]
 //   swarm_ctrl   15   1    10 Hz            leader / follower commands    [Phase F]
 //   telemetry     5   0    2 Hz             MQTT JSON                     [Phase D]
 //   logger        2   0    on demand        the only task that prints
@@ -25,6 +25,7 @@
 #include "config.h"
 #include "logger.h"
 #include "physics.h"
+#include "radio_task.h"
 #include "tasks.h"
 
 static const char *reset_reason_str(esp_reset_reason_t r)
@@ -100,6 +101,7 @@ extern "C" void app_main(void)
     logger_watch("physics", physics_task_handle(), physics_monitor());
 
     // 5. The other tasks
+    radio_start();
     tasks_start();
 
     log_line("BOOT", "tasks_started=1 free_heap=%lu", (unsigned long)esp_get_free_heap_size());

@@ -1,3 +1,10 @@
+// EspHal.h - RadioLib hardware layer for the ESP32 under ESP-IDF.
+// From Lab4 (IDF 6 patched). CW1 changes, marked "CW1:":
+//   - attachInterrupt() uses a handler with the signature ESP-IDF expects, and
+//     installs the GPIO interrupt service only once;
+//   - yield() lets other tasks run while RadioLib waits.
+// Include this from ONE source file only (radio_task.cpp): it defines
+// non-inline functions, and only that task may touch the radio.
 #ifndef ESP_HAL_H
 #define ESP_HAL_H
 
@@ -113,6 +120,12 @@ uint32_t spiFrequencyToClockDiv(uint32_t freq) {
   return(bestReg.value);
 }
 
+// CW1: ESP-IDF calls interrupt handlers with a void* argument, RadioLib's take
+// none. This has the right signature and calls the RadioLib one passed as arg.
+static void IRAM_ATTR espHalIsr(void* arg) {
+  reinterpret_cast<void (*)(void)>(arg)();
+}
+
 // create a new ESP-IDF hardware abstraction layer
 // the HAL must inherit from the base RadioLibHal class
 // and implement all of its virtual methods
@@ -176,12 +189,18 @@ class EspHal : public RadioLibHal {
         return;
       }
 
-      gpio_install_isr_service((int)ESP_INTR_FLAG_IRAM);
+      // CW1: install the service once. It runs on the core that calls this.
+      // ESP_INTR_FLAG_IRAM: the handler still runs during flash writes (NVS),
+      // so interruptCb and everything it calls must be in IRAM.
+      static bool serviceInstalled = false;
+      if(!serviceInstalled) {
+        esp_err_t err = gpio_install_isr_service((int)ESP_INTR_FLAG_IRAM);
+        // INVALID_STATE: something else has already installed it, which is fine
+        ESP_ERROR_CHECK(err == ESP_ERR_INVALID_STATE ? ESP_OK : err);
+        serviceInstalled = true;
+      }
       gpio_set_intr_type((gpio_num_t)interruptNum, (gpio_int_type_t)(mode & 0x7));
-
-      // this uses function typecasting, which is not defined when the functions have different signatures
-      // untested and might not work
-      gpio_isr_handler_add((gpio_num_t)interruptNum, (void (*)(void*))interruptCb, NULL);
+      gpio_isr_handler_add((gpio_num_t)interruptNum, espHalIsr, reinterpret_cast<void*>(interruptCb));
     }
 
     void detachInterrupt(uint32_t interruptNum) override {
@@ -196,6 +215,12 @@ class EspHal : public RadioLibHal {
 
     void delay(unsigned long ms) override {
       vTaskDelay(ms / portTICK_PERIOD_MS);
+    }
+
+    // CW1: called inside RadioLib's wait loops. Sleeping one tick, rather than
+    // spinning, lets lower-priority tasks and the idle task (watchdog) run.
+    void yield() override {
+      vTaskDelay(1);
     }
 
     void delayMicroseconds(unsigned long us) override {

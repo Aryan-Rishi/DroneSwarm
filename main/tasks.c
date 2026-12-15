@@ -1,53 +1,15 @@
-// tasks.c - radio_io, swarm_ctrl and telemetry task stubs (see tasks.h)
+// tasks.c - swarm_ctrl and telemetry task stubs (see tasks.h)
 #include "tasks.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_err.h"
-#include "esp_random.h"
 #include "esp_task_wdt.h"
-#include "esp_timer.h"
 #include "config.h"
 #include "logger.h"
 #include "period_monitor.h"
 #include "physics.h"
 
 static period_monitor_t s_ctrl_mon, s_telem_mon;
-
-// ---- radio_io --------------------------------------------------------------
-// Not periodic: it sleeps until either a packet arrives (Phase B: the DIO0
-// interrupt will call vTaskNotifyGiveFromISR) or RADIO_WAIT_MS passes, then
-// checks whether a broadcast is due. Its longest block is RADIO_WAIT_MS, so it
-// can always feed the watchdog and expire neighbours on time.
-static void radio_io_task(void *arg)
-{
-    ESP_ERROR_CHECK(esp_task_wdt_add(NULL));
-    uint32_t n_tx = 0;
-    int64_t last_tx_us = 0;
-    int64_t next_tx_us = esp_timer_get_time() + (int64_t)BCAST_INTERVAL_MS * 1000;
-
-    while (1) {
-        ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(RADIO_WAIT_MS));
-        esp_task_wdt_reset();
-
-        // Phase B/C/E: if notified, read the packet, verify, update the table.
-
-        int64_t now = esp_timer_get_time();
-        if (now >= next_tx_us) {
-            // Phase B/C: pack own state, check the airtime budget, transmit.
-            phys_state_t s;
-            if (physics_get(&s)) {
-                log_line("TX", "stub=1 n=%lu gap_ms=%lld x=%ld y=%ld z=%ld",
-                         (unsigned long)n_tx, last_tx_us ? (now - last_tx_us) / 1000 : 0,
-                         (long)s.pos[0], (long)s.pos[1], (long)s.pos[2]);
-                n_tx++;
-                last_tx_us = now;
-            }
-            // Interval plus uniform random jitter, so nodes do not stay in step
-            uint32_t jitter_ms = BCAST_JITTER_MS ? esp_random() % (BCAST_JITTER_MS + 1) : 0;
-            next_tx_us = now + ((int64_t)BCAST_INTERVAL_MS + jitter_ms) * 1000;
-        }
-    }
-}
 
 // ---- swarm_ctrl ------------------------------------------------------------
 // 10 Hz. Reads own state (and, from Phase E, a snapshot of the neighbour
@@ -108,11 +70,6 @@ void tasks_start(void)
 
     pm_init(&s_ctrl_mon, "ctrl", CTRL_PERIOD_MS, CONFIG_CW1_SUM_PERIOD_MS);
     pm_init(&s_telem_mon, "telem", TELEM_PERIOD_MS, CONFIG_CW1_SUM_PERIOD_MS);
-
-    ok = xTaskCreatePinnedToCore(radio_io_task, "radio_io", RADIO_STACK, NULL,
-                                 RADIO_PRIO, &h, RADIO_CORE);
-    configASSERT(ok == pdPASS);
-    logger_watch("radio_io", h, NULL);
 
     ok = xTaskCreatePinnedToCore(swarm_ctrl_task, "swarm_ctrl", CTRL_STACK, NULL,
                                  CTRL_PRIO, &h, CTRL_CORE);

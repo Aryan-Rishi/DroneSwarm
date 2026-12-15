@@ -5,6 +5,8 @@ idf_component_register(
     "period_monitor.c"
     "logger.c"
     "tasks.c"
+    "airtime.c"
+    "radio_task.cpp"
     "wifi_psk.c"
     "time_sync.c"
   INCLUDE_DIRS "."

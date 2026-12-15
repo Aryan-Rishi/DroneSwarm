@@ -43,7 +43,9 @@ menu "CW1 node"
         help
             A 47-byte packet at SF7/250 kHz/CR4-5 is ~46.2 ms on air, so 1 % duty
             cycle allows at most one every ~4.62 s. 8 s gives ~0.58 % average,
-            leaving headroom for test traffic.
+            leaving headroom for test traffic. If interval + jitter/2 is
+            below ~5.2 s, the airtime budget (airtime.h), which refills slightly
+            slower than 1 %, starts skipping broadcasts.
 
     config CW1_BCAST_JITTER_MS
         int "Random extra delay added to each broadcast (0..N ms)"

@@ -37,6 +37,9 @@
 #define BCAST_INTERVAL_MS    CONFIG_CW1_BCAST_INTERVAL_MS
 #define BCAST_JITTER_MS      CONFIG_CW1_BCAST_JITTER_MS
 
+#define RADIO_RETRY_MS       5000    // wait between attempts to start a failed radio
+#define RADIO_LOG_PER_S      5       // RX + REJ lines per second; the rest are counted (RT-12)
+
 // ---------------------------------------------------------------------------
 // Tasks (RT-01: at least 4, distinct roles and priorities).
 //
