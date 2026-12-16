@@ -30,12 +30,20 @@ The Phase E tests need nothing extra either:
 ```bash
 gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_seqstore.c main/seqstore.c -o /tmp/test_seqstore && /tmp/test_seqstore
 gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_replay.c main/replay.c -o /tmp/test_replay && /tmp/test_replay
-gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_neighbours.c main/neighbours.c main/replay.c -o /tmp/test_neighbours && /tmp/test_neighbours
+gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_neighbours.c main/neighbours.c main/replay.c -lm -o /tmp/test_neighbours && /tmp/test_neighbours
 ```
 
 - `test_seqstore.c`: no number is repeated, whenever the board reboots or the flash write is cut off; rollover; flash errors.
 - `test_replay.c`: replay, reordering, rollover, sender and receiver reboots, clock differences, more senders than slots.
-- `test_neighbours.c`: expiry with jitter and losses, the measured interval, leader changes, a full table, replay after `GONE`.
+- `test_neighbours.c`: expiry with jitter and losses, the measured interval, leader changes, a full table, replay after `GONE`, turn rate.
+
+The swarm test flies whole swarms, with the firmware's own physics, table and controller and a simulated radio. It needs OpenSSL, like the packet test, and takes about a minute:
+
+```bash
+gcc -O2 -Wall -Wextra -fsanitize=address,undefined -Imain test/test_swarm.c main/swarm.c main/phys_model.c main/neighbours.c main/replay.c main/packet.c main/auth.c test/cmac_openssl.c -lcrypto -lm -o /tmp/test_swarm && /tmp/test_swarm
+```
+
+- `test_swarm.c`: prediction, the leader's circle, no command jumps, then hundreds of 10-minute flights with packet loss, and the Lab10 sequence. The results are in the main README, "Swarm".
 
 ## Testing the network with a laptop
 
@@ -76,3 +84,44 @@ Expected: L leads on both boards. H logs `GONE` about 27.5 s after L's last pack
 Flash the normal build again afterwards.
 
 `sdkconfig.friend` is the build used for the joint test of Phases C and D: 868.1 MHz, team 169, demo key, a public broker.
+
+## Tests for Phase F
+
+**Run 1: one board, simulated neighbours.** Use it away from other boards, which would join in.
+
+1. Build `sdkconfig.sim` (the command is in the file) and flash it. Start logging, then reset the board.
+2. Let it run for 10 min. The simulated leader goes off after about 3 min, for 60 s; as it returns, a simulated follower reboots. This repeats every 4 min.
+3. `python3 tools/check_swarm.py LOG` and `python3 tools/check_demo.py LOG` must both end with "All checks passed".
+
+Expected: `SUM task=swarm` has `lead=0` and `dist_mm` around 10000, and `lead=1` about 27 s after the simulated leader goes off.
+
+**Run 2: two boards, normal build.** Let both fly for 10 min, then `python3 tools/check_swarm.py H.txt L.txt`.
+
+**Run 3: three or four boards.** This is the Phase F gate, and is covered by run 1 of Phase G.
+
+## Tests for Phase G
+
+You need 3 or 4 boards on the same channel, `team_id` (20 or more) and key, all with NTP. Boards with other firmware can take part; then use `--nodes` and the MQTT recording. Recording needs `sudo apt install mosquitto-clients`.
+
+**Run 1: the Lab10 sequence.**
+
+1. Connect as many boards as possible to this laptop, and close their monitors. On other laptops, start logging in the monitor and then reset the board.
+2. ```bash
+   source ~/.espressif/tools/activate_idf_v6.1.sh
+   python tools/rehearse.py /dev/ttyACM0 /dev/ttyACM1 --nodes 4 --mqtt BROKER --topic COMP0221/test/team20
+   ```
+   It takes about 8 min and tells you what to do for boards on other laptops.
+3. Run the two commands it prints, with the other laptops' logs added. Both must end with "All checks passed".
+4. Meanwhile, look at the visualiser: every node with its right id, and the followers flocking with the leader.
+
+**Run 2: 11 min without touching the boards**, except that after about 5 min you turn the Wi-Fi network off for 30 s. Start logging before a reset, and record the messages (command in `tools/check_net.py`). For two boards with our firmware:
+
+```bash
+python3 tools/check_link.py A.txt B.txt
+python3 tools/check_packets.py A.txt B.txt
+python3 tools/check_net.py A.txt --mqtt messages.txt --outage 20
+```
+
+**Run 3: rejections.** Flash one board with `sdkconfig.wrongkey`, run for 2 min, and check with `python3 tools/check_packets.py A.txt B.txt --expect-reject TAG`. Then the same with `sdkconfig.otherteam` and `TEAM`. Flash the normal build again afterwards.
+
+**Another team's node:** ask for the part of its log that shows our packets accepted.

@@ -4,7 +4,7 @@ A simulated multirotor drone on a LILYGO LoRa32 v1.6.1 (ESP32 + SX1276). It runs
 
 The spec is `../Coursework/CW1_Context.md` and the phase plan is `../Coursework/CW1_Plan.md`.
 
-**Current state:** Phases A to D are done. Phase E (replay protection, stored sequence numbers, neighbour table and leader) is written and tested on the laptop and on one board; its two-board tests are still to do (`test/README.md`). The swarm controller (Phase F) is still a stub.
+**Current state:** Phases A to D are done. Phase E (replay protection, stored sequence numbers, neighbour table and leader) is written and tested on the laptop and on one board. Phase F (swarm controller) and Phase G (rehearsal and its checks) are written and tested on the laptop only. The board tests of E, F and G are still to do (`test/README.md`).
 
 ## Build, flash and monitor
 
@@ -38,6 +38,7 @@ All node options are under `idf.py menuconfig` → **CW1 node**:
 - how `node_id` and `mac_tag` are written in the JSON
 - largest accepted clock difference (`SKEW`)
 - forced sequence number, for the rollover test only
+- simulated neighbours, for testing with one board only
 
 ## Secrets
 
@@ -65,7 +66,7 @@ The demo key is the module's published default (Lab10 p.1), selected by `CW1_USE
 |---|---|---|---|---|---|
 | physics | 24 (highest) | 1 | 50 Hz, `xTaskDelayUntil` | Integrate x/y/z, velocity, yaw | Nothing except its own period |
 | radio_io | 20 | 0 | Woken by RX interrupt or every 50 ms; TX every 8 s + 0–1 s jitter | LoRa TX/RX; neighbour table and leader | At most 50 ms, plus 5 ms for the table's mutex |
-| swarm_ctrl | 15 | 1 | 10 Hz | Leader/follower commands *(stub: slow circle)* | Its period, plus at most 5 ms for the table's mutex |
+| swarm_ctrl | 15 | 1 | 10 Hz | Leader's path, or flocking (see Swarm) | Its period, plus at most 5 ms for the table's mutex |
 | telemetry | 5 | 0 | 2 Hz | MQTT JSON, and a STATE log line | Its period; at worst the MQTT client's lock, for at most 3 s |
 | logger | 2 | 0 | On demand | The only task that prints | Its queue |
 
@@ -94,7 +95,7 @@ How data passes between tasks:
 
 - **Physics, 50 Hz.** Prescribed by the brief.
 - **swarm_ctrl, 10 Hz.** Neighbour state only changes every ~8 s (one LoRa packet each). Between packets the controller extrapolates neighbour positions, and physics smooths commands at 50 Hz under the acceleration limit.
-  - At 5 m/s a drone moves 0.5 m per control period, which is small compared with a ~5 m separation radius.
+  - At 3 m/s a follower moves 0.3 m per control period, which is small compared with the 10 m separation radius.
   - Running faster would cost CPU and buy nothing.
 - **Telemetry, 2 Hz.** The agreed rate.
 - **Radio:** 8 s + 0–1 s jitter. A 47-byte packet takes ≈ 46.2 ms on air at SF7/250 kHz/CR4-5. The 1 % limit therefore allows one packet every ≥ 4.62 s; 8 s is at most ≈ 0.58 % (≈ 0.54 % with the jitter) and leaves headroom.
@@ -171,6 +172,38 @@ A recorded packet still has a correct tag, so the tag alone does not stop a repl
 - **Leader:** the lowest `node_id` among ourselves and the active neighbours, compared as a 48-bit big-endian number (G7). A change is logged as `LEADER`.
 - **Limit of this rule:** any node with the key can become leader by using a low `node_id` (G14).
 
+## Swarm
+
+`swarm.c` turns our own state and the neighbour table into a forward speed, climb and turn rate. The numbers are at the top of `swarm.h`.
+
+- **Leader:** flies a level circle of 25 m radius around the centre, at 2 m/s (one lap in 79 s). It steers for a point a little ahead on the circle and remembers nothing, so a new leader carries on from where it is.
+- **Followers** add up these velocities, up to 3 m/s:
+
+| Part | What it does |
+|---|---|
+| Leader influence | 70 % of the leader's velocity, plus a pull towards it from beyond 12 m |
+| Alignment | 30 % of the group's mean velocity |
+| Cohesion | a weak pull towards the middle of the group |
+| Separation | a push away from any drone nearer than 10 m (r_sep), harder the nearer it is |
+
+- **Prediction:** a neighbour's state is up to 9 s old, so its position now is worked out from its velocity and its turn rate, for up to 30 s. The turn rate comes from its last two headings. With a straight line instead, followers were wrong by several metres on every curve.
+- **Gone neighbours:** nobody follows them, but for 60 s after their last packet we still keep clear of where they should be. Three lost packets do not make a drone disappear.
+- **The leader does not avoid its followers;** they avoid it. Otherwise they would push it off its path. It only gives way to a lower node_id that has gone.
+- **No jumps:** speed, climb and turn change by a limited amount per step, together at most 3.5 m/s², below the 4 m/s² of the physics.
+- **Start:** each node has its own home, worked out from its node_id, 15 to 35 m up and below the swarm. It is the same after every reboot and logged as `BOOT home=`.
+
+Simulated on the laptop (`test/test_swarm.c`, 10-minute flights of 4 nodes), counting a run as bad if any two drones come closer than r_sep/2 = 5 m:
+
+| Situation | Bad runs | Closest, median run |
+|---|---|---|
+| Settled, 3 % packet loss | 0 of 100 | 9.2 m |
+| Settled, 10 % loss | 1 of 100 | 9.1 m |
+| While the leader is lost and returns, 3 % loss | 9 of 100 | 7.2 m |
+
+**Known limit:** the last row cannot be 0 at this broadcast rate. A drone that has just booted and the swarm do not know of each other for up to 17 s: 8 s for NTP, then up to 9 s for the next broadcast.
+
+**Simulated neighbours** (`simnodes.c`, `test/sdkconfig.sim`): up to three virtual drones inside one board, to see all this work without a second one. Their packets are never transmitted or published.
+
 ## Network
 
 The node never waits for the network. Wi-Fi, NTP and MQTT start in the background, and everything else runs whether or not they work.
@@ -216,6 +249,8 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 | `NEW` | A neighbour appears | node_id, `back=1` if it had been there before, number of active neighbours |
 | `GONE` | A neighbour has expired | Time since it was last heard, the limit, its interval, packets received and missed |
 | `LEADER` | Start-up, and each change | `old`, `new`, `self=1` if we lead |
+| `SUM task=swarm` | Every 1 s | `lead=1` if we lead, the leader, distance to it (`dist_mm`), nearest neighbour in this second (`sep_min_mm`, -1 if none), largest acceleration asked for (`acc_max`, mm/s²), the command. Distances are to predicted positions |
+| `SIM` | Simulated neighbours only | Position of each, every 1 s; `event=on`, `off` or `reboot` |
 | `NBR` | Every 10 s per active neighbour | Age, interval, packets received and missed, RSSI, SNR |
 | `SUM task=nbr` | Every 1 s | Active neighbours, leader, packets ignored because the table was full |
 | `SUM task=radio` | Every 1 s | Counts since boot, measured airtime, duty cycle, credit |
@@ -235,8 +270,8 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 
 ```
 main/      firmware
-test/      laptop unit tests (airtime budget, packet codec and tag, JSON, sequence numbers, replay window, neighbour table), build overlays, local broker settings
-tools/     log analysis scripts, Python packet codec, key generator
+test/      laptop unit tests (airtime budget, packet codec and tag, JSON, sequence numbers, replay window, neighbour table, whole swarms), build overlays, local broker settings
+tools/     log analysis scripts, demo rehearsal, Python packet codec, key generator
 logs/      curated run logs (logs/raw/ is git-ignored)
 ```
 
@@ -244,7 +279,7 @@ logs/      curated run logs (logs/raw/ is git-ignored)
 
 | File | Source | CW1 changes |
 |---|---|---|
-| `physics.c/.h` | Lab08 Ex1 | C++ guards, config.h priority, period_monitor, watchdog |
+| `physics.c/.h`, `phys_model.c/.h` | Lab08 Ex1 | C++ guards, config.h priority, period_monitor, watchdog; model split from the task, so it runs on the laptop |
 | `EspHal.h` | Lab04 (IDF 6 patched) | `yield()`; correct interrupt handler, installed once |
 | `wifi_psk.c/.h` | Lab05 | never waits; back-off; no NVS init/erase; errors returned; details kept out of flash storage and logs |
 | `time_sync.c/.h` | Lab05 | never waits; late replies count; asks again on reconnection; corrections logged |
@@ -254,4 +289,5 @@ logs/      curated run logs (logs/raw/ is git-ignored)
 | `tools/keygen` | Lab06 Ex1 | prints `TEAM_KEY` |
 | `telemetry.c/.h` | new, after Lab05 Ex5 | MAC-based client ID, QoS 0 |
 | `seqstore`, `replay`, `neighbours` | new, after Lab06 Ex3, Lab07 Ex2 and Lab08 Ex2 | |
+| `swarm`, `simnodes` | new; simulated neighbours after Lab08, "If you are behind" | |
 | `packet`, `packet_json`, `node`, `selftest`, `radio_task`, `period_monitor`, `logger`, `tasks`, `main.cpp`, `config.h` | new | |
