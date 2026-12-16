@@ -82,6 +82,10 @@ packet_result_t unpack_state(const uint8_t *buf, size_t len, uint8_t our_team, p
 // forward / left / up.
 void velocity_to_local(const int32_t world[3], uint16_t heading_cd, int32_t local[3]);
 
+// The reverse: a received velocity, along the world axes. Needed before it can be
+// added to a position.
+void velocity_to_world(const int32_t local[3], uint16_t heading_cd, float world[3]);
+
 #ifdef __cplusplus
 }
 #endif

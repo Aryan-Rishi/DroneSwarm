@@ -1,5 +1,6 @@
 // neighbours.c - see neighbours.h
 #include "neighbours.h"
+#include <math.h>
 #include <string.h>
 #include "replay.h"   // packet_ts_ms()
 
@@ -49,6 +50,17 @@ static void learn_gap(neighbour_t *n, int steps, int64_t gap_us)
     n->measured = true;
 }
 
+// How fast it has been turning since its last packet. By time, not by seq: this
+// also holds across a reboot of the sender.
+static float turn_rate(const packet_t *old, const packet_t *new, int64_t longest_ms)
+{
+    int64_t ms = packet_ts_ms(new) - packet_ts_ms(old);
+    if (ms < 1000 || ms > longest_ms) return 0;
+    float turned = remainderf((float)new->heading_cd - (float)old->heading_cd, 36000.0f);
+    float rate = turned * 1000 / ms;
+    return fabsf(rate) > NB_TURN_MAX_CDS ? 0 : rate;
+}
+
 nb_update_t neighbours_update(neighbours_t *t, const packet_t *p, int64_t now_us,
                               float rssi, float snr, const neighbour_t **out)
 {
@@ -69,6 +81,7 @@ nb_update_t neighbours_update(neighbours_t *t, const packet_t *p, int64_t now_us
             if (n->missed) n->missed--;
             return NB_KNOWN;
         }
+        n->turn_cds = turn_rate(&n->state, p, neighbour_timeout_us(n) / 1000);
         int steps = (int16_t)(uint16_t)(p->seq - n->state.seq);
         if (steps > 0) learn_gap(n, steps, now_us - n->heard_us);   // not after a restart
     }

@@ -89,6 +89,14 @@
 #define LOGGER_CORE      0
 #define LOGGER_STACK     4096
 
+// Simulated neighbours, only in test builds (simnodes.h)
+#define SIM_PRIO         3
+#define SIM_CORE         0
+#define SIM_STACK        6144
+#define SIM_LOSS_PCT     5
+#define SIM_LEADER_ON_S  180
+#define SIM_LEADER_OFF_S 60
+
 // The tick must divide every period exactly, or xTaskDelayUntil rounds.
 static_assert((20 * configTICK_RATE_HZ) % 1000 == 0, "physics period must be whole ticks");
 static_assert((CTRL_PERIOD_MS * configTICK_RATE_HZ) % 1000 == 0, "ctrl period must be whole ticks");

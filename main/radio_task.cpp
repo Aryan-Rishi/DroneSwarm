@@ -18,6 +18,7 @@
 #include <RadioLib.h>
 #include "EspHal.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/queue.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "esp_attr.h"
@@ -266,16 +267,10 @@ static const char *check_fresh(const packet_t *p, int64_t now_ms, bool *restarte
     return replay_accepted(r) ? NULL : r == REPLAY_SKEW ? "SKEW" : "REPLAY";
 }
 
-static void receive_packet(int64_t now)
+// Check a packet, log it, and if it is good put its sender in the table. err is
+// RadioLib's verdict on the reception.
+static void handle_packet(const uint8_t *buf, size_t len, int16_t err, float rssi, float snr, int64_t now)
 {
-    static uint8_t buf[RADIOLIB_SX127X_MAX_PACKET_LENGTH];
-    size_t len = s_lora.getPacketLength();
-    if (len > sizeof(buf)) len = sizeof(buf);
-    int16_t err = s_lora.readData(buf, len);
-    float rssi = s_lora.getRSSI();
-    float snr = s_lora.getSNR();
-    enter_rx();   // listen again before spending time on this packet
-
     packet_t p;
     const char *reason = NULL;
     bool restarted = false;
@@ -333,6 +328,37 @@ static void receive_packet(int64_t now)
     }
     update_table(&p, now, rssi, snr);
 }
+
+static void receive_packet(int64_t now)
+{
+    static uint8_t buf[RADIOLIB_SX127X_MAX_PACKET_LENGTH];
+    size_t len = s_lora.getPacketLength();
+    if (len > sizeof(buf)) len = sizeof(buf);
+    int16_t err = s_lora.readData(buf, len);
+    float rssi = s_lora.getRSSI();
+    float snr = s_lora.getSNR();
+    enter_rx();   // listen again before spending time on this packet
+    handle_packet(buf, len, err, rssi, snr, now);
+}
+
+#if CONFIG_CW1_SIM_NODES > 0
+static QueueHandle_t s_sim_q;
+
+void radio_simulate(const uint8_t buf[PACKET_BYTES])
+{
+    xQueueSend(s_sim_q, buf, 0);
+}
+
+static void handle_simulated(int64_t now)
+{
+    uint8_t buf[PACKET_BYTES];
+    while (xQueueReceive(s_sim_q, buf, 0) == pdTRUE) {
+        handle_packet(buf, sizeof(buf), RADIOLIB_ERR_NONE, 0, 0, now);
+    }
+}
+#else
+void radio_simulate(const uint8_t buf[PACKET_BYTES]) { }
+#endif
 
 // ---- Transmit ----------------------------------------------------------------
 
@@ -470,6 +496,9 @@ static void radio_io_task(void *arg)
         } else if (dio0) {
             receive_packet(now);
         }
+#if CONFIG_CW1_SIM_NODES > 0
+        handle_simulated(now);
+#endif
 
         // After any packet that was waiting, so a due broadcast never destroys it
         if (s_state == RX && now >= s_next_bcast_us) start_broadcast(now);
@@ -499,6 +528,10 @@ void radio_start(void)
     configASSERT(s_shared_lock);
     id_to_hex(s_table.leader, id);
     log_line("LEADER", "old=none new=%s self=1", id);
+#if CONFIG_CW1_SIM_NODES > 0
+    s_sim_q = xQueueCreate(CONFIG_CW1_SIM_NODES, PACKET_BYTES);
+    configASSERT(s_sim_q);
+#endif
 
     TaskHandle_t h;
     BaseType_t ok = xTaskCreatePinnedToCore(radio_io_task, "radio_io", RADIO_STACK, NULL,

@@ -1,51 +1,71 @@
-// tasks.c - swarm_ctrl task stub (see tasks.h)
+// tasks.c - swarm_ctrl task (see tasks.h)
 #include "tasks.h"
+#include <math.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_err.h"
 #include "esp_task_wdt.h"
+#include "esp_timer.h"
 #include "config.h"
 #include "logger.h"
+#include "node.h"
 #include "period_monitor.h"
 #include "physics.h"
 #include "radio_task.h"
+#include "swarm.h"
 
 static period_monitor_t s_ctrl_mon;
 
-// ---- swarm_ctrl ------------------------------------------------------------
-// 10 Hz. Reads own state and a copy of the neighbour table, computes a velocity
-// and yaw-rate command, and hands it to physics with xQueueOverwrite. Physics
+// Distances are to where the neighbours should be now, as this node predicts it.
+// tools/check_swarm.py works out the real ones from all the boards' logs.
+static void log_summary(const swarm_t *s, const neighbours_t *t, float nearest_mm, float accel)
+{
+    const uint8_t *l = t->leader;
+    log_line("SUM", "task=swarm lead=%d leader=%02x%02x%02x%02x%02x%02x dist_mm=%.0f sep_min_mm=%.0f "
+             "acc_max=%.0f speed=%.0f climb=%.0f yaw=%.0f",
+             s->leading, l[0], l[1], l[2], l[3], l[4], l[5], (double)s->leader_mm, (double)nearest_mm,
+             (double)accel, (double)s->cmd.speed, (double)s->cmd.climb, (double)s->cmd.yaw_rate);
+}
+
+// 10 Hz. Reads our own state and a copy of the neighbour table, works out a
+// velocity and turn rate, and hands it to physics with xQueueOverwrite. Physics
 // always uses the newest command it has.
 static void swarm_ctrl_task(void *arg)
 {
+    static neighbours_t nbrs;   // static: too big for the stack
+    swarm_t swarm;
+    neighbours_init(&nbrs, node_id());   // alone, until the radio says otherwise
+    swarm_init(&swarm);
+
     ESP_ERROR_CHECK(esp_task_wdt_add(NULL));
+    int64_t next_sum_us = esp_timer_get_time() + CONFIG_CW1_SUM_PERIOD_MS * 1000LL;
+    float nearest_mm = -1, accel = 0;   // the closest and the hardest since the last SUM line
     TickType_t wake = xTaskGetTickCount();
 
     while (1) {
         BaseType_t delayed = xTaskDelayUntil(&wake, pdMS_TO_TICKS(CTRL_PERIOD_MS));
         pm_release(&s_ctrl_mon, delayed);
 
-        // The stub does not use the table yet, but takes the copy so that the
-        // timing figures include it. If it is busy, the previous copy remains.
-        static neighbours_t nbrs;   // static: too big for the stack
-        radio_get_neighbours(&nbrs);
+        radio_get_neighbours(&nbrs);   // if it is busy, the previous copy remains
 
         phys_state_t self;
         if (physics_get(&self)) {
-            // STUB (Phase F replaces this): a slow circle, so the physics has
-            // something to integrate. 2 m/s at 5 deg/s gives a radius of
-            // v/omega = 2 / 0.0873 = 22.9 m, which stays inside the cube from
-            // the start point at the centre.
-            phys_cmd_t cmd = { .speed = 2000.0f, .climb = 0.0f, .yaw_rate = 500.0f };
-            physics_command(&cmd);
+            swarm_step(&swarm, &self, &nbrs, esp_timer_get_time(), CTRL_PERIOD_MS / 1000.0f);
+            physics_command(&swarm.cmd);
+            if (swarm.nearest_mm >= 0 && (nearest_mm < 0 || swarm.nearest_mm < nearest_mm)) nearest_mm = swarm.nearest_mm;
+            accel = fmaxf(accel, swarm.accel);
+        }
+        if (esp_timer_get_time() >= next_sum_us) {
+            next_sum_us += CONFIG_CW1_SUM_PERIOD_MS * 1000LL;
+            log_summary(&swarm, &nbrs, nearest_mm, accel);
+            nearest_mm = -1;
+            accel = 0;
         }
 
         esp_task_wdt_reset();
         pm_done(&s_ctrl_mon);
     }
 }
-
-// ---- start -----------------------------------------------------------------
 
 void tasks_start(void)
 {

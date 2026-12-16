@@ -127,6 +127,16 @@ menu "CW1 node"
             Attack firmware must never publish to the broker (Brief p.5,
             Lab10 p.1). When set, the MQTT client is not compiled in at all.
 
+    config CW1_SIM_NODES
+        int "Simulated neighbours (0: none; testing with one board only)"
+        depends on !CW1_ATTACK_BUILD
+        range 0 3
+        default 0
+        help
+            Virtual drones inside this board (main/simnodes.h). Their packets go to
+            our own radio task and are never transmitted or published. Leave at 0
+            for any run with other boards, and for the demo.
+
     config CW1_SUM_PERIOD_MS
         int "Period of SUM timing lines (ms)"
         range 200 10000

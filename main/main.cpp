@@ -6,7 +6,7 @@
 //   task        prio core  rate             role
 //   physics      24   1    50 Hz            integrate kinematics (never waits)
 //   radio_io     20   0    event / 50 ms    LoRa TX/RX; neighbour table, leader
-//   swarm_ctrl   15   1    10 Hz            leader / follower commands    [Phase F]
+//   swarm_ctrl   15   1    10 Hz            leader / follower commands
 //   telemetry     5   0    2 Hz             MQTT JSON
 //   logger        2   0    on demand        the only task that prints
 //
@@ -30,6 +30,8 @@
 #include "radio_task.h"
 #include "selftest.h"
 #include "seqstore.h"
+#include "simnodes.h"
+#include "swarm.h"
 #include "tasks.h"
 #include "telemetry.h"
 #include "time_sync.h"
@@ -137,9 +139,8 @@ extern "C" void app_main(void)
 #endif
 
     // 5. Physics, before the tasks that read its state
-    phys_t start = {};
-    start.pos[0] = start.pos[1] = start.pos[2] = PHYS_CUBE_MM / 2;   // centre of the cube
-    start.heading = 0;                                                // facing +x
+    phys_t start = swarm_home(node_id());
+    log_line("BOOT", "home=%.0f,%.0f,%.0f", (double)start.pos[0], (double)start.pos[1], (double)start.pos[2]);
     physics_start(&start);
     logger_watch("physics", physics_task_handle(), physics_monitor());
 
@@ -153,6 +154,7 @@ extern "C" void app_main(void)
     } else {
         key_ok = true;
         radio_start();
+        simnodes_start();   // does nothing in normal builds
     }
     tasks_start();
     telemetry_start(net_ok && key_ok, MQTT_USERNAME, MQTT_PASSWORD);

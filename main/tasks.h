@@ -1,9 +1,5 @@
-// tasks.h - the swarm control task.
+// tasks.h - the swarm control task: runs the controller (swarm.c) at 10 Hz.
 // (Physics is in physics.c, the radio in radio_task.cpp, telemetry in telemetry.c.)
-//
-// Still a STUB, but with its final shape (priority, core, period, watchdog,
-// timing monitor), so the timing evidence collected now is representative. Its
-// real body arrives in Phase F: leader trajectory, boids + leader attraction.
 #pragma once
 
 #ifdef __cplusplus

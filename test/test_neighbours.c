@@ -1,6 +1,6 @@
 // Host test for the neighbour table and the choice of leader. Build and run from the project root:
 //   gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_neighbours.c main/neighbours.c
-//       main/replay.c -o /tmp/test_neighbours && /tmp/test_neighbours
+//       main/replay.c -lm -o /tmp/test_neighbours && /tmp/test_neighbours
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -118,6 +118,27 @@ static void test_out_of_order(void)
     CHECK(r == NB_KNOWN && neighbours_active(&t) == 0, "nor does it bring back a node that has gone");
 }
 
+static void test_turn_rate(void)
+{
+    reset();
+    packet_t p = packet(0x60, 0, 0);
+    p.heading_cd = 35000;
+    neighbours_update(&t, &p, 0, -60, 9, &last);
+    CHECK(last->turn_cds == 0, "turn rate: 0 until there are two headings");
+    p = packet(0x60, 1, 8);
+    p.heading_cd = 3000;
+    neighbours_update(&t, &p, 8000000, -60, 9, &last);
+    CHECK(last->turn_cds == 500, "350 to 30 degrees in 8 s is 5 degrees/s, through 0");
+    p = packet(0x60, 2, 16);
+    p.heading_cd = 19000;
+    neighbours_update(&t, &p, 16000000, -60, 9, &last);
+    CHECK(last->turn_cds == 0, "160 degrees in 8 s is not believed");
+    p = packet(0x60, 3, 100);
+    p.heading_cd = 19500;
+    neighbours_update(&t, &p, 100000000, -60, 9, &last);
+    CHECK(last->turn_cds == 0, "nor is a turn measured over 84 s");
+}
+
 static bool leader_is(uint8_t id) { return t.leader[0] == id; }
 
 static void test_leader(void)
@@ -172,6 +193,7 @@ int main(void)
     test_expiry();
     test_interval();
     test_out_of_order();
+    test_turn_rate();
     test_leader();
     test_full();
     test_replay_after_gone();

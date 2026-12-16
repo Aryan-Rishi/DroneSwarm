@@ -99,3 +99,12 @@ void velocity_to_local(const int32_t world[3], uint16_t heading_cd, int32_t loca
     local[1] = lroundf(-s * world[0] + c * world[1]);
     local[2] = world[2];
 }
+
+void velocity_to_world(const int32_t local[3], uint16_t heading_cd, float world[3])
+{
+    float a = heading_cd * (3.14159265f / 18000.0f);
+    float c = cosf(a), s = sinf(a);
+    world[0] = c * local[0] - s * local[1];
+    world[1] = s * local[0] + c * local[1];
+    world[2] = local[2];
+}

@@ -36,11 +36,16 @@ extern "C" {
 #define NB_INTERVAL_MIN_MS  4600
 #define NB_INTERVAL_MAX_MS  60000
 
+// A turn rate above this is not believed, and 0 is used. A packet only shows the
+// heading every 8 s or so, and a fast turn may have gone round the other way.
+#define NB_TURN_MAX_CDS     1000.0f
+
 typedef struct {
     bool     used;           // the slot holds a neighbour, active or gone
     bool     active;
     packet_t state;          // its newest state (velocity relative to its heading)
     int64_t  heard_us;       // when that arrived
+    float    turn_cds;       // turn rate, centi-degrees/s, from its last two headings
     uint32_t interval_ms;    // its broadcast interval, averaged
     bool     measured;       // false: interval_ms is still the assumed one
     float    rssi, snr;      // of the last packet

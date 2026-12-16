@@ -6,6 +6,7 @@
 
 #include <stdbool.h>
 #include "neighbours.h"
+#include "packet.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -19,6 +20,10 @@ void radio_start(void);
 // make it static, not a local variable. Returns false, leaving *out alone, if
 // the radio was never started or the copy is busy (for at most NB_COPY_WAIT_MS).
 bool radio_get_neighbours(neighbours_t *out);
+
+// Handle a packet as if it had just been received. It is not transmitted. Only for
+// simulated neighbours (simnodes.c); dropped in other builds, or if the queue is full.
+void radio_simulate(const uint8_t buf[PACKET_BYTES]);
 
 #ifdef __cplusplus
 }

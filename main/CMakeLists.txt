@@ -2,6 +2,9 @@ idf_component_register(
   SRCS
     "main.cpp"
     "physics.c"
+    "phys_model.c"
+    "swarm.c"
+    "simnodes.c"
     "period_monitor.c"
     "logger.c"
     "tasks.c"
