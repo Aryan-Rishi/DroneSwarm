@@ -105,6 +105,24 @@ static void add_flocking(const float pos[3], const neighbours_t *t, int64_t now_
     }
 }
 
+// Stay out of the wall zone, where physics turns the drone to the centre whatever we
+// ask. Slow down towards it, and once in it, fly to the centre too: if we wanted to go
+// the other way, the drone would face away from that, get no speed, and never leave.
+static void keep_inside(const float pos[3], float want[3])
+{
+    const float lo = PHYS_WALL_MM, hi = PHYS_CUBE_MM - PHYS_WALL_MM;
+    bool in_zone = false;
+    for (int i = 0; i < 2; i++) {
+        want[i] = clampf(want[i], SW_K_WALL * (lo - pos[i]), SW_K_WALL * (hi - pos[i]));
+        in_zone |= pos[i] < lo || pos[i] > hi;
+    }
+    if (!in_zone) return;
+    float to[2] = { CENTRE_MM - pos[0], CENTRE_MM - pos[1] };
+    float dist = hypotf(to[0], to[1]);      // never 0 in the zone
+    float speed = fmaxf((want[0] * to[0] + want[1] * to[1]) / dist, SW_WALL_SPEED);
+    for (int i = 0; i < 2; i++) want[i] = speed * to[i] / dist;
+}
+
 // ---- Command -------------------------------------------------------------------
 
 // Turn the velocity we want into forward speed, climb and turn rate. A drone flies
@@ -153,6 +171,7 @@ void swarm_step(swarm_t *s, const phys_state_t *self, const neighbours_t *t, int
     if (s->leading) add_circle(pos, want);
     else            add_flocking(pos, t, now_us, want);
     add_separation(pos, t, s->leading, now_us, want);
+    keep_inside(pos, want);
     command(s, self, want, s->leading ? SW_LEADER_SPEED : SW_FOLLOW_SPEED, dt);
 }
 

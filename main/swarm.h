@@ -45,6 +45,9 @@ extern "C" {
 #define SW_K_COHESION     0.01f      // ... per mm from the centre of the group
 #define SW_W_ALIGNMENT    0.3f       // share of the group's mean velocity; the rest is the leader's
 
+#define SW_K_WALL         0.3f       // fastest towards a wall, per mm before the wall zone
+#define SW_WALL_SPEED     1000.0f    // mm/s: slowest flight back out of the wall zone
+
 #define SW_PREDICT_MAX_S  30.0f      // predict no further ahead than this
 #define SW_AVOID_GONE_S   60         // keep clear of a gone neighbour until this long after its last packet
 

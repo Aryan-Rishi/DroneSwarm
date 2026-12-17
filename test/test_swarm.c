@@ -38,6 +38,7 @@ static node_t node[MAX_NODES];
 static int nodes;
 static double now_s, loss;
 static float worst_accel;
+static bool wide_leader;      // the leader runs another team's firmware: see fly_wide()
 
 static double uniform(void) { return rand() / (RAND_MAX + 1.0); }
 
@@ -83,17 +84,43 @@ static packet_t state_of(node_t *n)
     return p;
 }
 
+// What another team's leader flew in the joint test of 2026-12-16: a wider circle than
+// ours, at our followers' top speed. A follower outside it is in the wall zone.
+static void fly_wide(phys_t *p)
+{
+    const float radius = 29500, speed = 2984;
+    float a = speed / radius * now_s;
+    p->pos[0] = PHYS_CUBE_MM / 2 + radius * cosf(a);
+    p->pos[1] = PHYS_CUBE_MM / 2 + radius * sinf(a);
+    p->pos[2] = PHYS_CUBE_MM / 2;
+    p->vel[0] = -speed * sinf(a);
+    p->vel[1] = speed * cosf(a);
+    p->vel[2] = 0;
+    p->heading = fmodf(a * (18000 / 3.14159265f) + 9000, 36000);
+}
+
+static int lowest(void)
+{
+    int l = -1;
+    for (int i = 0; i < nodes; i++) {
+        if (node[i].on && (l < 0 || memcmp(node[i].id, node[l].id, 6) < 0)) l = i;
+    }
+    return l;
+}
+
 // One 20 ms step of everything
 static void step(void)
 {
     static long count;
     count++;
     now_s += 1.0 / PHYS_HZ;
+    int wide = wide_leader ? lowest() : -1;
     int64_t us = (int64_t)(now_s * 1e6);
     for (int i = 0; i < nodes; i++) {
         node_t *n = &node[i];
         if (!n->on) continue;
-        physics_step(&n->phys, &n->swarm.cmd, 1.0f / PHYS_HZ);
+        if (i == wide) fly_wide(&n->phys);
+        else physics_step(&n->phys, &n->swarm.cmd, 1.0f / PHYS_HZ);
         while (neighbours_expire(&n->table, us)) { }
         neighbours_select_leader(&n->table);
         if (count % CTRL_EVERY == 0) {
@@ -109,15 +136,6 @@ static void step(void)
             if (j != i && node[j].on && now_s >= node[j].clock_set && uniform() >= loss) neighbours_update(&node[j].table, &p, us, -60, 9, NULL);
         }
     }
-}
-
-static int lowest(void)
-{
-    int l = -1;
-    for (int i = 0; i < nodes; i++) {
-        if (node[i].on && (l < 0 || memcmp(node[i].id, node[l].id, 6) < 0)) l = i;
-    }
-    return l;
 }
 
 static float separation(void)   // really, not as any node believes
@@ -333,6 +351,79 @@ static void test_swarm(int count, double loss_rate, int runs, int allowed)
           far[runs / 2] / 1000, far[runs - 1] / 1000, worst_accel / 1000, hits);
 }
 
+// Near a wall, physics turns the drone to the centre whatever the controller asks. This
+// is from the board's log of 2026-12-16: the leader flew almost straight, then a packet
+// was lost. The follower ended up in the wall zone, wanting to fly away from the centre,
+// so it asked for no speed and hung there for 7 s, until the next packet.
+static void test_wall(void)
+{
+    const uint8_t self[6] = { 0xf0, 0x24, 0xf9, 0xad, 0x69, 0xf0 };
+    packet_t p = { .version = 1, .team_id = 37, .node_id = { 0x90, 0x15, 0x06, 0xd8, 0x5d, 0x30 }, .seq = 6155,
+                   .ts_s = 1797444791, .ts_ms = 256, .pos_mm = { 77971, 56502, 50327 },
+                   .vel_mms = { 2097, 0, 207 }, .heading_cd = 11941 };
+    packet_t q = { .version = 1, .team_id = 37, .node_id = { 0x90, 0x15, 0x06, 0xd8, 0x5d, 0x30 }, .seq = 6156,
+                   .ts_s = 1797444796, .ts_ms = 746, .pos_mm = { 70251, 69342, 50142 },
+                   .vel_mms = { 2970, 0, -72 }, .heading_cd = 12350 };
+    phys_t d = { .pos = { 74601, 76540, 49604 }, .vel = { -2071, 510, 255 }, .heading = 16616 };
+    neighbours_t t;
+    swarm_t s;
+    neighbours_init(&t, self);
+    swarm_init(&s);
+    s.cmd = (phys_cmd_t){ .speed = 2133, .climb = 255, .yaw_rate = 780 };
+    neighbours_update(&t, &p, 1000000, 0, 0, NULL);
+    neighbours_update(&t, &q, 6490000, 0, 0, NULL);
+    neighbours_select_leader(&t);
+
+    float stopped = 0, longest = 0, outside = 0;
+    for (int i = 0; i < 12.8 * PHYS_HZ; i++) {   // until the next packet came
+        if (i % CTRL_EVERY == 0) {
+            phys_state_t r = physics_round(&d);
+            swarm_step(&s, &r, &t, 6490000 + i * 20000LL, (float)CTRL_EVERY / PHYS_HZ);
+        }
+        physics_step(&d, &s.cmd, 1.0f / PHYS_HZ);
+        stopped = hypotf(d.vel[0], d.vel[1]) > 200 ? 0 : stopped + 1.0f / PHYS_HZ;
+        longest = fmaxf(longest, stopped);
+        outside = fmaxf(outside, fmaxf(d.pos[0], d.pos[1]) - (PHYS_CUBE_MM - PHYS_WALL_MM));
+    }
+    CHECK(longest < 1.5f, "at the wall, as in the log: stops for %.1f s, %.1f m into the wall zone", longest, outside / 1000);
+}
+
+// The whole swarm behind that leader. Its followers must keep moving, and keep up.
+static void test_wide_leader(int count, double loss_rate, int runs)
+{
+    static float sep[1000], far[1000];
+    float longest = 0;
+    int close = 0;
+    wide_leader = true;
+    for (int r = 0; r < runs; r++) {
+        start(count, loss_rate, 900 + r);
+        double moved[MAX_NODES] = { 0 };
+        sep[r] = 1e9f;
+        far[r] = 0;
+        while (now_s < 600) {
+            step();
+            for (int i = 0; i < nodes; i++) {
+                const float *v = node[i].phys.vel;
+                if (now_s < 90 || hypotf(v[0], v[1]) > 200) moved[i] = now_s;
+                longest = fmaxf(longest, now_s - moved[i]);
+            }
+            if (now_s < 90) continue;
+            sep[r] = fminf(sep[r], separation());
+            far[r] = fmaxf(far[r], furthest());
+        }
+        close += sep[r] < HALF_SEP;
+    }
+    wide_leader = false;
+    qsort(sep, runs, sizeof(float), by_size);
+    qsort(far, runs, sizeof(float), by_size);
+    CHECK(longest < 3, "a wider, faster leader, %d nodes, %.0f %% loss, %d runs: no follower stops for more than %.1f s",
+          count, 100 * loss_rate, runs, longest);
+    CHECK(far[runs / 2] < 25000, "      furthest from the leader: median %.1f m, worst %.1f",
+          far[runs / 2] / 1000, far[runs - 1] / 1000);
+    printf("      closest: median %.1f m, worst %.1f; under %.0f m in %d of %d runs\n",
+           sep[runs / 2] / 1000, sep[0] / 1000, HALF_SEP / 1000, close, runs);
+}
+
 // Lab10 Step 3: the leader goes off, then comes back while a follower reboots.
 // Separation cannot be promised here. For up to 17 s a drone that has just booted and
 // the swarm do not know of each other, and while followers race to the old leader,
@@ -389,6 +480,9 @@ int main(void)
     test_swarm(4, 0.03, 100, 1);
     test_swarm(4, 0.10, 100, 5);
     test_swarm(8, 0.03, 50, 2);
+    test_wall();
+    test_wide_leader(2, 0.10, 50);
+    test_wide_leader(4, 0.03, 50);
     test_demo(0.03, 100);
     printf("%s\n", failures ? "FAILED" : "all passed");
     return failures != 0;
