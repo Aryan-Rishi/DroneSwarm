@@ -53,23 +53,24 @@ The Week 10 demo (Lab10) uses two firmwares: the normal node, and the same node 
    ```
 
 3. `tools/demo.sh flash normal PORT` flashes the node without rebuilding it, then opens the monitor.
-4. Press Ctrl+T Ctrl+L to save the log to a file, then Ctrl+T Ctrl+R to reset the board, so that the log has its `BOOT` lines. Do this again after every flash: each monitor writes its own file, in the project folder.
+4. Press Ctrl+T Ctrl+L to save the log to a file, then Ctrl+T Ctrl+R to reset the board, so that the log has its `BOOT` lines. Do this again after every flash: each monitor writes its own file, in the project folder. Ctrl+] leaves the monitor, which must be closed before the next flash.
 
 **What to show**
 
 | Lab10 step | Where to look |
 |---|---|
 | 2: packets and table | `TX` with rising `seq`, `RX` from every other node, `SUM task=nbr` with `active` one less than the number of nodes. `REJ` gives the reason for each rejection |
-| 3: leader lost and replaced | About 27 s after the leader is switched off (8 to 9 s between its broadcasts), the others log `GONE` and `LEADER`. When it is back, `NEW ... back=1` and `LEADER` again |
+| 3: leader lost and replaced | The others log `GONE` and `LEADER` after 3 of the leader's broadcast intervals + 2 s: about 18 to 21 s if it broadcasts every 5 to 6 s, about 27 s if it runs our firmware. The next lowest `node_id` takes over. When it is back, `NEW ... back=1` and `LEADER` again |
 | 4: attack | See below |
 
 **The attack**
 
-1. The attacker, a follower, runs `tools/demo.sh flash attack PORT` and starts its log as above. The replay starts by itself at boot (`ATTACK event=start`), and one captured packet is sent again about every 6 s (`ATTACK event=tx`).
-2. After about a minute, **press the BOOT button, and only then flash**. The button logs `ATTACK event=stop`. Without it the log shows no end, and Lab10 asks for both.
-3. `tools/demo.sh flash normal PORT`, and the node rejoins.
+1. The attacker, a follower, runs `tools/demo.sh flash attack PORT` and starts its log as above.
+2. The replay starts by itself at boot, before NTP has set the clock, so that `ATTACK event=start` has a time in 1970. For a start with the real time, press the BOOT button once to stop it, and again to start it when everyone is watching. One captured packet is then sent again about every 6 s (`ATTACK event=tx`).
+3. After about a minute, **press BOOT to stop, and only then flash**. Only the button logs `ATTACK event=stop`, and Lab10 asks for both start and stop.
+4. `tools/demo.sh flash normal PORT`, and the node rejoins.
 
-- The defenders reject the replayed packets: mostly as `SKEW`, because they are more than 2 s old, and sometimes as `REPLAY`. The node whose packet is replayed logs `SELF`.
+- A defender with our firmware that heard the original rejects the replay as `REPLAY`, however old it is, because the sequence number is checked before the clock. If it missed the original, or has just rebooted, the clock check decides: `SKEW` if the packet is more than 2 s old, and accepted once if it is newer. The node whose packet is replayed logs `SELF`.
 - The attack build does not publish to the broker (Lab10 p.1), so its drone stands still in the visualiser until the normal firmware is back.
 
 **Afterwards**, build again with a team_id of 20 or more. That is also the way to rehearse: it uses 868.1 MHz and leaves the demo channel free. `test/README.md` describes a recorded and checked rehearsal.
