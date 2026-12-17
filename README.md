@@ -4,7 +4,7 @@ A simulated multirotor drone on a LILYGO LoRa32 v1.6.1 (ESP32 + SX1276). It runs
 
 The spec is `../Coursework/CW1_Context.md` and the phase plan is `../Coursework/CW1_Plan.md`.
 
-**Current state:** Phases A to D are done. Phase E (replay protection, stored sequence numbers, neighbour table and leader) is written and tested on the laptop and on one board. Phase F (swarm controller) and Phase G (rehearsal and its checks) are written and tested on the laptop only. The board tests of E, F and G are still to do (`test/README.md`).
+**Current state:** Phases A to D are done. Phase E (replay protection, stored sequence numbers, neighbour table and leader), Phase F (swarm controller) and Phase G (rehearsal and its checks) are written and tested on the laptop. All of them flew together on 2026-12-16 in a smoke test with two friends' boards (`logs/2026-12-16_smoke/`). Phase H has its first attack (replay). The planned board tests of E to H are still to do (`test/README.md`).
 
 ## Build, flash and monitor
 
@@ -191,6 +191,7 @@ A recorded packet still has a correct tag, so the tag alone does not stop a repl
 - **Gone neighbours:** nobody follows them, but for 60 s after their last packet we still keep clear of where they should be. Three lost packets do not make a drone disappear.
 - **The leader does not avoid its followers;** they avoid it. Otherwise they would push it off its path. It only gives way to a lower node_id that has gone.
 - **No jumps:** speed, climb and turn change by a limited amount per step, together at most 3.5 m/s², below the 4 m/s² of the physics.
+- **Walls:** near a wall, the physics turns the drone to the centre whatever it is asked. Followers therefore slow down before the 15 m wall zone, and one that is already in it flies to the centre. Otherwise a follower that wants to go outwards gets no speed and hangs there.
 - **Start:** each node has its own home, worked out from its node_id, 15 to 35 m up and below the swarm. It is the same after every reboot and logged as `BOOT home=`.
 
 Simulated on the laptop (`test/test_swarm.c`, 10-minute flights of 4 nodes), counting a run as bad if any two drones come closer than r_sep/2 = 5 m:
@@ -199,7 +200,7 @@ Simulated on the laptop (`test/test_swarm.c`, 10-minute flights of 4 nodes), cou
 |---|---|---|
 | Settled, 3 % packet loss | 0 of 100 | 9.2 m |
 | Settled, 10 % loss | 1 of 100 | 9.1 m |
-| While the leader is lost and returns, 3 % loss | 9 of 100 | 7.2 m |
+| While the leader is lost and returns, 3 % loss | 10 of 100 | 7.2 m |
 
 **Known limit:** the last row cannot be 0 at this broadcast rate. A drone that has just booted and the swarm do not know of each other for up to 17 s: 8 s for NTP, then up to 9 s for the next broadcast.
 
@@ -219,7 +220,7 @@ The node never waits for the network. Wi-Fi, NTP and MQTT start in the backgroun
   - The node subscribes to nothing.
 - **`seq` in telemetry** is that of the last LoRa broadcast, so it repeats for about 16 messages.
   - Anyone who can read the broker can turn a message back into a validly tagged packet. With a `seq` already used, replaying it over LoRa gains nothing: our receivers refuse it as `REPLAY`. With new numbers, it would make them reject our own next broadcasts.
-- **Attack build:** the MQTT code is not compiled in.
+- **Attack build:** MQTT works as in the normal build and publishes only the node's own true state. The replay goes out over LoRa only.
 - **MQTT client setting:** the client sends one queued message per loop and then waits for incoming data, by default for 1 s. That is too slow for 2 Hz, so `sdkconfig.defaults` shortens it to 100 ms.
 
 To test with a laptop as the broker, see `test/README.md`.

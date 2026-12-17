@@ -85,6 +85,8 @@ Flash the normal build again afterwards.
 
 `sdkconfig.friend` is the build used for the joint test of Phases C and D: 868.1 MHz, team 169, demo key, a public broker.
 
+`sdkconfig.smoke` is the build used for the smoke test of 2026-12-16 (`logs/2026-12-16_smoke/`): 868.1 MHz, team 37, demo key, the broker and visualiser on a friend's laptop.
+
 ## Tests for Phase F
 
 **Run 1: one board, simulated neighbours.** Use it away from other boards, which would join in.
