@@ -100,7 +100,7 @@ How data passes between tasks:
 
 - **Physics, 50 Hz.** Prescribed by the brief.
 - **swarm_ctrl, 10 Hz.** Neighbour state only changes every ~8 s (one LoRa packet each). Between packets the controller extrapolates neighbour positions, and physics smooths commands at 50 Hz under the acceleration limit.
-  - At 3 m/s a follower moves 0.3 m per control period, which is small compared with the 10 m separation radius.
+  - At 3 m/s a follower moves 0.3 m per control period, which is small compared with the 7 m separation radius.
   - Running faster would cost CPU and buy nothing.
 - **Telemetry, 2 Hz.** The agreed rate.
 - **Radio:** 8 s + 0–1 s jitter. A 47-byte packet takes ≈ 46.2 ms on air at SF7/250 kHz/CR4-5. The 1 % limit therefore allows one packet every ≥ 4.62 s; 8 s is at most ≈ 0.58 % (≈ 0.54 % with the jitter) and leaves headroom.
@@ -192,7 +192,7 @@ A recorded packet still has a correct tag, so the tag alone does not stop a repl
 | Leader influence | 70 % of the leader's velocity, plus a pull towards it from beyond 12 m |
 | Alignment | 30 % of the group's mean velocity |
 | Cohesion | a weak pull towards the middle of the group |
-| Separation | a push away from any drone nearer than 10 m (r_sep), harder the nearer it is |
+| Separation | a push away from any drone nearer than 7 m (r_sep, the same for every pair: leader or follower), harder the nearer it is |
 
 - **Prediction:** a neighbour's state is up to 9 s old, so its position now is worked out from its velocity and its turn rate, for up to 30 s. The turn rate comes from its last two headings. With a straight line instead, followers were wrong by several metres on every curve.
 - **Gone neighbours:** nobody follows them, but for 60 s after their last packet we still keep clear of where they should be. Three lost packets do not make a drone disappear.
@@ -201,13 +201,13 @@ A recorded packet still has a correct tag, so the tag alone does not stop a repl
 - **Walls:** near a wall, the physics turns the drone to the centre whatever it is asked. Followers therefore slow down before the 15 m wall zone, and one that is already in it flies to the centre. Otherwise a follower that wants to go outwards gets no speed and hangs there.
 - **Start:** each node has its own home, worked out from its node_id, 15 to 35 m up and below the swarm. It is the same after every reboot and logged as `BOOT home=`.
 
-Simulated on the laptop (`test/test_swarm.c`, 10-minute flights of 4 nodes), counting a run as bad if any two drones come closer than r_sep/2 = 5 m:
+Simulated on the laptop (`test/test_swarm.c`, 10-minute flights of 4 nodes), counting a run as bad if any two drones come closer than r_sep/2 = 3.5 m. Physics caps horizontal speed at 3 m/s:
 
 | Situation | Bad runs | Closest, median run |
 |---|---|---|
-| Settled, 3 % packet loss | 0 of 100 | 9.2 m |
-| Settled, 10 % loss | 1 of 100 | 9.1 m |
-| While the leader is lost and returns, 3 % loss | 10 of 100 | 7.2 m |
+| Settled, 3 % packet loss | 0 of 100 | 6.3 m |
+| Settled, 10 % loss | 4 of 100 | 6.3 m |
+| While the leader is lost and returns, 3 % loss | 11 of 100 | 4.9 m |
 
 **Known limit:** the last row cannot be 0 at this broadcast rate. A drone that has just booted and the swarm do not know of each other for up to 17 s: 8 s for NTP, then up to 9 s for the next broadcast.
 

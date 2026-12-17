@@ -16,13 +16,13 @@ extern "C" {
 #define PHYS_CUBE_MM    100000.0f  // the arena is 0 to 100 m on each axis
 
 // Limits
-#define PHYS_MAX_SPEED  5000.0f    // horizontal, mm/s
+#define PHYS_MAX_SPEED  3000.0f    // horizontal, mm/s
 #define PHYS_MAX_CLIMB  2000.0f    // vertical, mm/s
 #define PHYS_MAX_ACCEL  4000.0f    // total, mm/s^2 (about a 22 degree tilt)
 #define PHYS_MAX_YAW    4500.0f    // centi-degrees/s
 
 // Boundary rule: this close to a side wall, the drone steers for the centre.
-// Turning at full speed takes a radius of about 6.4 m, so 15 m is enough.
+// Turning at full speed takes a radius of about 3.8 m, so 15 m is enough.
 #define PHYS_WALL_MM    15000.0f
 #define PHYS_FLOOR_MM   2000.0f    // this close to floor/ceiling, it levels off
 

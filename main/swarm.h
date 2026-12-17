@@ -37,7 +37,7 @@ extern "C" {
 #define SW_AHEAD_RAD      0.35f      // steer for the point this far ahead on it
 
 // ---- Followers ---------------------------------------------------------------
-#define SW_SEPARATION_MM  10000.0f   // r_sep: closer than this, push apart
+#define SW_SEPARATION_MM   7000.0f   // r_sep, between any two drones: closer than this, push apart
 #define SW_STANDOFF_MM    12000.0f   // the leader pulls only from beyond this
 #define SW_FOLLOW_SPEED   3000.0f    // mm/s, horizontal. Faster gathers 3 s sooner, but is harder to predict
 #define SW_K_SEPARATION   0.3f       // velocity (mm/s) per mm too close

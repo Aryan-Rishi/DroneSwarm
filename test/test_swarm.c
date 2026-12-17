@@ -258,7 +258,7 @@ static void test_home(void)
         close += dist3(p.pos, q.pos) < HALF_SEP;
     }
     CHECK(outside == 0, "1000 homes, all clear of the walls");
-    CHECK(close < 20, "consecutive node_ids start less than %.0f m apart %d times in 1000", HALF_SEP / 1000, close);
+    CHECK(close < 20, "consecutive node_ids start less than %.1f m apart %d times in 1000", HALF_SEP / 1000, close);
 }
 
 static void test_leader_alone(void)
@@ -288,7 +288,7 @@ static void test_same_place(void)
     node[f].phys.heading = node[1 - f].phys.heading;
     double t0 = now_s;
     while (separation() < HALF_SEP && now_s < t0 + 60) step();
-    CHECK(now_s < t0 + 20, "two drones in the same place are %.0f m apart after %.1f s", HALF_SEP / 1000, now_s - t0);
+    CHECK(now_s < t0 + 20, "two drones in the same place are %.1f m apart after %.1f s", HALF_SEP / 1000, now_s - t0);
 }
 
 // Tables that change as abruptly as they can: the command must still be smooth
@@ -344,7 +344,7 @@ static void test_swarm(int count, double loss_rate, int runs, int allowed)
     }
     qsort(sep, runs, sizeof(float), by_size);
     qsort(far, runs, sizeof(float), by_size);
-    CHECK(close <= allowed, "%d nodes, %2.0f %% loss, %d runs: closest %.1f m (median %.1f); under %.0f m in %d runs (%d allowed)",
+    CHECK(close <= allowed, "%d nodes, %2.0f %% loss, %d runs: closest %.1f m (median %.1f); under %.1f m in %d runs (%d allowed)",
           count, 100 * loss_rate, runs, sep[0] / 1000, sep[runs / 2] / 1000, HALF_SEP / 1000, close, allowed);
     CHECK(far[runs / 2] < 20000 && worst_accel <= PHYS_MAX_ACCEL && hits == 0,
           "      furthest from the leader: median %.1f m, worst %.1f; commands up to %.2f m/s^2; %u wall hits",
@@ -420,7 +420,7 @@ static void test_wide_leader(int count, double loss_rate, int runs)
           count, 100 * loss_rate, runs, longest);
     CHECK(far[runs / 2] < 25000, "      furthest from the leader: median %.1f m, worst %.1f",
           far[runs / 2] / 1000, far[runs - 1] / 1000);
-    printf("      closest: median %.1f m, worst %.1f; under %.0f m in %d of %d runs\n",
+    printf("      closest: median %.1f m, worst %.1f; under %.1f m in %d of %d runs\n",
            sep[runs / 2] / 1000, sep[0] / 1000, HALF_SEP / 1000, close, runs);
 }
 
@@ -463,7 +463,7 @@ static void test_demo(double loss_rate, int runs)
     printf("      tables full %.0f s after power-on (worst %.0f); new leader everywhere after %.0f s (worst %.0f); "
            "old one back after %.0f s (worst %.0f)\n", fill[runs / 2], fill[runs - 1], lost[runs / 2], lost[runs - 1],
            back[runs / 2], back[runs - 1]);
-    CHECK(close <= runs * 15 / 100, "      closest meanwhile: median %.1f m, worst %.1f; under %.0f m in %d of %d runs (15 %% allowed)",
+    CHECK(close <= runs * 15 / 100, "      closest meanwhile: median %.1f m, worst %.1f; under %.1f m in %d of %d runs (15 %% allowed)",
           sep[runs / 2] / 1000, sep[0] / 1000, HALF_SEP / 1000, close, runs);
 }
 

@@ -33,7 +33,7 @@ import check_link
 import check_net
 import nodelog
 
-SEPARATION_M, NEAR_M, MAX_ACCEL = 10.0, 20.0, 4000   # swarm.h; phys_model.h
+SEPARATION_M, NEAR_M, MAX_ACCEL = 7.0, 20.0, 4000    # swarm.h; phys_model.h
 STEP_MS, GAP_MS = 500, 3000                          # grid; a longer silence means it was off
 check = check_link.check
 
@@ -120,7 +120,7 @@ def report_flight(rows, changes, settle_s):
     else:
         sep = min(settled, key=lambda r: r[3])
         check(sep[3] >= SEPARATION_M / 2, f"closest two drones: {sep[3]:.1f} m, at {(sep[0] - t0) / 1000:.0f} s "
-                                          f"(limit {SEPARATION_M / 2:.0f}); median {statistics.median(r[3] for r in settled):.1f} m")
+                                          f"(limit {SEPARATION_M / 2:.1f}); median {statistics.median(r[3] for r in settled):.1f} m")
         for f in sorted({f for r in settled for f in r[2]}):
             d = sorted(r[2][f] for r in settled if f in r[2])
             p95 = d[int(0.95 * (len(d) - 1))]
