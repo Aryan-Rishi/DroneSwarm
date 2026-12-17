@@ -1,6 +1,5 @@
 # Overlay: the replay attack for the group demo (Lab10 Step 4), on top of sdkconfig.demo.
-# The same attack settings as test/sdkconfig.attack, with the demo's channel, key and
-# team_id. tools/demo.sh builds it.
+# It has the demo's channel, key and team_id. tools/demo.sh builds it.
 CONFIG_CW1_ATTACK_BUILD=y
 CONFIG_CW1_ATTACK_INTERVAL_MS=6000
 CONFIG_CW1_ATTACK_AUTOSTART=y

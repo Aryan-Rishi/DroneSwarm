@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks how the swarm flew (Phase F gate), from where the drones really were.
+"""Checks how the swarm flew, from where the drones really were.
 
 Usage: python3 tools/check_swarm.py board1.txt [board2.txt ...] [--mqtt messages.txt] [--csv FILE]
 

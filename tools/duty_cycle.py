@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Airtime and duty cycle from node logs (HW-08, RP-07).
+"""Airtime and duty cycle from node logs.
 
 Usage: python3 tools/duty_cycle.py board1.txt [board2.txt ...] [--csv out.csv]
 

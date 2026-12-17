@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks a two-board (or larger) radio run against the Phase B gate.
+"""Checks a two-board (or larger) radio run.
 
 Usage: python3 tools/check_link.py board1.txt board2.txt [...] [--min-s 600] [--baseline LOG]
 
@@ -58,7 +58,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("logs", nargs="+")
     ap.add_argument("--min-s", type=float, default=600, help="shortest acceptable run (default 600)")
-    ap.add_argument("--baseline", help="log without radio to compare lateness with (default: the Phase A log)")
+    ap.add_argument("--baseline", help="log without radio to compare lateness with (default: the phaseA run in logs/)")
     args = ap.parse_args()
 
     boards = {}   # path -> (node_id, run)

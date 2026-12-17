@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks one board's network run against the Phase D gate.
+"""Checks one board's network run.
 
 Usage: python3 tools/check_net.py board.txt [--mqtt messages.txt] [--outage 20]
 
@@ -10,7 +10,7 @@ From the MQTT recording: every message from this board has exactly the 15 fields
 a correct tag and the values the board logged, and they arrive at 2 Hz. Record it
 with a time stamp on each line:
 
-    mosquitto_sub -h BROKER -t 'COMP0221/test/#' -F '%U %t %p' > messages.txt
+    mosquitto_sub -h BROKER -t TOPIC -F '%U %t %p' > messages.txt
 
 --outage N also requires a Wi-Fi outage of at least N seconds.
 

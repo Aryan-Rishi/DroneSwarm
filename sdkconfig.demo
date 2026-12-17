@@ -1,9 +1,8 @@
-# Overlay: Week 10 demo day ONLY (Lab10 p.1). Set CW1_TEAM_ID to the value the
-# demonstrator assigns (0-19) before building.
-# Build:  idf.py -B build_demo -D SDKCONFIG=build_demo/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.demo" build
+# Overlay: the settings of the Week 10 demo (Lab10 p.1). Build with tools/demo.sh, not
+# by hand: it sets the team_id, and the channel that goes with it, on top of these.
 CONFIG_CW1_LORA_FREQ_868_5=y
 CONFIG_CW1_USE_DEMO_KEY=y
 CONFIG_CW1_TEAM_ID=0
-# The visualiser's topic (MQ-02). Confirm the JSON number format (G8) and the
-# broker address on Moodle before the day, and set them here if they differ.
+# The visualiser's topic (Brief p.4). Confirm the JSON number format and the broker
+# address on Moodle before the day, and set them here if they differ.
 CONFIG_CW1_MQTT_TOPIC="COMP0221/swarm/0/state"

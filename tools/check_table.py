@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks sequence numbers, replay protection, the neighbour table and the leader (Phase E gate).
+"""Checks sequence numbers, replay protection, the neighbour table and the leader.
 
 Usage: python3 tools/check_table.py board1.txt [board2.txt ...] [--reboots 3] [--expect REPLAY]
 

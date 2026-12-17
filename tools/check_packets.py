@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the packets in a two-board (or larger) run against the Phase C gate.
+"""Checks the packets in a two-board (or larger) run.
 
 Usage: python3 tools/check_packets.py board1.txt board2.txt [...]
        python3 tools/check_packets.py board1.txt board2.txt --expect-reject TAG

@@ -25,7 +25,7 @@ gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_json.c main/pack
 
 - `test_json.c`: exact JSON text, the three ways of writing `node_id` and `mac_tag`, and the longest message.
 
-The Phase E tests need nothing extra either:
+The sequence number, replay and neighbour tests need nothing extra either:
 
 ```bash
 gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_seqstore.c main/seqstore.c -o /tmp/test_seqstore && /tmp/test_seqstore
@@ -47,100 +47,21 @@ gcc -O2 -Wall -Wextra -fsanitize=address,undefined -Imain test/test_swarm.c main
 
 - `test_swarm.c`: prediction, the leader's circle, no command jumps, then hundreds of 10-minute flights with packet loss, and the Lab10 sequence. The results are in the main README, "Swarm".
 
-## Testing the network with a laptop
+## Rehearsing the demo
 
-`mosquitto.conf` runs a local broker and `sdkconfig.laptop` builds a node that uses it. The run is checked with `tools/check_net.py`.
+`tools/rehearse.py` runs Steps 2 and 3 of Lab10 and records them. It needs 3 or 4 boards on the same channel, `team_id` and key, all with NTP. Boards with other firmware can take part; then use `--nodes` and the MQTT recording, which needs `sudo apt install mosquitto-clients`.
 
-## Overlays for two-board rejection runs
+1. `tools/demo.sh build 37`, or another team_id of 20 or more, and flash the normal build to the boards.
+2. Connect as many boards as possible to this laptop, and close their monitors. On other laptops, start logging in the monitor and then reset the board.
+3. Run the sequence. It takes about 8 min and tells you what to do for boards on other laptops:
 
-Flash one board with an overlay build and the other with the normal one, then check both logs with `tools/check_packets.py --expect-reject`.
-
-| File | Second board has | Expected |
-|---|---|---|
-| `sdkconfig.wrongkey` | a different key | `TAG` |
-| `sdkconfig.otherteam` | our key, team_id 21 | `TEAM` |
-
-The build command is at the top of each file.
-
-## Two-board tests for Phase E
-
-Both boards need the same build and working NTP. Away from the lab, use the `sdkconfig.laptop` build: its time comes from the internet. Start logging in both monitors (Ctrl+T Ctrl+L), then reset both boards (Ctrl+T Ctrl+R).
-
-**Run 1: normal build.** L is the board with the lower `node_id`, H the other.
-
-1. Let both fly for 12 min. Each needs more than 64 packets, so that it writes to flash while flying.
-2. Reset L three times, 40 s apart.
-3. Hold L's reset button down for 60 s, then let go. Wait 1 min.
-4. Reset H once. Wait 1 min.
-5. `python3 tools/check_table.py H.txt L.txt --reboots 3` must end with "All checks passed".
-
-Expected: L leads on both boards. H logs `GONE` about 27.5 s after L's last packet, leads, and hands over when L is back. Neither rejects the other, except as `NOTIME` in the first seconds after a reset.
-
-**Run 2: rollover and repeated numbers.** Flash L with `sdkconfig.rollover`; H keeps the normal build.
-
-1. Wait until L has sent `seq=2`, about 90 s.
-2. Reset L. H accepts 65530 and logs `RESTART`.
-3. As soon as L logs its first `TX` line, reset it again. It sends 65530 a second time, and H must log `REJ reason=REPLAY`, then accept 65531.
-4. `python3 tools/check_table.py H.txt L.txt --expect REPLAY`
-
-Flash the normal build again afterwards.
-
-`sdkconfig.friend` is the build used for the joint test of Phases C and D: 868.1 MHz, team 169, demo key, a public broker.
-
-`sdkconfig.smoke` is the build used for the smoke test of 2026-12-16 (`logs/2026-12-16_smoke/`): 868.1 MHz, team 37, demo key, the broker and visualiser on a friend's laptop.
-
-## Tests for Phase F
-
-**Run 1: one board, simulated neighbours.** Use it away from other boards, which would join in.
-
-1. Build `sdkconfig.sim` (the command is in the file) and flash it. Start logging, then reset the board.
-2. Let it run for 10 min. The simulated leader goes off after about 3 min, for 60 s; as it returns, a simulated follower reboots. This repeats every 4 min.
-3. `python3 tools/check_swarm.py LOG` and `python3 tools/check_demo.py LOG` must both end with "All checks passed".
-
-Expected: `SUM task=swarm` has `lead=0` and `dist_mm` around 10000, and `lead=1` about 27 s after the simulated leader goes off.
-
-**Run 2: two boards, normal build.** Let both fly for 10 min, then `python3 tools/check_swarm.py H.txt L.txt`.
-
-**Run 3: three or four boards.** This is the Phase F gate, and is covered by run 1 of Phase G.
-
-## Tests for Phase G
-
-You need 3 or 4 boards on the same channel, `team_id` (20 or more) and key, all with NTP. Boards with other firmware can take part; then use `--nodes` and the MQTT recording. Recording needs `sudo apt install mosquitto-clients`.
-
-**Run 1: the Lab10 sequence.**
-
-1. Connect as many boards as possible to this laptop, and close their monitors. On other laptops, start logging in the monitor and then reset the board.
-2. ```bash
+   ```bash
    source ~/.espressif/tools/activate_idf_v6.1.sh
-   python tools/rehearse.py /dev/ttyACM0 /dev/ttyACM1 --nodes 4 --mqtt BROKER --topic COMP0221/test/team20
+   python tools/rehearse.py /dev/ttyACM0 /dev/ttyACM1 --nodes 4 --mqtt 192.168.1.2 --topic COMP0221/swarm/0/state
    ```
-   It takes about 8 min and tells you what to do for boards on other laptops.
-3. Run the two commands it prints, with the other laptops' logs added. Both must end with "All checks passed".
-4. Meanwhile, look at the visualiser: every node with its right id, and the followers flocking with the leader.
 
-**Run 2: 11 min without touching the boards**, except that after about 5 min you turn the Wi-Fi network off for 30 s. Start logging before a reset, and record the messages (command in `tools/check_net.py`). For two boards with our firmware:
+   The topic must be the one the boards publish to. This is the one in the demo builds.
+4. Run the two commands it prints, with the other laptops' logs added. Both must end with "All checks passed".
+5. Meanwhile, look at the visualiser: every node with its right id, and the followers flocking with the leader.
 
-```bash
-python3 tools/check_link.py A.txt B.txt
-python3 tools/check_packets.py A.txt B.txt
-python3 tools/check_net.py A.txt --mqtt messages.txt --outage 20
-```
-
-**Run 3: rejections.** Flash one board with `sdkconfig.wrongkey`, run for 2 min, and check with `python3 tools/check_packets.py A.txt B.txt --expect-reject TAG`. Then the same with `sdkconfig.otherteam` and `TEAM`. Flash the normal build again afterwards.
-
-**Another team's node:** ask for the part of its log that shows our packets accepted.
-
-## Replay attack (Phase H)
-
-Needs **3 boards** with the same channel, `team_id` and key: **A** attacker, **T** target, **D** defender. Agree a schedule with the target pair first (SEC-15). Build A with the attack firmware; T and D use the normal build with matching settings.
-
-```bash
-idf.py -B build_attack -D SDKCONFIG=build_attack/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.attack" build
-idf.py -B build_attack -p PORT flash monitor
-```
-
-A is a **full swarm member that also attacks** (option B): it flies, broadcasts its own true state over LoRa, and publishes its own true telemetry, so its drone shows on the visualiser and the others treat it as a neighbour. On top of that it records the newest valid frame it hears (`ATTACK event=capture`) and replays it: the profile autostarts at a 6 s cadence (`ATTACK event=start` at boot, then one `ATTACK event=tx` every ~6 s); the **BOOT** button stops/starts the replay by hand. Its own broadcast (~0.58 %) and the replay (~0.77 %) share the one airtime bucket, which throttles whichever has no credit, so the total stays under 1 %.
-
-Why three boards: a board rejects a replay of its **own** `node_id` as `REJ reason=SELF` before the replay window, so the target T logs `SELF`. The duplicate is only seen by a **third** board D, which holds T in its replay window. At the 6 s cadence the frame is usually older than `CW1_MAX_SKEW_MS` (2 s) when D hears it, so D mostly logs `REJ reason=SKEW` (freshness), with the odd `REJ reason=REPLAY` (window) — both are correct defences. For mainly `REPLAY`, set `CONFIG_CW1_ATTACK_INTERVAL_MS` below 2000. A keeps publishing its own true telemetry throughout (visible on the visualiser); only the replay is withheld from MQTT. Restore by resetting A (SEC-17). Full checklist in `Coursework/Tests_Required.md`, "Phase H".
-
-**In the group demo** use `tools/demo.sh` instead. Its attack build (`sdkconfig.attack_demo`) has the demo's settings and does not publish at all, because Lab10 p.1 says that attacking firmware must not publish to the broker.
+The attack (Step 4) is done by hand: see "Demo day" in the main README.

@@ -2,10 +2,6 @@
 
 A simulated multirotor drone on a LILYGO LoRa32 v1.6.1 (ESP32 + SX1276). It runs FreeRTOS tasks under ESP-IDF 6.1.
 
-The spec is `../Coursework/CW1_Context.md` and the phase plan is `../Coursework/CW1_Plan.md`.
-
-**Current state:** Phases A to D are done. Phase E (replay protection, stored sequence numbers, neighbour table and leader), Phase F (swarm controller) and Phase G (rehearsal and its checks) are written and tested on the laptop. All of them flew together on 2026-12-16 in a smoke test with two friends' boards (`logs/2026-12-16_smoke/`). Phase H has its first attack (replay). The planned board tests of E to H are still to do (`test/README.md`).
-
 ## Build, flash and monitor
 
 ```bash
@@ -24,11 +20,8 @@ If `idf.py` says the project was configured with a different Python (`python` an
 |---|---|
 | Testing (default): team 20, 868.3 MHz, team key | `idf.py build` |
 | **Group demo**: the normal node and the attack node, with the demo key. The team_id picks the channel: 0 to 19 is demo day (868.5 MHz), 20 and above is testing (868.1 MHz) | `tools/demo.sh build TEAM_ID` |
-| **Replay attack** (Phase H): a normal swarm node that *also* replays a captured frame (autostart, 6 s). It still flies and publishes its own true telemetry, so it stays visible on the visualiser; only the replay is withheld from MQTT. Match the target's team/channel/key/broker in `test/sdkconfig.attack` | `idf.py -B build_attack -D SDKCONFIG=build_attack/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.attack" build` |
 
-To flash a profile build, add `-B build_<x>` to `flash`.
-
-For the demo, `tools/demo.sh flash normal PORT` and `tools/demo.sh flash attack PORT` flash a finished build without rebuilding it, then open the monitor. The demo's attack build does not publish to the broker (Lab10 p.1), so its drone stands still in the visualiser until the normal firmware is back.
+How to flash and run the demo builds is under Demo day.
 
 Firmware from before the `seqlog` partition must not be flashed onto a board that has run this version: it would start its sequence numbers from 0 again (see Freshness).
 
@@ -44,6 +37,42 @@ All node options are under `idf.py menuconfig` → **CW1 node**:
 - largest accepted clock difference (`SKEW`)
 - forced sequence number, for the rollover test only
 - simulated neighbours, for testing with one board only
+
+## Demo day
+
+The Week 10 demo (Lab10) uses two firmwares: the normal node, and the same node with the replay attack. Each change during the demo is then only a flash.
+
+**Before the demo**
+
+1. Fill in the lab's Wi-Fi details in `main/secrets.h`.
+2. Build both with the team_id from the demonstrator, 0 to 19. This also selects 868.5 MHz and the demo key:
+
+   ```bash
+   source ~/.espressif/tools/activate_idf_v6.1.sh
+   tools/demo.sh build TEAM_ID
+   ```
+
+3. `tools/demo.sh flash normal PORT` flashes the node without rebuilding it, then opens the monitor.
+4. Press Ctrl+T Ctrl+L to save the log to a file, then Ctrl+T Ctrl+R to reset the board, so that the log has its `BOOT` lines. Do this again after every flash: each monitor writes its own file, in the project folder.
+
+**What to show**
+
+| Lab10 step | Where to look |
+|---|---|
+| 2: packets and table | `TX` with rising `seq`, `RX` from every other node, `SUM task=nbr` with `active` one less than the number of nodes. `REJ` gives the reason for each rejection |
+| 3: leader lost and replaced | About 27 s after the leader is switched off (8 to 9 s between its broadcasts), the others log `GONE` and `LEADER`. When it is back, `NEW ... back=1` and `LEADER` again |
+| 4: attack | See below |
+
+**The attack**
+
+1. The attacker, a follower, runs `tools/demo.sh flash attack PORT` and starts its log as above. The replay starts by itself at boot (`ATTACK event=start`), and one captured packet is sent again about every 6 s (`ATTACK event=tx`).
+2. After about a minute, **press the BOOT button, and only then flash**. The button logs `ATTACK event=stop`. Without it the log shows no end, and Lab10 asks for both.
+3. `tools/demo.sh flash normal PORT`, and the node rejoins.
+
+- The defenders reject the replayed packets: mostly as `SKEW`, because they are more than 2 s old, and sometimes as `REPLAY`. The node whose packet is replayed logs `SELF`.
+- The attack build does not publish to the broker (Lab10 p.1), so its drone stands still in the visualiser until the normal firmware is back.
+
+**Afterwards**, build again with a team_id of 20 or more. That is also the way to rehearse: it uses 868.1 MHz and leaves the demo channel free. `test/README.md` describes a recorded and checked rehearsal.
 
 ## Secrets
 
@@ -168,7 +197,7 @@ A recorded packet still has a correct tag, so the tag alone does not stop a repl
 - **After our own reboot** the windows are empty. The clock check still refuses a recording more than 2 s old, and nothing is accepted before NTP has set the clock.
 - **After a neighbour goes**, its window is kept.
 - **Known limit:** a sender that loses its numbers after sending only one packet repeats that number, so one genuine packet is refused.
-- The class has not published its freshness rules (G1), so these are our own. If it does, change `judge()` in `replay.c`.
+- The class has not published its freshness rules, so these are our own. If it does, change `judge()` in `replay.c`.
 
 ## Neighbours and leader
 
@@ -177,8 +206,8 @@ A recorded packet still has a correct tag, so the tag alone does not stop a repl
   - The interval is measured for each sender, because teams broadcast at different rates. It is kept between 4.6 s (the fastest that 1 % duty cycle allows for 47 bytes) and 60 s.
   - For our own 8 to 9 s schedule the limit is about 27.5 s. The airtime sets this: the interval cannot be much shorter, so a lost leader cannot be noticed much sooner.
   - The 2 s cover jitter. With 1 s, about 1 in 20 neighbours that missed two broadcasts was dropped too early in simulation; with 2 s, none.
-- **Leader:** the lowest `node_id` among ourselves and the active neighbours, compared as a 48-bit big-endian number (G7). A change is logged as `LEADER`.
-- **Limit of this rule:** any node with the key can become leader by using a low `node_id` (G14).
+- **Leader:** the lowest `node_id` among ourselves and the active neighbours, compared as a 48-bit big-endian number. A change is logged as `LEADER`.
+- **Limit of this rule:** any node with the key can become leader by using a low `node_id`.
 
 ## Swarm
 
@@ -211,7 +240,7 @@ Simulated on the laptop (`test/test_swarm.c`, 10-minute flights of 4 nodes), cou
 
 **Known limit:** the last row cannot be 0 at this broadcast rate. A drone that has just booted and the swarm do not know of each other for up to 17 s: 8 s for NTP, then up to 9 s for the next broadcast.
 
-**Simulated neighbours** (`simnodes.c`, `test/sdkconfig.sim`): up to three virtual drones inside one board, to see all this work without a second one. Their packets are never transmitted or published.
+**Simulated neighbours** (`simnodes.c`, off by default, set under `idf.py menuconfig`): up to three virtual drones inside one board, to see all this work without a second one. Their packets are never transmitted or published.
 
 ## Network
 
@@ -227,10 +256,8 @@ The node never waits for the network. Wi-Fi, NTP and MQTT start in the backgroun
   - The node subscribes to nothing.
 - **`seq` in telemetry** is that of the last LoRa broadcast, so it repeats for about 16 messages.
   - Anyone who can read the broker can turn a message back into a validly tagged packet. With a `seq` already used, replaying it over LoRa gains nothing: our receivers refuse it as `REPLAY`. With new numbers, it would make them reject our own next broadcasts.
-- **Attack build:** MQTT works as in the normal build and publishes only the node's own true state. The replay goes out over LoRa only.
+- **Attack build:** the demo's attack firmware has no broker address, so it publishes nothing and logs `MQTT off=1 reason=bad_config`. The replay goes out over LoRa only.
 - **MQTT client setting:** the client sends one queued message per loop and then waits for incoming data, by default for 1 s. That is too slow for 2 Hz, so `sdkconfig.defaults` shortens it to 100 ms.
-
-To test with a laptop as the broker, see `test/README.md`.
 
 ## Log format
 
@@ -250,7 +277,7 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 | `RADIO` | Radio started or failed | `up`, then the settings and `toa_us`, or where it failed and the RadioLib code |
 | `TX` | Each broadcast, when finished | `seq`, `ok`, airtime charged (`toa_us`) and measured (`air_us`), gap since the last one, credit left |
 | `PKT` | Each broadcast | `seq` and the exact 47 bytes sent, in hex |
-| `ATTACK` | Attack build only | `event=capture` (a frame recorded to replay, with its `from` and `seq`), `event=start`/`event=stop` (the replay began — at boot if `CW1_ATTACK_AUTOSTART`, else on the BOOT button — or was stopped), `event=tx` (one captured frame retransmitted, with its `seq`, `ok` and measured airtime). The node's own `TX`/`PKT`/`STATE`/MQTT lines are unaffected — only the replay goes out as `ATTACK`, and it never goes through MQTT |
+| `ATTACK` | Attack build only | `event=capture` (a frame recorded to replay, with its `from` and `seq`), `event=start`/`event=stop` (the replay began — at boot if `CW1_ATTACK_AUTOSTART`, else on the BOOT button — or was stopped), `event=tx` (one captured frame retransmitted, with its `seq`, `ok` and measured airtime). The node's own `TX`, `PKT` and `STATE` lines go on as usual; only the replay is logged as `ATTACK`, and it never goes through MQTT |
 | `SEQ` | Start-up, and each sequence number reservation | Start-up (`open=1`): the value found, whether it came from NVS (`migrated`), sectors erased, time taken. Reservation: first number of the block, the value `stored`, flash writes since boot, time taken (`write_us`), its place in the log (`slot`), and `erase=1` if flash had to be erased. `store=none` in the rollover build |
 | `SKIP` | Broadcast not sent | Refused by the airtime budget: airtime needed and credit available. Clock not set yet: `at=no_time`. Flash failed: `at=seq_store` |
 | `RX` | Each accepted packet | `from` (node_id), `seq`, `ts`, position, velocity (forward, left, up), heading, flags, RSSI, SNR, and `age_ms`: arrival minus the sender's `ts` |
@@ -280,7 +307,7 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 
 ```
 main/      firmware
-test/      laptop unit tests (airtime budget, packet codec and tag, JSON, sequence numbers and their flash log, replay window, neighbour table, whole swarms), build overlays, local broker settings
+test/      laptop unit tests (airtime budget, packet codec and tag, JSON, sequence numbers and their flash log, replay window, neighbour table, whole swarms), settings of the demo's attack build
 tools/     log analysis scripts, demo builds and rehearsal, Python packet codec, key generator
 logs/      curated run logs (logs/raw/ is git-ignored)
 ```

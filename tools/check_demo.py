@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks a run of the demonstration sequence (Phase G gate; Lab10 Steps 2 and 3).
+"""Checks a run of the demonstration sequence (Lab10 Steps 2 and 3).
 
 Usage: python3 tools/check_demo.py board1.txt board2.txt [...] --nodes 4 [--mqtt messages.txt]
 
