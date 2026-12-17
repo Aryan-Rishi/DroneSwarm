@@ -44,6 +44,11 @@ CONFIG_MQTT_TRANSPORT_WEBSOCKET=n
 # The LILYGO LoRa32 v1.6.1 has 4 MB flash.
 CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
 
+# The default single-app table plus a partition for the sequence numbers, so that
+# storing one never erases flash while physics runs (main/seqlog.h).
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
 # Console at 115200 baud ≈ 11 kB/s. Our steady output is < 1 kB/s; the logger
 # counts any drops in its SUM line, so raise this only if drops appear.
 CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200

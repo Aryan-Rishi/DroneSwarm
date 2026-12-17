@@ -23,10 +23,14 @@ If `idf.py` says the project was configured with a different Python (`python` an
 | Profile | Command |
 |---|---|
 | Testing (default): team 20, 868.3 MHz, team key | `idf.py build` |
-| **Demo day**: 868.5 MHz, demo key. First edit `CW1_TEAM_ID` in `sdkconfig.demo` to the assigned ID | `idf.py -B build_demo -D SDKCONFIG=build_demo/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.demo" build` |
+| **Group demo**: the normal node and the attack node, with the demo key. The team_id picks the channel: 0 to 19 is demo day (868.5 MHz), 20 and above is testing (868.1 MHz) | `tools/demo.sh build TEAM_ID` |
 | **Replay attack** (Phase H): a normal swarm node that *also* replays a captured frame (autostart, 6 s). It still flies and publishes its own true telemetry, so it stays visible on the visualiser; only the replay is withheld from MQTT. Match the target's team/channel/key/broker in `test/sdkconfig.attack` | `idf.py -B build_attack -D SDKCONFIG=build_attack/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.attack" build` |
 
 To flash a profile build, add `-B build_<x>` to `flash`.
+
+For the demo, `tools/demo.sh flash normal PORT` and `tools/demo.sh flash attack PORT` flash a finished build without rebuilding it, then open the monitor. The demo's attack build does not publish to the broker (Lab10 p.1), so its drone stands still in the visualiser until the normal firmware is back.
+
+Firmware from before the `seqlog` partition must not be flashed onto a board that has run this version: it would start its sequence numbers from 0 again (see Freshness).
 
 All node options are under `idf.py menuconfig` → **CW1 node**:
 - team_id
@@ -90,7 +94,7 @@ How data passes between tasks:
 - It holds no mutexes and never prints.
 - Its queue operations all have a zero timeout.
 - It has the highest priority, on the core that does not run Wi-Fi.
-- The one thing that can hold it up is a flash write, which stops both cores: one about every 64 broadcasts (see Freshness).
+- The one thing that can hold it up is a flash write, which stops both cores: one about every 64 broadcasts, kept well under 1 ms by never erasing flash in flight (see Freshness).
 
 ### Task rates (justification to expand in the report)
 
@@ -145,7 +149,10 @@ A recorded packet still has a correct tag, so the tag alone does not stop a repl
 - **Our own numbers** (`seqstore.c`): `seq` is reserved in flash 64 at a time, and the reservation is written before any number in it is used.
   - A reboot skips at most 64 numbers and never repeats one. Receivers see a jump forwards.
   - That is one flash write per 64 packets, about 160 a day. If a write fails, the node does not broadcast (`SKIP at=seq_store`) and tries again at the next slot.
-  - A write takes 0.6 to 2.4 ms, and both cores may stop for part of it. Roughly every 126 writes NVS also has to erase a flash page, which can take tens of ms and may cost physics a deadline or two. That is about once in 19 h of broadcasting, and has not been measured.
+  - **Why not NVS:** ESP-IDF stops the scheduler of both cores for every flash operation, so it does not matter which core physics is on. Now and then NVS has to erase a page first. One such write took 42 ms in the smoke test of 2026-12-16, and physics missed a deadline.
+  - **Instead** (`seqlog.c`): the reservation is appended to its own small partition (`partitions.csv`), in flash that was erased earlier. In flight that is one 4-byte write. Erasing is done at boot, before physics starts. Only after 511 reservations without a reboot, about 3 days, does it have to erase in flight; the `SEQ` line then says `erase=1`.
+  - **Power cuts:** each value is stored together with its inverse, so a half-written one is recognised and the value before it is used.
+  - **Older boards:** the first boot moves the number over from NVS (`SEQ ... migrated=1`) and deletes it there.
   - `idf.py erase-flash` resets the numbers to 0.
 - **Other nodes' numbers** (`replay.c`): for each sender, a window of 32 numbers, compared across the rollover from 65535 to 0.
 
@@ -244,7 +251,7 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 | `TX` | Each broadcast, when finished | `seq`, `ok`, airtime charged (`toa_us`) and measured (`air_us`), gap since the last one, credit left |
 | `PKT` | Each broadcast | `seq` and the exact 47 bytes sent, in hex |
 | `ATTACK` | Attack build only | `event=capture` (a frame recorded to replay, with its `from` and `seq`), `event=start`/`event=stop` (the replay began — at boot if `CW1_ATTACK_AUTOSTART`, else on the BOOT button — or was stopped), `event=tx` (one captured frame retransmitted, with its `seq`, `ok` and measured airtime). The node's own `TX`/`PKT`/`STATE`/MQTT lines are unaffected — only the replay goes out as `ATTACK`, and it never goes through MQTT |
-| `SEQ` | Each sequence number reservation | First number of the block, the value `stored`, flash writes since boot, time taken |
+| `SEQ` | Start-up, and each sequence number reservation | Start-up (`open=1`): the value found, whether it came from NVS (`migrated`), sectors erased, time taken. Reservation: first number of the block, the value `stored`, flash writes since boot, time taken (`write_us`), its place in the log (`slot`), and `erase=1` if flash had to be erased. `store=none` in the rollover build |
 | `SKIP` | Broadcast not sent | Refused by the airtime budget: airtime needed and credit available. Clock not set yet: `at=no_time`. Flash failed: `at=seq_store` |
 | `RX` | Each accepted packet | `from` (node_id), `seq`, `ts`, position, velocity (forward, left, up), heading, flags, RSSI, SNR, and `age_ms`: arrival minus the sender's `ts` |
 | `REJ` | Each rejected packet | `reason`: `CRC`, `NOCRC`, `RADIO` (reception), or one from the table under Packet and tag. For undamaged 47-byte packets also the node_id, version and team_id it `claims`, which are not proven. From `SELF` on the tag was correct, and `seq` and `age_ms` are added |
@@ -273,8 +280,8 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 
 ```
 main/      firmware
-test/      laptop unit tests (airtime budget, packet codec and tag, JSON, sequence numbers, replay window, neighbour table, whole swarms), build overlays, local broker settings
-tools/     log analysis scripts, demo rehearsal, Python packet codec, key generator
+test/      laptop unit tests (airtime budget, packet codec and tag, JSON, sequence numbers and their flash log, replay window, neighbour table, whole swarms), build overlays, local broker settings
+tools/     log analysis scripts, demo builds and rehearsal, Python packet codec, key generator
 logs/      curated run logs (logs/raw/ is git-ignored)
 ```
 
@@ -291,6 +298,6 @@ logs/      curated run logs (logs/raw/ is git-ignored)
 | `auth.c/.h` | Lab06 Ex2 fragments | last four bytes, key check, CMAC moved to PSA Crypto (`cmac_psa.c`) |
 | `tools/keygen` | Lab06 Ex1 | prints `TEAM_KEY` |
 | `telemetry.c/.h` | new, after Lab05 Ex5 | MAC-based client ID, QoS 0 |
-| `seqstore`, `replay`, `neighbours` | new, after Lab06 Ex3, Lab07 Ex2 and Lab08 Ex2 | |
+| `seqstore`, `seqlog`, `replay`, `neighbours` | new, after Lab06 Ex3, Lab07 Ex2 and Lab08 Ex2 | |
 | `swarm`, `simnodes` | new; simulated neighbours after Lab08, "If you are behind" | |
 | `packet`, `packet_json`, `node`, `selftest`, `radio_task`, `period_monitor`, `logger`, `tasks`, `main.cpp`, `config.h` | new | |

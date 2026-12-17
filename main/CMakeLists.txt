@@ -12,7 +12,8 @@ idf_component_register(
     "airtime.c"
     "node.c"
     "seqstore.c"
-    "seqstore_nvs.c"
+    "seqstore_flash.c"
+    "seqlog.c"
     "replay.c"
     "neighbours.c"
     "packet.c"
@@ -33,5 +34,6 @@ idf_component_register(
     esp_event
     espressif__mqtt
     nvs_flash
+    esp_partition
     mbedtls
 )

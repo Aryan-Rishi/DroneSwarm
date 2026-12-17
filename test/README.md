@@ -29,11 +29,13 @@ The Phase E tests need nothing extra either:
 
 ```bash
 gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_seqstore.c main/seqstore.c -o /tmp/test_seqstore && /tmp/test_seqstore
+gcc -O1 -Wall -Wextra -fsanitize=address,undefined -Imain test/test_seqlog.c main/seqlog.c main/seqstore.c -o /tmp/test_seqlog && /tmp/test_seqlog
 gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_replay.c main/replay.c -o /tmp/test_replay && /tmp/test_replay
 gcc -Wall -Wextra -fsanitize=address,undefined -Imain test/test_neighbours.c main/neighbours.c main/replay.c -lm -o /tmp/test_neighbours && /tmp/test_neighbours
 ```
 
 - `test_seqstore.c`: no number is repeated, whenever the board reboots or the flash write is cut off; rollover; flash errors.
+- `test_seqlog.c`: the same on top of the flash log, with the power cut at every single flash operation and with operations that fail; the move from NVS; no erase in flight in 500 reservations.
 - `test_replay.c`: replay, reordering, rollover, sender and receiver reboots, clock differences, more senders than slots.
 - `test_neighbours.c`: expiry with jitter and losses, the measured interval, leader changes, a full table, replay after `GONE`, turn rate.
 
@@ -140,3 +142,5 @@ idf.py -B build_attack -p PORT flash monitor
 A is a **full swarm member that also attacks** (option B): it flies, broadcasts its own true state over LoRa, and publishes its own true telemetry, so its drone shows on the visualiser and the others treat it as a neighbour. On top of that it records the newest valid frame it hears (`ATTACK event=capture`) and replays it: the profile autostarts at a 6 s cadence (`ATTACK event=start` at boot, then one `ATTACK event=tx` every ~6 s); the **BOOT** button stops/starts the replay by hand. Its own broadcast (~0.58 %) and the replay (~0.77 %) share the one airtime bucket, which throttles whichever has no credit, so the total stays under 1 %.
 
 Why three boards: a board rejects a replay of its **own** `node_id` as `REJ reason=SELF` before the replay window, so the target T logs `SELF`. The duplicate is only seen by a **third** board D, which holds T in its replay window. At the 6 s cadence the frame is usually older than `CW1_MAX_SKEW_MS` (2 s) when D hears it, so D mostly logs `REJ reason=SKEW` (freshness), with the odd `REJ reason=REPLAY` (window) — both are correct defences. For mainly `REPLAY`, set `CONFIG_CW1_ATTACK_INTERVAL_MS` below 2000. A keeps publishing its own true telemetry throughout (visible on the visualiser); only the replay is withheld from MQTT. Restore by resetting A (SEC-17). Full checklist in `Coursework/Tests_Required.md`, "Phase H".
+
+**In the group demo** use `tools/demo.sh` instead. Its attack build (`sdkconfig.attack_demo`) has the demo's settings and does not publish at all, because Lab10 p.1 says that attacking firmware must not publish to the broker.

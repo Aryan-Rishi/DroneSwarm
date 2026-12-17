@@ -1,0 +1,7 @@
+# Name,   Type, SubType, Offset,   Size
+# The first three rows are ESP-IDF's default single-app table, so what is stored
+# in NVS survives the change. seqlog holds the sequence numbers (main/seqlog.h).
+nvs,      data, nvs,     0x9000,   0x6000
+phy_init, data, phy,     0xf000,   0x1000
+factory,  app,  factory, 0x10000,  1M
+seqlog,   data, 0x40,    0x110000, 0x2000
