@@ -84,7 +84,6 @@ menu "CW1 node"
 
     config CW1_BROKER_URI
         string "MQTT broker"
-        depends on !CW1_ATTACK_BUILD
         default "mqtt://192.168.1.2:1883"
         help
             mqtt://host:port. Plain TCP only: TLS and WebSocket are not compiled
@@ -93,7 +92,6 @@ menu "CW1 node"
 
     config CW1_MQTT_TOPIC
         string "MQTT topic"
-        depends on !CW1_ATTACK_BUILD
         default "COMP0221/test/team20"
         help
             For testing: COMP0221/test/<your group>. The visualisation topic is
@@ -102,7 +100,6 @@ menu "CW1 node"
 
     choice CW1_JSON_NODE_ID
         prompt "node_id in the JSON message"
-        depends on !CW1_ATTACK_BUILD
         default CW1_JSON_NODE_ID_HEX
         help
             The brief does not say which form the visualiser expects (G8).
@@ -117,15 +114,39 @@ menu "CW1 node"
 
     config CW1_JSON_MAC_TAG_INT
         bool "mac_tag in the JSON message as an integer (default: hex string)"
-        depends on !CW1_ATTACK_BUILD
         default n
 
     config CW1_ATTACK_BUILD
-        bool "Attack firmware build (MQTT compiled out)"
+        bool "Attack firmware build (adds the replay attack)"
         default n
         help
-            Attack firmware must never publish to the broker (Brief p.5,
-            Lab10 p.1). When set, the MQTT client is not compiled in at all.
+            Adds the on-air replay attack: the node captures a frame heard on air
+            and retransmits it (radio_task.cpp), on top of its ordinary broadcast
+            and sharing the 1 % airtime budget. The node still flies and publishes
+            its own TRUE telemetry, so it stays visible on the visualiser; only
+            false telemetry and MQTT tampering are off-limits (Brief p.5 Note).
+            The replay itself never goes through MQTT.
+
+    config CW1_ATTACK_INTERVAL_MS
+        int "Attack replay interval (ms)"
+        depends on CW1_ATTACK_BUILD
+        range 200 8000
+        default 1000
+        help
+            How often the replay attack retransmits the captured frame while it
+            is active. Below the freshness window (CW1_MAX_SKEW_MS) the recorded
+            frame still looks recent, so a receiver rejects it from the replay
+            window (REPLAY); above it the frame is stale and is rejected as SKEW.
+            The airtime budget still caps the actual rate to 1 %.
+
+    config CW1_ATTACK_AUTOSTART
+        bool "Start the attack automatically instead of on the BOOT button"
+        depends on CW1_ATTACK_BUILD
+        default n
+        help
+            When n (default), the attack is armed but idle until the BOOT button
+            is pressed; the next press stops it again, so it stays manual and
+            under full control. When y, it begins as soon as a frame is captured.
 
     config CW1_SIM_NODES
         int "Simulated neighbours (0: none; testing with one board only)"

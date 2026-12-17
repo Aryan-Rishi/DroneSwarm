@@ -1,0 +1,23 @@
+# Overlay: the replay attack firmware (Phase H), as a FULL swarm member that also
+# attacks. The node flies, broadcasts its own true state over LoRa and publishes
+# its own TRUE telemetry to MQTT, so its drone stays visible on the visualiser.
+# On top of that it captures a frame heard on air and retransmits it every 6 s
+# (autostart on; the BOOT button stops/starts it). Both sends share the 1 %
+# airtime budget. Only the replay is the attack, and it never goes through MQTT;
+# no false telemetry is ever published (Brief p.5 Note).
+#
+# Match the team_id, channel and key to the target boards so the recorded frame
+# is one they would normally accept, and set the broker/topic BELOW to the same
+# ones the swarm/visualiser use so this drone appears alongside the others.
+# Build:  idf.py -B build_attack -D SDKCONFIG=build_attack/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.attack" build
+# If you change this file after building, delete build_attack/sdkconfig first.
+CONFIG_CW1_ATTACK_BUILD=y
+CONFIG_CW1_ATTACK_INTERVAL_MS=6000
+CONFIG_CW1_ATTACK_AUTOSTART=y
+CONFIG_CW1_LORA_FREQ_868_1=y
+CONFIG_CW1_TEAM_ID=169
+CONFIG_CW1_USE_DEMO_KEY=y
+CONFIG_CW1_NTP_SERVER="pool.ntp.org"
+# Set these to match the target boards' broker and topic (the visualiser's topic):
+CONFIG_CW1_BROKER_URI="mqtt://192.168.1.2:1883"
+CONFIG_CW1_MQTT_TOPIC="COMP0221/test/team20"

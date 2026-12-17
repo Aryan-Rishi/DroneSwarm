@@ -134,9 +134,7 @@ extern "C" void app_main(void)
     } else if (!net_ok) {
         log_line("BOOT", "wifi=off reason=%s", esp_err_to_name(err));
     }
-#if !CONFIG_CW1_ATTACK_BUILD
     log_line("BOOT", "broker=%s topic=%s", CONFIG_CW1_BROKER_URI, CONFIG_CW1_MQTT_TOPIC);
-#endif
 
     // 5. Physics, before the tasks that read its state
     phys_t start = swarm_home(node_id());

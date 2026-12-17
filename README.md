@@ -24,6 +24,7 @@ If `idf.py` says the project was configured with a different Python (`python` an
 |---|---|
 | Testing (default): team 20, 868.3 MHz, team key | `idf.py build` |
 | **Demo day**: 868.5 MHz, demo key. First edit `CW1_TEAM_ID` in `sdkconfig.demo` to the assigned ID | `idf.py -B build_demo -D SDKCONFIG=build_demo/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.demo" build` |
+| **Replay attack** (Phase H): a normal swarm node that *also* replays a captured frame (autostart, 6 s). It still flies and publishes its own true telemetry, so it stays visible on the visualiser; only the replay is withheld from MQTT. Match the target's team/channel/key/broker in `test/sdkconfig.attack` | `idf.py -B build_attack -D SDKCONFIG=build_attack/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.attack" build` |
 
 To flash a profile build, add `-B build_<x>` to `flash`.
 
@@ -241,6 +242,7 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 | `RADIO` | Radio started or failed | `up`, then the settings and `toa_us`, or where it failed and the RadioLib code |
 | `TX` | Each broadcast, when finished | `seq`, `ok`, airtime charged (`toa_us`) and measured (`air_us`), gap since the last one, credit left |
 | `PKT` | Each broadcast | `seq` and the exact 47 bytes sent, in hex |
+| `ATTACK` | Attack build only | `event=capture` (a frame recorded to replay, with its `from` and `seq`), `event=start`/`event=stop` (the replay began — at boot if `CW1_ATTACK_AUTOSTART`, else on the BOOT button — or was stopped), `event=tx` (one captured frame retransmitted, with its `seq`, `ok` and measured airtime). The node's own `TX`/`PKT`/`STATE`/MQTT lines are unaffected — only the replay goes out as `ATTACK`, and it never goes through MQTT |
 | `SEQ` | Each sequence number reservation | First number of the block, the value `stored`, flash writes since boot, time taken |
 | `SKIP` | Broadcast not sent | Refused by the airtime budget: airtime needed and credit available. Clock not set yet: `at=no_time`. Flash failed: `at=seq_store` |
 | `RX` | Each accepted packet | `from` (node_id), `seq`, `ts`, position, velocity (forward, left, up), heading, flags, RSSI, SNR, and `age_ms`: arrival minus the sender's `ts` |

@@ -28,7 +28,9 @@
 
 static period_monitor_t s_mon;
 
-#if !CONFIG_CW1_ATTACK_BUILD   // attack firmware must not be able to publish (SEC-18)
+// The attack build publishes its own TRUE telemetry too, so the attacker stays
+// visible on the visualiser; only false telemetry / MQTT tampering is off-limits
+// (Brief p.5 Note). The replay attack never goes through MQTT (radio_task.cpp).
 #include "mqtt_client.h"
 
 // The client sends one message per poll, so a slow poll means a growing queue
@@ -56,7 +58,7 @@ static atomic_bool s_up;                    // connected to the broker
 // Counters since boot, for the SUM line
 static atomic_uint s_conns;                 // successful connections
 static struct {
-    uint32_t pub, skip, err;                // handed over; no connection or no time; failed
+    uint32_t pub, skip, busy, err;          // handed over; no connection or no time; last one not sent yet; failed
     int32_t  enq_max_us;                    // longest hand-over
 } s_n;
 
@@ -116,6 +118,13 @@ static void publish(const phys_state_t *s)
         return;
     }
 
+    // Never queue behind an unsent message: on a slow network the visualiser would
+    // fall further and further behind. Skip instead, and send the newest state next time.
+    if (esp_mqtt_client_get_outbox_size(s_client) > 0) {
+        s_n.busy++;
+        return;
+    }
+
     // seq is that of our last broadcast, not a new one. Anyone who can read the
     // broker can turn this message back into a valid packet. With a seq that has
     // already been used, sending it over LoRa gains them nothing; with a new
@@ -140,20 +149,12 @@ static void publish(const phys_state_t *s)
 
 static void log_summary(void)
 {
-    log_line("SUM", "task=mqtt wifi=%d ntp=%d mqtt=%d conns=%u pub=%lu skip=%lu err=%lu enq_max_us=%ld",
+    log_line("SUM", "task=mqtt wifi=%d ntp=%d mqtt=%d conns=%u pub=%lu skip=%lu busy=%lu err=%lu enq_max_us=%ld",
              wifi_is_connected(), time_is_synced(), atomic_load(&s_up), atomic_load(&s_conns),
-             (unsigned long)s_n.pub, (unsigned long)s_n.skip, (unsigned long)s_n.err,
+             (unsigned long)s_n.pub, (unsigned long)s_n.skip, (unsigned long)s_n.busy,
+             (unsigned long)s_n.err,
              (long)s_n.enq_max_us);
 }
-
-#else   // attack build
-static void mqtt_init(const char *user, const char *password) { }
-static void publish(const phys_state_t *s) { }
-static void log_summary(void)
-{
-    log_line("SUM", "task=mqtt compiled_out=1 wifi=%d ntp=%d", wifi_is_connected(), time_is_synced());
-}
-#endif
 
 static void telemetry_task(void *arg)
 {

@@ -32,10 +32,15 @@
 #define PIN_LORA_RST         23
 #define PIN_LORA_DIO0        26
 #define PIN_LORA_DIO1        33
+#define PIN_BOOT_BUTTON      0          // on-board BOOT button: attack control
 
 #define TEAM_ID              CONFIG_CW1_TEAM_ID
 #define BCAST_INTERVAL_MS    CONFIG_CW1_BCAST_INTERVAL_MS
 #define BCAST_JITTER_MS      CONFIG_CW1_BCAST_JITTER_MS
+
+#if CONFIG_CW1_ATTACK_BUILD
+#define ATTACK_INTERVAL_MS   CONFIG_CW1_ATTACK_INTERVAL_MS   // replay cadence (budget still caps it)
+#endif
 
 // ---------------------------------------------------------------------------
 // Network. The addresses and topic come from menuconfig; the Wi-Fi details and

@@ -125,3 +125,16 @@ python3 tools/check_net.py A.txt --mqtt messages.txt --outage 20
 **Run 3: rejections.** Flash one board with `sdkconfig.wrongkey`, run for 2 min, and check with `python3 tools/check_packets.py A.txt B.txt --expect-reject TAG`. Then the same with `sdkconfig.otherteam` and `TEAM`. Flash the normal build again afterwards.
 
 **Another team's node:** ask for the part of its log that shows our packets accepted.
+
+## Replay attack (Phase H)
+
+Needs **3 boards** with the same channel, `team_id` and key: **A** attacker, **T** target, **D** defender. Agree a schedule with the target pair first (SEC-15). Build A with the attack firmware; T and D use the normal build with matching settings.
+
+```bash
+idf.py -B build_attack -D SDKCONFIG=build_attack/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.attack" build
+idf.py -B build_attack -p PORT flash monitor
+```
+
+A is a **full swarm member that also attacks** (option B): it flies, broadcasts its own true state over LoRa, and publishes its own true telemetry, so its drone shows on the visualiser and the others treat it as a neighbour. On top of that it records the newest valid frame it hears (`ATTACK event=capture`) and replays it: the profile autostarts at a 6 s cadence (`ATTACK event=start` at boot, then one `ATTACK event=tx` every ~6 s); the **BOOT** button stops/starts the replay by hand. Its own broadcast (~0.58 %) and the replay (~0.77 %) share the one airtime bucket, which throttles whichever has no credit, so the total stays under 1 %.
+
+Why three boards: a board rejects a replay of its **own** `node_id` as `REJ reason=SELF` before the replay window, so the target T logs `SELF`. The duplicate is only seen by a **third** board D, which holds T in its replay window. At the 6 s cadence the frame is usually older than `CW1_MAX_SKEW_MS` (2 s) when D hears it, so D mostly logs `REJ reason=SKEW` (freshness), with the odd `REJ reason=REPLAY` (window) — both are correct defences. For mainly `REPLAY`, set `CONFIG_CW1_ATTACK_INTERVAL_MS` below 2000. A keeps publishing its own true telemetry throughout (visible on the visualiser); only the replay is withheld from MQTT. Restore by resetting A (SEC-17). Full checklist in `Coursework/Tests_Required.md`, "Phase H".
