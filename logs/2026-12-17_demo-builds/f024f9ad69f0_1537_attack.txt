@@ -1,0 +1,1689 @@
+ets Jun  8 2016 00:22:57
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 188777542, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+--- 0x40080400: _invalid_pc_placeholder at /home/ary1/.espressif/v6.1/esp-idf/components/xtensa/xtensa_vectors.S:2259
+entry 0x40080644
+--- 0x40080644: call_start_cpu0 at /home/ary1/.espressif/v6.1/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+I (28) boot: ESP-IDF v6.1 2nd stage bootloader
+I (28) boot: compile time Dec 17 2026 15:29:49
+I (28) boot: Multicore bootloader
+I (29) boot: chip revision: v1.1
+I (32) boot.esp32: SPI Speed      : 40MHz
+I (36) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (43) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (50) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (76) boot:  3 seqlog           Unknown data     01 40 00110000 00002000
+I (82) boot: End of partition table
+I (86) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=20d20h (134432) map
+I (141) esp_image: segment 1: paddr=00030d48 vaddr=3ffb0000 size=04658h ( 18008) load
+I (148) esp_image: segment 2: paddr=000353a8 vaddr=40080000 size=0ac70h ( 44144) load
+I (167) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=adb3ch (711484) map
+I (420) esp_image: segment 4: paddr=000edb64 vaddr=4008ac70 size=0ae8ch ( 44684) load
+I (439) esp_image: segment 5: paddr=000f89f8 vaddr=50000000 size=00028h (    40) load
+I (450) boot: Loaded app from partition at offset 0x10000
+I (450) boot: Disabling RNG early entropy source...
+I (461) cpu_start: Multicore app
+I (469) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (469) cpu_start: Pro cpu start user code
+I (469) cpu_start: cpu freq: 160000000 Hz
+I (471) app_init: Application information:
+I (475) app_init: Project name:     cw1_node
+I (479) app_init: App version:      855bb17-dirty
+I (483) app_init: Compile time:     Dec 17 2026 15:29:17
+I (488) app_init: ELF file SHA256:  3dcb499de...
+I (493) app_init: ESP-IDF:          v6.1
+I (496) efuse_init: Min chip rev:     v0.0
+I (500) efuse_init: Max chip rev:     v3.99 
+I (504) efuse_init: Chip rev:         v1.1
+I (508) heap_init: Initializing. RAM available for dynamic allocation:
+I (515) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (519) heap_init: At 3FFBC848 len 000237B8 (141 KiB): DRAM
+I (525) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (530) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (536) heap_init: At 40095AFC len 0000A504 (41 KiB): IRAM
+I (542) spi_flash: detected chip: gd
+I (544) spi_flash: flash io: dio
+I (549) main_task: Started on CPU0
+I (550) main_task: Calling app_main()
+128 BOOT reason=POWERON nvs_erased=0 idf=v6.1 node_id=f024f9ad69f0 team_id=37 freq_mhz=868.1 demo_key=1 attack_build=1 bcast_ms=8000+0..1000 tick_hz=1000
+305 SEQ open=1 found=2752 migrated=0 sector=0 gen=1 next_slot=14 erases=0 open_us=173331
+306 SEQ ok=1 first=2752 stored=2816 writes=1 write_us=519 slot=14
+I (804) wifi_init: rx ba win: 6
+I (805) wifi_init: accept mbox: 6
+I (805) wifi_init: tcpip mbox: 32
+I (805) wifi_init: udp mbox: 6
+I (805) wifi_init: tcp mbox: 6
+I (808) wifi_init: tcp tx win: 5760
+I (811) wifi_init: tcp rx win: 5760
+I (815) wifi_init: tcp mss: 1440
+I (818) wifi_init: WiFi IRAM OP enabled
+I (821) wifi_init: WiFi RX IRAM OP enabled
+I (826) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+446 BOOT broker= topic=COMP0221/swarm/0/state
+448 BOOT home=61609,32155,31172
+629 TEST ok=1 vectors=3/3 bit_flips=376/376 short=LEN long=LEN version2=VER outside=RANGE other_team=TEAM check_us=437
+631 TEST part=fresh ok=1 replay=1 reorder=1 sender_reboot=1 seq_lost=1 rollover=1 receiver_reboot=1
+639 LEADER old=none new=f024f9ad69f0 self=1
+645 ATTACK event=start kind=replay have=0 cap_seq=0
+E (1116) mqtt_client: esp_mqtt_client_set_uri(1124): Memory exhausted
+659 RADIO up=1 freq_mhz=868.1 bw_khz=250 sf=7 cr=4/5 dbm=5 sync=0x12 preamble=8 crc=1 len=47 toa_us=47000
+662 MQTT off=1 reason=bad_config
+666 BOOT tasks_started=1 free_heap=174300
+I (1137) main_task: Returned from app_main()
+1165 STATE x=61783 y=32254 z=31322 vx=762 vy=407 vz=648 hdg=2798
+1613 ATTACK event=capture from=f024f9ae6000 seq=27899
+1615 REJ reason=NOTIME len=47 rssi=-42.0 snr=10.5 claims=f024f9ae6000 ver=1 team=37 seq=27899 age_ms=-1797518277656
+1648 SUM task=swarm lead=1 leader=f024f9ad69f0 dist_mm=0 sep_min_mm=-1 acc_max=2505 speed=1997 climb=1000 yaw=-319
+1665 STATE x=62414 y=32560 z=31786 vx=1706 vy=790 vz=1000 hdg=2481
+1666 SUM task=radio up=1 tx=0 skip=0 no_time=0 tx_err=0 rx=0 rej=1 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=9
+1667 SUM task=nbr active=0 leader=f024f9ad69f0 self=1 full=0
+2020 REJ reason=TEAM len=47 rssi=-53.0 snr=10.2 claims=901506dacf10 ver=1 team=69
+I (2518) esp_netif_handlers: sta ip: 192.168.1.154, mask: 255.255.255.0, gw: 192.168.1.1
+2050 WIFI up=1 ip=192.168.1.154
+2088 REJ reason=TEAM len=47 rssi=-56.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+2127 SUM task=physics period_us=20000 n=50 miss=0 late_us=0/0/25/25/1 period_us_range=19985..20001 exec_us=19/88 tot_n=50 tot_miss=0 tot_late_max_us=1 tot_exec_max_us=88
+2127 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99996..100003 exec_us=170/1204 tot_n=10 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+2165 STATE x=63324 y=32972 z=32286 vx=1822 vy=823 vz=1000 hdg=2429
+2165 SUM task=mqtt wifi=1 ntp=0 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+2548 ATTACK event=capture from=f024f9ae755c seq=2313
+2550 REJ reason=NOTIME len=47 rssi=-51.0 snr=10.0 claims=f024f9ae755c ver=1 team=37 seq=2313 age_ms=-1797518277660
+2648 SUM task=swarm lead=1 leader=f024f9ad69f0 dist_mm=0 sep_min_mm=-1 acc_max=146 speed=1995 climb=1000 yaw=419
+2650 SUM task=radio up=1 tx=0 skip=0 no_time=0 tx_err=0 rx=0 rej=4 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=18
+2651 SUM task=nbr active=0 leader=f024f9ad69f0 self=1 full=0
+2665 ATTACK event=capture from=901506d85d30 seq=8030
+2666 REJ reason=NOTIME len=47 rssi=-28.0 snr=9.8 claims=901506d85d30 ver=1 team=37 seq=8030 age_ms=-1797518277663
+2667 STATE x=64230 y=33392 z=32786 vx=1798 vy=863 vz=1000 hdg=2565
+2667 SUM task=mqtt wifi=1 ntp=0 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518280548 TIME synced=1 server=192.168.1.2 step_us=1797518277723262 up_ms=2753
+1797518280850 SUM task=physics period_us=20000 n=51 miss=0 late_us=0/632/775/775/768 period_us_range=19232..20768 exec_us=17/39 tot_n=101 tot_miss=0 tot_late_max_us=768 tot_exec_max_us=88
+1797518280850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=104/524 tot_n=20 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518280850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=499816..500000 exec_us=437/532 tot_n=2 tot_miss=0 tot_late_max_us=0 tot_exec_max_us=532
+1797518280888 STATE x=65119 y=33843 z=33286 vx=1754 vy=939 vz=1000 hdg=2816
+1797518281371 SUM task=swarm lead=1 leader=f024f9ad69f0 dist_mm=0 sep_min_mm=-1 acc_max=237 speed=1986 climb=1000 yaw=684
+1797518281388 STATE x=65981 y=34336 z=33786 vx=1696 vy=1033 vz=1000 hdg=3134
+1797518281390 SUM task=radio up=1 tx=0 skip=0 no_time=0 tx_err=0 rx=0 rej=5 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=28
+1797518281391 SUM task=nbr active=0 leader=f024f9ad69f0 self=1 full=0
+1797518281850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/39 tot_n=151 tot_miss=0 tot_late_max_us=768 tot_exec_max_us=88
+1797518281850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=101/507 tot_n=30 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518281850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/584/25/1600/1752 period_us_range=498244..501752 exec_us=441/536 tot_n=5 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=536
+1797518281888 STATE x=66812 y=34879 z=34286 vx=1627 vy=1135 vz=1000 hdg=3489
+1797518281889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518282055 REJ reason=TEAM len=47 rssi=-45.0 snr=2.2 claims=901506d85d74 ver=1 team=69
+1797518282371 SUM task=swarm lead=1 leader=f024f9ad69f0 dist_mm=0 sep_min_mm=-1 acc_max=259 speed=1983 climb=1000 yaw=749
+1797518282388 STATE x=67606 y=35473 z=34786 vx=1550 vy=1237 vz=1000 hdg=3859
+1797518282406 SUM task=radio up=1 tx=0 skip=0 no_time=0 tx_err=0 rx=0 rej=6 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=37
+1797518282407 SUM task=nbr active=0 leader=f024f9ad69f0 self=1 full=0
+1797518282850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/39 tot_n=201 tot_miss=0 tot_late_max_us=768 tot_exec_max_us=88
+1797518282850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=102/514 tot_n=40 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518282850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=494/537 tot_n=7 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=537
+1797518282888 STATE x=68359 y=36117 z=35286 vx=1466 vy=1335 vz=1000 hdg=4233
+1797518282889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518283371 SUM task=swarm lead=1 leader=f024f9ad69f0 dist_mm=0 sep_min_mm=-1 acc_max=259 speed=1984 climb=1000 yaw=731
+1797518283388 STATE x=69069 y=36809 z=35786 vx=1377 vy=1428 vz=1000 hdg=4603
+1797518283407 SUM task=radio up=1 tx=0 skip=0 no_time=0 tx_err=0 rx=0 rej=6 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=46
+1797518283408 SUM task=nbr active=0 leader=f024f9ad69f0 self=1 full=0
+1797518283850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/771 period_us_range=19997..20003 exec_us=17/39 tot_n=251 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518283850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=97/514 tot_n=51 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518283850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=506/541 tot_n=9 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=541
+1797518283888 STATE x=69734 y=37545 z=36286 vx=1285 vy=1512 vz=1000 hdg=4965
+1797518283889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518284371 SUM task=swarm lead=1 leader=f024f9ad69f0 dist_mm=0 sep_min_mm=-1 acc_max=252 speed=1986 climb=1000 yaw=688
+1797518284388 STATE x=70352 y=38322 z=36786 vx=1191 vy=1589 vz=1000 hdg=5315
+1797518284411 SUM task=radio up=1 tx=0 skip=0 no_time=0 tx_err=0 rx=0 rej=6 hidden=0 air_ms=0 duty_pct=0.000 credit_ms=8
+1797518284412 SUM task=nbr active=0 leader=f024f9ad69f0 self=1 full=0
+1797518284458 ATTACK event=tx seq=8030 ok=1 toa_us=47000 air_us=46510 credit_ms=9
+1797518284525 REJ reason=TEAM len=47 rssi=-52.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518284581 REJ reason=TEAM len=47 rssi=-56.0 snr=10.2 claims=901506dacf10 ver=1 team=69
+1797518284850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=301 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518284850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=102/514 tot_n=61 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518284888 STATE x=70922 y=39134 z=37286 vx=1095 vy=1657 vz=1000 hdg=5654
+1797518284889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518285184 ATTACK event=capture from=f024f9ae755c seq=2314
+1797518285185 RX from=f024f9ae755c seq=2314 ts=1797518285.120 pos=94428,50226,49985 vel=4369,2985,79 hdg=4349 flags=0 rssi=-53.0 snr=10.2 age_ms=65
+1797518285186 NEW id=f024f9ae755c back=0 seq=2314 active=1
+1797518285371 SUM task=swarm lead=1 leader=f024f9ad69f0 dist_mm=0 sep_min_mm=28453 acc_max=237 speed=1988 climb=1000 yaw=640
+1797518285386 SUM task=radio up=1 tx=1 skip=0 no_time=0 tx_err=0 rx=1 rej=8 hidden=0 air_ms=46 duty_pct=0.613 credit_ms=17
+1797518285387 SUM task=nbr active=1 leader=f024f9ad69f0 self=1 full=0
+1797518285388 STATE x=71445 y=39979 z=37786 vx=1000 vy=1718 vz=1000 hdg=5981
+1797518285850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=351 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518285850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=114/529 tot_n=71 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518285850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=500000..500004 exec_us=504/536 tot_n=12 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=541
+1797518285888 STATE x=71920 y=40852 z=38286 vx=904 vy=1771 vz=1000 hdg=6296
+1797518285889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518286037 ATTACK event=capture from=f024f9ae6000 seq=27900
+1797518286039 RX from=f024f9ae6000 seq=27900 ts=1797518285.971 pos=62797,63745,47299 vel=3000,-35,2 hdg=11859 flags=0 rssi=-45.0 snr=10.2 age_ms=68
+1797518286040 NEW id=f024f9ae6000 back=0 seq=27900 active=2
+1797518286371 SUM task=swarm lead=1 leader=f024f9ad69f0 dist_mm=0 sep_min_mm=26057 acc_max=220 speed=1989 climb=1000 yaw=599
+1797518286388 STATE x=72347 y=41750 z=38786 vx=809 vy=1817 vz=1000 hdg=6601
+1797518286389 SUM task=radio up=1 tx=1 skip=0 no_time=0 tx_err=0 rx=2 rej=8 hidden=0 air_ms=46 duty_pct=0.541 credit_ms=27
+1797518286390 SUM task=nbr active=2 leader=f024f9ad69f0 self=1 full=0
+1797518286414 SKIP need_us=47000 credit_us=26768
+1797518286742 REJ reason=CRC len=47 rssi=-39.0 snr=-2.0
+1797518286850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=401 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518286850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=115/540 tot_n=81 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518286850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=390/480 tot_n=15 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=541
+1797518286888 STATE x=72727 y=42669 z=39286 vx=714 vy=1857 vz=1000 hdg=6896
+1797518286889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518287168 ATTACK event=capture from=901506d85d30 seq=8031
+1797518287170 RX from=901506d85d30 seq=8031 ts=1797518287.109 pos=55921,78737,50000 vel=2985,0,0 hdg=16830 flags=0 rssi=-30.0 snr=10.5 age_ms=61
+1797518287171 NEW id=901506d85d30 back=0 seq=8031 active=3
+1797518287171 LEADER old=f024f9ad69f0 new=901506d85d30 self=0
+1797518287370 SUM task=radio up=1 tx=1 skip=1 no_time=0 tx_err=0 rx=3 rej=9 hidden=0 air_ms=46 duty_pct=0.486 credit_ms=36
+1797518287371 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518287371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=40808 sep_min_mm=26551 acc_max=2868 speed=1655 climb=825 yaw=4500
+1797518287388 STATE x=73045 y=43589 z=39771 vx=410 vy=1663 vz=836 hdg=7655
+1797518287850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/44 tot_n=451 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518287850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99998..100003 exec_us=159/689 tot_n=91 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518287850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=502/559 tot_n=17 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=559
+1797518287888 STATE x=73067 y=44587 z=40177 vx=-331 vy=2366 vz=795 hdg=9820
+1797518287889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518288371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=40456 sep_min_mm=27836 acc_max=2330 speed=2780 climb=759 yaw=2208
+1797518288372 NBR id=f024f9ae755c age_ms=3190 interval_ms=8000 rx=1 missed=0 rssi=-53.0 snr=10.2
+1797518288372 NBR id=f024f9ae6000 age_ms=2336 interval_ms=8000 rx=1 missed=0 rssi=-45.0 snr=10.2
+1797518288372 NBR id=901506d85d30 age_ms=1205 interval_ms=8000 rx=1 missed=0 rssi=-30.0 snr=10.5
+1797518288373 SUM task=radio up=1 tx=1 skip=1 no_time=0 tx_err=0 rx=3 rej=9 hidden=0 air_ms=46 duty_pct=0.440 credit_ms=45
+1797518288373 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518288388 STATE x=72696 y=45835 z=40566 vx=-1078 vy=2562 vz=759 hdg=11282
+1797518288850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=501 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518288850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=189/740 tot_n=101 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518288888 STATE x=72030 y=47092 z=40938 vx=-1538 vy=2474 vz=726 hdg=12186
+1797518288889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518289224 REJ reason=TEAM len=47 rssi=-58.0 snr=9.8 claims=901506dacf10 ver=1 team=69
+1797518289291 REJ reason=TEAM len=47 rssi=-51.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518289371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=39519 sep_min_mm=28297 acc_max=1059 speed=2965 climb=695 yaw=879
+1797518289388 STATE x=71186 y=48295 z=41294 vx=-1807 vy=2350 vz=695 hdg=12756
+1797518289391 SUM task=radio up=1 tx=1 skip=1 no_time=0 tx_err=0 rx=3 rej=11 hidden=0 air_ms=46 duty_pct=0.401 credit_ms=54
+1797518289392 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518289850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/48 tot_n=551 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518289850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=174/638 tot_n=112 tot_miss=0 tot_late_max_us=3 tot_exec_max_us=1204
+1797518289850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/7/25/25/21 period_us_range=499979..500017 exec_us=442/521 tot_n=20 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=559
+1797518289888 STATE x=70238 y=49441 z=41635 vx=-1967 vy=2245 vz=665 hdg=13122
+1797518289889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518290371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=38622 sep_min_mm=28261 acc_max=426 speed=2993 climb=636 yaw=392
+1797518290388 STATE x=69227 y=50542 z=41961 vx=-2066 vy=2165 vz=636 hdg=13366
+1797518290391 SUM task=radio up=1 tx=1 skip=1 no_time=0 tx_err=0 rx=3 rej=11 hidden=0 air_ms=46 duty_pct=0.369 credit_ms=63
+1797518290392 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518290490 ATTACK event=tx seq=8031 ok=1 toa_us=47000 air_us=46505 credit_ms=17
+1797518290850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/44 tot_n=601 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518290850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/4 period_us_range=100000..100004 exec_us=178/635 tot_n=122 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518290850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=426/513 tot_n=23 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=559
+1797518290888 STATE x=68176 y=51608 z=42273 vx=-2132 vy=2106 vz=609 hdg=13535
+1797518290889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518291371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=37821 sep_min_mm=28263 acc_max=199 speed=2998 climb=583 yaw=211
+1797518291388 STATE x=67098 y=52649 z=42571 vx=-2178 vy=2060 vz=583 hdg=13658
+1797518291393 SUM task=radio up=1 tx=2 skip=1 no_time=0 tx_err=0 rx=3 rej=11 hidden=0 air_ms=93 duty_pct=0.684 credit_ms=25
+1797518291394 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518291494 REJ reason=TEAM len=47 rssi=-46.0 snr=1.2 claims=901506d85d74 ver=1 team=69
+1797518291662 ATTACK event=capture from=f024f9ae6000 seq=27901
+1797518291664 RX from=f024f9ae6000 seq=27901 ts=1797518291.591 pos=53175,71324,46194 vel=1558,160,-191 hdg=18589 flags=0 rssi=-47.0 snr=10.5 age_ms=72
+1797518291850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/44 tot_n=651 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518291850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=99996..100000 exec_us=184/752 tot_n=133 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518291850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=530/541 tot_n=25 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=559
+1797518291888 STATE x=65998 y=53665 z=42852 vx=-2228 vy=1997 vz=536 hdg=13813
+1797518291889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518292200 ATTACK event=capture from=901506d85d30 seq=8032
+1797518292201 RX from=901506d85d30 seq=8032 ts=1797518292.139 pos=41064,77947,50000 vel=2984,0,0 hdg=19767 flags=0 rssi=-31.0 snr=10.5 age_ms=62
+1797518292371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=34326 sep_min_mm=21115 acc_max=1903 speed=2855 climb=495 yaw=1788
+1797518292388 STATE x=64876 y=54630 z=43113 vx=-2243 vy=1766 vz=495 hdg=14179
+1797518292402 SUM task=radio up=1 tx=2 skip=1 no_time=0 tx_err=0 rx=5 rej=12 hidden=0 air_ms=93 duty_pct=0.637 credit_ms=35
+1797518292403 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518292850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=701 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518292850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=187/659 tot_n=143 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518292888 STATE x=63678 y=55437 z=43356 vx=-2521 vy=1486 vz=471 hdg=14949
+1797518292889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518293371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=32743 sep_min_mm=19027 acc_max=858 speed=2957 climb=448 yaw=968
+1797518293388 STATE x=62373 y=56115 z=43586 vx=-2683 vy=1244 vz=448 hdg=15512
+1797518293403 SUM task=radio up=1 tx=2 skip=1 no_time=0 tx_err=0 rx=5 rej=12 hidden=0 air_ms=93 duty_pct=0.596 credit_ms=44
+1797518293404 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518293850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=751 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518293850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=189/648 tot_n=153 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518293850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=963/1947 tot_n=28 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518293888 STATE x=61004 y=56682 z=43805 vx=-2784 vy=1040 vz=426 hdg=15952
+1797518293889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518293961 REJ reason=CRC len=47 rssi=-50.0 snr=-1.0
+1797518294371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=31089 sep_min_mm=17127 acc_max=481 speed=2978 climb=405 yaw=688
+1797518294388 STATE x=59594 y=57154 z=44014 vx=-2852 vy=860 vz=405 hdg=16322
+1797518294411 SUM task=radio up=1 tx=2 skip=1 no_time=0 tx_err=0 rx=5 rej=13 hidden=0 air_ms=93 duty_pct=0.560 credit_ms=53
+1797518294412 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518294452 PKT seq=2752 hex=010025f024f9ad69f00ac06b23f3d601bf0000e81f0000df750000ac0600000ba300000000000001953fec68597d4f
+1797518294496 TX seq=2752 len=47 ok=1 toa_us=47000 air_us=46507 gap_ms=4005 credit_ms=7
+1797518294850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=801 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518294850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=189/654 tot_n=163 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518294850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=424/509 tot_n=31 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518294888 STATE x=58155 y=57541 z=44212 vx=-2899 vy=694 vz=384 hdg=16653
+1797518294889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518295371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=29378 sep_min_mm=15444 acc_max=353 speed=2982 climb=364 yaw=624
+1797518295388 STATE x=56696 y=57846 z=44399 vx=-2934 vy=534 vz=364 hdg=16968
+1797518295398 SUM task=radio up=1 tx=3 skip=1 no_time=0 tx_err=0 rx=5 rej=13 hidden=0 air_ms=139 duty_pct=0.793 credit_ms=15
+1797518295399 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518295742 ATTACK event=capture from=f024f9ae755c seq=2316
+1797518295743 RX from=f024f9ae755c seq=2316 ts=1797518295.680 pos=77013,67057,50681 vel=-1820,-3062,-95 hdg=23079 flags=0 rssi=-45.0 snr=9.8 age_ms=63
+1797518295850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=19/45 tot_n=851 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518295850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99998..100003 exec_us=195/704 tot_n=173 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518295888 STATE x=55226 y=58069 z=44575 vx=-2929 vy=340 vz=327 hdg=17338
+1797518295889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518296124 REJ reason=TEAM len=47 rssi=-46.0 snr=9.8 claims=901506d5d4a0 ver=1 team=69
+1797518296195 REJ reason=TEAM len=47 rssi=-44.0 snr=10.5 claims=901506d85d74 ver=1 team=69
+1797518296371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=27643 sep_min_mm=14065 acc_max=720 speed=2965 climb=309 yaw=873
+1797518296388 STATE x=53752 y=58173 z=44734 vx=-2964 vy=92 vz=309 hdg=17822
+1797518296396 SUM task=radio up=1 tx=3 skip=1 no_time=0 tx_err=0 rx=6 rej=15 hidden=0 air_ms=139 duty_pct=0.750 credit_ms=24
+1797518296397 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518296447 SKIP at=replay need_us=47000 credit_us=24737
+1797518296850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=901 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518296850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=194/659 tot_n=183 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518296850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=500000..500004 exec_us=503/599 tot_n=34 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518296888 STATE x=52268 y=58162 z=44885 vx=-2971 vy=-121 vz=291 hdg=18232
+1797518296889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518297371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=25909 sep_min_mm=13125 acc_max=440 speed=2977 climb=274 yaw=714
+1797518297388 STATE x=50785 y=58051 z=45027 vx=-2960 vy=-313 vz=274 hdg=18603
+1797518297396 SUM task=radio up=1 tx=3 skip=2 no_time=0 tx_err=0 rx=6 rej=15 hidden=0 air_ms=139 duty_pct=0.712 credit_ms=33
+1797518297397 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518297850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=951 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518297850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=194/655 tot_n=193 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518297850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500000 exec_us=430/516 tot_n=37 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518297888 STATE x=49310 y=57848 z=45160 vx=-2937 vy=-494 vz=257 hdg=18954
+1797518297889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518297897 ATTACK event=capture from=f024f9ae6000 seq=27902
+1797518297899 RX from=f024f9ae6000 seq=27902 ts=1797518297.831 pos=41013,64837,45667 vel=2995,-173,15 hdg=19496 flags=0 rssi=-46.0 snr=9.5 age_ms=68
+1797518298371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=24149 sep_min_mm=10839 acc_max=408 speed=2979 climb=263 yaw=680
+1797518298388 STATE x=47850 y=57555 z=45294 vx=-2903 vy=-668 vz=263 hdg=19296
+1797518298399 NBR id=f024f9ae755c age_ms=2660 interval_ms=5279 rx=2 missed=0 rssi=-45.0 snr=9.8
+1797518298400 NBR id=f024f9ae6000 age_ms=504 interval_ms=5776 rx=3 missed=0 rssi=-46.0 snr=9.5
+1797518298400 NBR id=901506d85d30 age_ms=6202 interval_ms=5031 rx=2 missed=0 rssi=-31.0 snr=10.5
+1797518298401 SUM task=radio up=1 tx=3 skip=2 no_time=0 tx_err=0 rx=7 rej=15 hidden=0 air_ms=139 duty_pct=0.677 credit_ms=43
+1797518298401 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518298602 REJ reason=TEAM len=47 rssi=-56.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518298703 REJ reason=TEAM len=47 rssi=-59.0 snr=10.2 claims=901506dacf10 ver=1 team=69
+1797518298850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1001 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518298850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/670 tot_n=203 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518298850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=471/516 tot_n=39 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518298888 STATE x=46410 y=57177 z=45422 vx=-2849 vy=-837 vz=247 hdg=19637
+1797518298889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518298978 ATTACK event=capture from=901506d85d30 seq=8033
+1797518298980 RX from=901506d85d30 seq=8033 ts=1797518298.919 pos=25325,65874,50000 vel=2984,0,0 hdg=23719 flags=0 rssi=-31.0 snr=10.0 age_ms=61
+1797518299371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=22382 sep_min_mm=10845 acc_max=422 speed=2859 climb=230 yaw=695
+1797518299380 SUM task=radio up=1 tx=3 skip=2 no_time=0 tx_err=0 rx=8 rej=17 hidden=0 air_ms=139 duty_pct=0.646 credit_ms=52
+1797518299381 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518299388 STATE x=45023 y=56722 z=45542 vx=-2689 vy=-969 vz=230 hdg=19982
+1797518299850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1051 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518299850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/669 tot_n=213 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518299888 STATE x=43716 y=56204 z=45654 vx=-2528 vy=-1090 vz=215 hdg=20333
+1797518299889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518300371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=20746 sep_min_mm=11034 acc_max=409 speed=2654 climb=200 yaw=731
+1797518300383 SUM task=radio up=1 tx=3 skip=2 no_time=0 tx_err=0 rx=8 rej=17 hidden=0 air_ms=139 duty_pct=0.618 credit_ms=61
+1797518300384 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518300388 STATE x=42491 y=55627 z=45758 vx=-2366 vy=-1202 vz=200 hdg=20693
+1797518300850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1101 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518300850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=203/663 tot_n=223 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518300850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500000 exec_us=493/624 tot_n=42 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518300888 STATE x=41347 y=54998 z=45855 vx=-2203 vy=-1305 vz=186 hdg=21063
+1797518300889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518300964 REJ reason=TEAM len=47 rssi=-44.0 snr=1.0 claims=901506d85d74 ver=1 team=69
+1797518301201 ATTACK event=capture from=f024f9ae755c seq=2317
+1797518301205 RX from=f024f9ae755c seq=2317 ts=1797518301.140 pos=70760,68889,50055 vel=-421,-4784,-82 hdg=23538 flags=0 rssi=-50.0 snr=10.5 age_ms=64
+1797518301371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=19235 sep_min_mm=11564 acc_max=2017 speed=2723 climb=172 yaw=577
+1797518301388 STATE x=40265 y=54306 z=45944 vx=-2253 vy=-1530 vz=172 hdg=21419
+1797518301405 SUM task=radio up=1 tx=3 skip=2 no_time=0 tx_err=0 rx=9 rej=18 hidden=0 air_ms=139 duty_pct=0.591 credit_ms=70
+1797518301406 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518301850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1151 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518301850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=209/680 tot_n=233 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518301850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=500000..500004 exec_us=417/501 tot_n=45 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518301888 STATE x=39176 y=53523 z=46027 vx=-2094 vy=-1592 vz=158 hdg=21724
+1797518301889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518302371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=17678 sep_min_mm=12405 acc_max=354 speed=2544 climb=143 yaw=699
+1797518302388 STATE x=38168 y=52708 z=46103 vx=-1932 vy=-1656 vz=143 hdg=22060
+1797518302406 SUM task=radio up=1 tx=3 skip=2 no_time=0 tx_err=0 rx=9 rej=18 hidden=0 air_ms=139 duty_pct=0.567 credit_ms=79
+1797518302407 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518302504 ATTACK event=tx seq=2317 ok=1 toa_us=47000 air_us=46510 credit_ms=33
+1797518302850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1201 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518302850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=212/677 tot_n=243 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518302865 SKIP need_us=47000 credit_us=36569
+1797518302888 STATE x=37243 y=51862 z=46172 vx=-1767 vy=-1717 vz=129 hdg=22418
+1797518302889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518303371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16220 sep_min_mm=13465 acc_max=356 speed=2389 climb=114 yaw=766
+1797518303388 STATE x=36400 y=50987 z=46233 vx=-1601 vy=-1773 vz=114 hdg=22793
+1797518303415 SUM task=radio up=1 tx=4 skip=3 no_time=0 tx_err=0 rx=9 rej=18 hidden=0 air_ms=186 duty_pct=0.726 credit_ms=42
+1797518303416 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518303443 REJ reason=TEAM len=47 rssi=-63.0 snr=10.2 claims=901506dacf10 ver=1 team=69
+1797518303514 REJ reason=TEAM len=47 rssi=-52.0 snr=10.5 claims=901506d5d368 ver=1 team=69
+1797518303850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1251 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518303850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=212/672 tot_n=253 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518303850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=473/541 tot_n=48 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518303888 STATE x=35642 y=50085 z=46287 vx=-1434 vy=-1823 vz=100 hdg=23181
+1797518303889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518304308 ATTACK event=capture from=f024f9ae6000 seq=27903
+1797518304310 RX from=f024f9ae6000 seq=27903 ts=1797518304.251 pos=28050,54625,42064 vel=2361,-51,-522 hdg=23837 flags=0 rssi=-44.0 snr=10.8 age_ms=59
+1797518304371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14873 sep_min_mm=9794 acc_max=727 speed=2248 climb=47 yaw=1442
+1797518304388 STATE x=34967 y=49160 z=46333 vx=-1259 vy=-1862 vz=47 hdg=23593
+1797518304411 SUM task=radio up=1 tx=4 skip=3 no_time=0 tx_err=0 rx=10 rej=20 hidden=0 air_ms=186 duty_pct=0.699 credit_ms=51
+1797518304412 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518304850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1301 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518304850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=213/669 tot_n=263 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518304850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=469/553 tot_n=50 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518304889 STATE x=34398 y=48197 z=46351 vx=-1027 vy=-1971 vz=18 hdg=24248
+1797518304890 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518305371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13722 sep_min_mm=9814 acc_max=543 speed=2187 climb=-7 yaw=1016
+1797518305388 STATE x=33938 y=47195 z=46353 vx=-823 vy=-2026 vz=-7 hdg=24788
+1797518305412 SUM task=radio up=1 tx=4 skip=3 no_time=0 tx_err=0 rx=10 rej=20 hidden=0 air_ms=186 duty_pct=0.674 credit_ms=60
+1797518305413 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518305654 REJ reason=TEAM len=47 rssi=-43.0 snr=0.5 claims=901506d85d74 ver=1 team=69
+1797518305769 ATTACK event=capture from=901506d85d30 seq=8034
+1797518305771 RX from=901506d85d30 seq=8034 ts=1797518305.710 pos=20816,46453,50014 vel=2984,0,-7 hdg=27718 flags=0 rssi=-31.0 snr=9.8 age_ms=60
+1797518305850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=1351 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518305850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/1 period_us_range=100000..100001 exec_us=213/677 tot_n=273 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518305850 SUM task=telem period_us=500000 n=2 miss=0 late_us=4/472/25/950/941 period_us_range=500000..500937 exec_us=537/611 tot_n=52 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518305888 STATE x=33576 y=46171 z=46346 vx=-634 vy=-2054 vz=-25 hdg=25286
+1797518305889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518306371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=12771 sep_min_mm=10102 acc_max=400 speed=2122 climb=-38 yaw=965
+1797518306372 SUM task=radio up=1 tx=4 skip=3 no_time=0 tx_err=0 rx=11 rej=21 hidden=0 air_ms=186 duty_pct=0.651 credit_ms=69
+1797518306372 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518306388 STATE x=33307 y=45137 z=46331 vx=-449 vy=-2074 vz=-38 hdg=25778
+1797518306850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1401 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518306850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499059..500004 exec_us=393/511 tot_n=55 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518306888 STATE x=33129 y=44098 z=46308 vx=-272 vy=-2079 vz=-52 hdg=26255
+1797518306889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518306911 ATTACK event=capture from=f024f9ae755c seq=2318
+1797518306913 RX from=f024f9ae755c seq=2318 ts=1797518306.850 pos=57280,66886,50021 vel=-1106,-4265,16 hdg=22986 flags=0 rssi=-49.0 snr=10.8 age_ms=63
+1797518307371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11924 sep_min_mm=10474 acc_max=699 speed=2050 climb=-51 yaw=1221
+1797518307388 STATE x=33052 y=43073 z=46285 vx=-40 vy=-2050 vz=-51 hdg=26888
+1797518307413 SUM task=radio up=1 tx=4 skip=3 no_time=0 tx_err=0 rx=12 rej=21 hidden=0 air_ms=186 duty_pct=0.628 credit_ms=78
+1797518307414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518307850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1451 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518307850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=99999..100000 exec_us=219/798 tot_n=284 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518307850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=457/522 tot_n=57 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518307888 STATE x=33086 y=42049 z=46259 vx=162 vy=-2042 vz=-51 hdg=27452
+1797518307889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518308183 REJ reason=TEAM len=47 rssi=-59.0 snr=10.2 claims=901506dacf10 ver=1 team=69
+1797518308251 REJ reason=TEAM len=47 rssi=-55.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518308371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11263 sep_min_mm=10896 acc_max=420 speed=2042 climb=-52 yaw=917
+1797518308388 STATE x=33213 y=41034 z=46233 vx=333 vy=-2014 vz=-52 hdg=27939
+1797518308401 NBR id=f024f9ae755c age_ms=1492 interval_ms=5420 rx=4 missed=0 rssi=-49.0 snr=10.8
+1797518308402 NBR id=f024f9ae6000 age_ms=4095 interval_ms=5934 rx=4 missed=0 rssi=-44.0 snr=10.8
+1797518308402 NBR id=901506d85d30 age_ms=2634 interval_ms=5797 rx=4 missed=0 rssi=-31.0 snr=9.8
+1797518308403 SUM task=radio up=1 tx=4 skip=3 no_time=0 tx_err=0 rx=12 rej=23 hidden=0 air_ms=186 duty_pct=0.608 credit_ms=87
+1797518308403 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518308550 ATTACK event=tx seq=2318 ok=1 toa_us=47000 air_us=46505 credit_ms=42
+1797518308850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1501 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518308850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=213/687 tot_n=294 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518308850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=496/550 tot_n=59 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518308889 STATE x=33420 y=40036 z=46207 vx=486 vy=-1975 vz=-53 hdg=28382
+1797518308889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518309371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10710 sep_min_mm=10710 acc_max=321 speed=2026 climb=-53 yaw=819
+1797518309388 STATE x=33700 y=39061 z=46181 vx=626 vy=-1927 vz=-53 hdg=28801
+1797518309402 SUM task=radio up=1 tx=5 skip=3 no_time=0 tx_err=0 rx=12 rej=23 hidden=0 air_ms=232 duty_pct=0.736 credit_ms=50
+1797518309403 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518309850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1551 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518309850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=213/683 tot_n=304 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518309888 STATE x=34048 y=38111 z=46154 vx=759 vy=-1872 vz=-54 hdg=29206
+1797518309889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518310186 ATTACK event=capture from=f024f9ae6000 seq=27904
+1797518310188 RX from=f024f9ae6000 seq=27904 ts=1797518310.131 pos=25532,43664,38347 vel=1921,-88,-368 hdg=27580 flags=0 rssi=-38.0 snr=1.0 age_ms=57
+1797518310294 REJ reason=TEAM len=47 rssi=-44.0 snr=9.8 claims=901506d85d74 ver=1 team=69
+1797518310371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10231 sep_min_mm=10231 acc_max=617 speed=1963 climb=-41 yaw=828
+1797518310388 STATE x=34457 y=37196 z=46129 vx=864 vy=-1763 vz=-41 hdg=29610
+1797518310394 SUM task=radio up=1 tx=5 skip=3 no_time=0 tx_err=0 rx=13 rej=24 hidden=0 air_ms=232 duty_pct=0.713 credit_ms=59
+1797518310395 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518310850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1601 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518310850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=213/682 tot_n=314 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518310850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/96/25/300/288 period_us_range=499712..500284 exec_us=509/617 tot_n=62 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518310888 STATE x=34922 y=36332 z=46108 vx=986 vy=-1695 vz=-41 hdg=30020
+1797518310889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518311206 PKT seq=2753 hex=010025f024f9ad69f00ac16b23f3e700cb000089b300008bd60000b40d000007ad00000000ffffffca7650294d7678
+1797518311252 TX seq=2753 len=47 ok=1 toa_us=47000 air_us=46508 gap_ms=2701 credit_ms=19
+1797518311371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9820 sep_min_mm=9820 acc_max=318 speed=1968 climb=-63 yaw=915
+1797518311388 STATE x=35447 y=35503 z=46083 vx=1115 vy=-1622 vz=-63 hdg=30449
+1797518311404 SUM task=radio up=1 tx=6 skip=3 no_time=0 tx_err=0 rx=13 rej=24 hidden=0 air_ms=279 duty_pct=0.830 credit_ms=21
+1797518311405 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518311831 ATTACK event=capture from=f024f9ae755c seq=2319
+1797518311833 RX from=f024f9ae755c seq=2319 ts=1797518311.770 pos=45068,52378,49993 vel=1979,263,-11 hdg=29799 flags=0 rssi=-49.0 snr=9.5 age_ms=63
+1797518311850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=19/45 tot_n=1651 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518311850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=208/680 tot_n=325 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518311850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=427/507 tot_n=65 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518311888 STATE x=36041 y=34713 z=46047 vx=1297 vy=-1599 vz=-83 hdg=30908
+1797518311889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518312371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9536 sep_min_mm=9536 acc_max=2011 speed=2706 climb=-103 yaw=517
+1797518312383 SUM task=radio up=1 tx=6 skip=3 no_time=0 tx_err=0 rx=14 rej=24 hidden=0 air_ms=279 duty_pct=0.807 credit_ms=30
+1797518312384 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518312388 STATE x=36853 y=33754 z=46000 vx=1789 vy=-2031 vz=-103 hdg=31137
+1797518312499 ATTACK event=capture from=901506d85d30 seq=8035
+1797518312500 RX from=901506d85d30 seq=8035 ts=1797518312.440 pos=29625,28813,50063 vel=2936,0,88 hdg=31407 flags=0 rssi=-31.0 snr=10.2 age_ms=60
+1797518312850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1701 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518312850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=206/675 tot_n=336 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518312862 REJ reason=TEAM len=47 rssi=-51.0 snr=10.5 claims=901506d5d368 ver=1 team=69
+1797518312888 STATE x=37757 y=32764 z=45977 vx=1822 vy=-1949 vz=-13 hdg=31307
+1797518312889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518312922 REJ reason=TEAM len=47 rssi=-60.0 snr=10.5 claims=901506dacf10 ver=1 team=69
+1797518313371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9574 sep_min_mm=9514 acc_max=1060 speed=2671 climb=-25 yaw=425
+1797518313372 SUM task=radio up=1 tx=6 skip=3 no_time=0 tx_err=0 rx=15 rej=26 hidden=0 air_ms=279 duty_pct=0.784 credit_ms=39
+1797518313373 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518313389 STATE x=38683 y=31803 z=45968 vx=1884 vy=-1893 vz=-25 hdg=31486
+1797518313389 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518313850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1751 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518313850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=204/665 tot_n=346 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518313850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=488/615 tot_n=68 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518313888 STATE x=39645 y=30875 z=45952 vx=1963 vy=-1819 vz=-39 hdg=31717
+1797518314371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9384 sep_min_mm=9384 acc_max=260 speed=2684 climb=-55 yaw=550
+1797518314372 SUM task=radio up=1 tx=6 skip=3 no_time=0 tx_err=0 rx=15 rej=26 hidden=0 air_ms=279 duty_pct=0.763 credit_ms=48
+1797518314373 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518314388 STATE x=40649 y=29988 z=45929 vx=2050 vy=-1732 vz=-55 hdg=31981
+1797518314570 ATTACK event=tx seq=8035 ok=1 toa_us=47000 air_us=46506 credit_ms=3
+1797518314850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=20/57 tot_n=1801 tot_miss=0 tot_late_max_us=771 tot_exec_max_us=88
+1797518314850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=205/671 tot_n=356 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518314850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/100/25/325/300 period_us_range=499700..500296 exec_us=384/579 tot_n=71 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518314888 STATE x=41697 y=29147 z=45898 vx=2140 vy=-1635 vz=-71 hdg=32262
+1797518314889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518314903 REJ reason=TEAM len=47 rssi=-46.0 snr=9.5 claims=901506d5d4a0 ver=1 team=69
+1797518314976 REJ reason=TEAM len=47 rssi=-42.0 snr=10.8 claims=901506d85d74 ver=1 team=69
+1797518315371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9203 sep_min_mm=9203 acc_max=277 speed=2705 climb=-86 yaw=582
+1797518315377 SUM task=radio up=1 tx=7 skip=3 no_time=0 tx_err=0 rx=15 rej=28 hidden=0 air_ms=325 duty_pct=0.866 credit_ms=10
+1797518315378 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518315388 STATE x=42790 y=28356 z=45859 vx=2229 vy=-1532 vz=-86 hdg=32551
+1797518315850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/772 period_us_range=19996..20004 exec_us=20/56 tot_n=1851 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518315850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=205/671 tot_n=366 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518315850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=394/492 tot_n=73 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518315888 STATE x=43927 y=27619 z=45813 vx=2314 vy=-1422 vz=-101 hdg=32842
+1797518315889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518316371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9055 sep_min_mm=9055 acc_max=278 speed=2727 climb=-116 yaw=574
+1797518316378 SUM task=radio up=1 tx=7 skip=3 no_time=0 tx_err=0 rx=15 rej=28 hidden=0 air_ms=325 duty_pct=0.844 credit_ms=19
+1797518316379 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518316388 STATE x=45104 y=26938 z=45759 vx=2392 vy=-1309 vz=-116 hdg=33131
+1797518316762 ATTACK event=capture from=f024f9ae6000 seq=27905
+1797518316764 RX from=f024f9ae6000 seq=27905 ts=1797518316.691 pos=34177,29267,36807 vel=3000,14,-155 hdg=31730 flags=0 rssi=-45.0 snr=10.5 age_ms=73
+1797518316851 ATTACK event=capture from=f024f9ae755c seq=2320
+1797518316854 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1901 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518316854 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=205/667 tot_n=376 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518316853 RX from=f024f9ae755c seq=2320 ts=1797518316.790 pos=40795,51287,50265 vel=377,-1892,117 hdg=21804 flags=0 rssi=-49.0 snr=10.5 age_ms=62
+1797518316888 STATE x=46329 y=26308 z=45701 vx=2497 vy=-1216 vz=-98 hdg=33415
+1797518316889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518317371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=8903 sep_min_mm=8903 acc_max=2048 speed=2482 climb=-110 yaw=820
+1797518317388 STATE x=47478 y=25806 z=45651 vx=2310 vy=-909 vz=-110 hdg=33852
+1797518317403 SUM task=radio up=1 tx=7 skip=3 no_time=0 tx_err=0 rx=17 rej=28 hidden=0 air_ms=325 duty_pct=0.822 credit_ms=29
+1797518317404 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518317562 REJ reason=TEAM len=47 rssi=-52.0 snr=10.2 claims=901506d5d368 ver=1 team=69
+1797518317662 REJ reason=TEAM len=47 rssi=-65.0 snr=11.0 claims=901506dacf10 ver=1 team=69
+1797518317850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=1951 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518317850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=199/664 tot_n=387 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518317850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=437/548 tot_n=76 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518317858 ATTACK event=capture from=901506d85d30 seq=8036
+1797518317860 RX from=901506d85d30 seq=8036 ts=1797518317.799 pos=42298,19783,51196 vel=3064,0,288 hdg=33848 flags=0 rssi=-31.0 snr=10.2 age_ms=60
+1797518317888 STATE x=48652 y=25392 z=45594 vx=2354 vy=-753 vz=-49 hdg=34224
+1797518317889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518318371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10073 sep_min_mm=8844 acc_max=1606 speed=2447 climb=231 yaw=37
+1797518318388 STATE x=49813 y=25009 z=45686 vx=2321 vy=-775 vz=231 hdg=34154
+1797518318410 NBR id=f024f9ae755c age_ms=1561 interval_ms=5225 rx=6 missed=0 rssi=-49.0 snr=10.5
+1797518318413 NBR id=f024f9ae6000 age_ms=1650 interval_ms=6083 rx=6 missed=0 rssi=-45.0 snr=10.5
+1797518318413 NBR id=901506d85d30 age_ms=554 interval_ms=5862 rx=6 missed=0 rssi=-31.0 snr=10.2
+1797518318413 SUM task=radio up=1 tx=7 skip=3 no_time=0 tx_err=0 rx=18 rej=30 hidden=0 air_ms=325 duty_pct=0.802 credit_ms=38
+1797518318414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518318850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=2001 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518318850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=199/669 tot_n=398 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518318850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=423/519 tot_n=79 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518318888 STATE x=50976 y=24627 z=45801 vx=2332 vy=-748 vz=225 hdg=34222
+1797518318889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518319371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9856 sep_min_mm=9856 acc_max=184 speed=2461 climb=204 yaw=415
+1797518319388 STATE x=52149 y=24269 z=45909 vx=2364 vy=-683 vz=204 hdg=34388
+1797518319413 SUM task=radio up=1 tx=7 skip=3 no_time=0 tx_err=0 rx=18 rej=30 hidden=0 air_ms=325 duty_pct=0.782 credit_ms=47
+1797518319414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518319523 REJ reason=TEAM len=47 rssi=-46.0 snr=9.8 claims=901506d5d4a0 ver=1 team=69
+1797518319810 PKT seq=2754 hex=010025f024f9ad69f00ac26b23f3ef03270000cf9d00005dbe0000b3a8000009a700000000000000bc8712553347fc
+1797518319850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=2051 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518319850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/665 tot_n=408 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518319850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=445/512 tot_n=81 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518319856 TX seq=2754 len=47 ok=1 toa_us=47000 air_us=46510 gap_ms=5285 credit_ms=4
+1797518319888 STATE x=53341 y=23950 z=46007 vx=2402 vy=-591 vz=184 hdg=34618
+1797518319889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518319914 REJ reason=TEAM len=47 rssi=-44.0 snr=10.5 claims=901506d85d74 ver=1 team=69
+1797518320371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9647 sep_min_mm=9647 acc_max=245 speed=2488 climb=164 yaw=553
+1797518320388 STATE x=54551 y=23683 z=46095 vx=2441 vy=-482 vz=164 hdg=34883
+1797518320413 SUM task=radio up=1 tx=8 skip=3 no_time=0 tx_err=0 rx=18 rej=32 hidden=0 air_ms=372 duty_pct=0.873 credit_ms=9
+1797518320414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518320565 SKIP at=replay need_us=47000 credit_us=10819
+1797518320850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=2101 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518320850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=204/664 tot_n=418 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518320850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=485/508 tot_n=83 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518320888 STATE x=55780 y=23472 z=46173 vx=2475 vy=-363 vz=148 hdg=35165
+1797518320889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518321371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9497 sep_min_mm=9497 acc_max=256 speed=2514 climb=133 yaw=578
+1797518321388 STATE x=57024 y=23323 z=46244 vx=2503 vy=-240 vz=133 hdg=35453
+1797518321415 SUM task=radio up=1 tx=8 skip=4 no_time=0 tx_err=0 rx=18 rej=32 hidden=0 air_ms=372 duty_pct=0.853 credit_ms=19
+1797518321416 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518321850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=2151 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518321850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=203/656 tot_n=428 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518321850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=533/547 tot_n=85 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518321888 STATE x=58281 y=23235 z=46307 vx=2523 vy=-114 vz=122 hdg=35741
+1797518321889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518322082 ATTACK event=capture from=f024f9ae755c seq=2321
+1797518322084 RX from=f024f9ae755c seq=2321 ts=1797518322.020 pos=48685,33596,51856 vel=2135,-4925,462 hdg=27120 flags=0 rssi=-49.0 snr=10.8 age_ms=63
+1797518322153 REJ reason=TEAM len=47 rssi=-52.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518322371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9386 sep_min_mm=9386 acc_max=2041 speed=2250 climb=145 yaw=-255
+1797518322388 STATE x=59495 y=23201 z=46374 vx=2249 vy=-74 vz=145 hdg=35813
+1797518322403 REJ reason=TEAM len=47 rssi=-63.0 snr=10.2 claims=901506dacf10 ver=1 team=69
+1797518322404 SUM task=radio up=1 tx=8 skip=4 no_time=0 tx_err=0 rx=19 rej=34 hidden=0 air_ms=372 duty_pct=0.834 credit_ms=28
+1797518322405 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518322850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/771 period_us_range=19997..20003 exec_us=19/45 tot_n=2201 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518322850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=205/673 tot_n=438 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518322888 STATE x=60618 y=23157 z=46440 vx=2242 vy=-87 vz=116 hdg=35779
+1797518322889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518323371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9116 sep_min_mm=9116 acc_max=160 speed=2233 climb=83 yaw=367
+1797518323388 STATE x=61737 y=23125 z=46491 vx=2233 vy=-38 vz=83 hdg=35902
+1797518323404 SUM task=radio up=1 tx=8 skip=4 no_time=0 tx_err=0 rx=19 rej=34 hidden=0 air_ms=372 duty_pct=0.816 credit_ms=37
+1797518323405 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518323646 ATTACK event=capture from=f024f9ae6000 seq=27906
+1797518323648 RX from=f024f9ae6000 seq=27906 ts=1797518323.591 pos=52605,21020,37667 vel=2997,-132,317 hdg=33682 flags=0 rssi=-44.0 snr=10.2 age_ms=57
+1797518323850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=2251 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518323850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=206/675 tot_n=448 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518323850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=510/587 tot_n=88 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518323888 STATE x=62844 y=23123 z=46537 vx=2189 vy=17 vz=103 hdg=44
+1797518323889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518324188 ATTACK event=capture from=901506d85d30 seq=8037
+1797518324190 RX from=901506d85d30 seq=8037 ts=1797518324.129 pos=57631,20341,51460 vel=2027,0,84 hdg=2652 flags=0 rssi=-31.0 snr=10.0 age_ms=61
+1797518324253 REJ reason=TEAM len=47 rssi=-46.0 snr=9.5 claims=901506d5d4a0 ver=1 team=69
+1797518324371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=8121 sep_min_mm=8121 acc_max=2592 speed=1779 climb=-187 yaw=1837
+1797518324388 STATE x=63914 y=23147 z=46566 vx=1906 vy=119 vz=-110 hdg=381
+1797518324403 SUM task=radio up=1 tx=8 skip=4 no_time=0 tx_err=0 rx=21 rej=35 hidden=0 air_ms=372 duty_pct=0.798 credit_ms=46
+1797518324404 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518324634 REJ reason=TEAM len=47 rssi=-44.0 snr=10.2 claims=901506d85d74 ver=1 team=69
+1797518324850 SUM task=physics period_us=20000 n=51 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/45 tot_n=2302 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518324850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=245/672 tot_n=459 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518324850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=428/499 tot_n=91 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518324888 STATE x=64706 y=23259 z=46467 vx=1524 vy=318 vz=-216 hdg=1179
+1797518324889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518325371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=7969 sep_min_mm=7969 acc_max=2055 speed=1555 climb=-239 yaw=1045
+1797518325384 SUM task=radio up=1 tx=8 skip=4 no_time=0 tx_err=0 rx=21 rej=36 hidden=0 air_ms=372 duty_pct=0.782 credit_ms=55
+1797518325385 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518325388 STATE x=65458 y=23461 z=46354 vx=1481 vy=475 vz=-239 hdg=1777
+1797518325850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=17/32 tot_n=2352 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518325850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/3 period_us_range=100000..100003 exec_us=198/664 tot_n=470 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518325888 STATE x=66182 y=23730 z=46231 vx=1414 vy=589 vz=-254 hdg=2260
+1797518325889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518326371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=7953 sep_min_mm=7946 acc_max=277 speed=1495 climb=-263 yaw=800
+1797518326385 SUM task=radio up=1 tx=8 skip=4 no_time=0 tx_err=0 rx=21 rej=36 hidden=0 air_ms=372 duty_pct=0.766 credit_ms=64
+1797518326386 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518326388 STATE x=66870 y=24048 z=46101 vx=1334 vy=674 vz=-263 hdg=2681
+1797518326633 ATTACK event=tx seq=8037 ok=1 toa_us=47000 air_us=46504 credit_ms=19
+1797518326850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/39 tot_n=2402 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518326850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=99997..100000 exec_us=195/666 tot_n=481 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518326850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500000 exec_us=479/613 tot_n=94 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518326888 STATE x=67516 y=24404 z=45969 vx=1245 vy=740 vz=-266 hdg=3073
+1797518326889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518327024 REJ reason=TEAM len=47 rssi=-51.0 snr=10.2 claims=901506d5d368 ver=1 team=69
+1797518327132 ATTACK event=capture from=f024f9ae755c seq=2322
+1797518327133 RX from=f024f9ae755c seq=2322 ts=1797518327.070 pos=64838,27998,53012 vel=2044,102,62 hdg=34438 flags=0 rssi=-43.0 snr=9.2 age_ms=63
+1797518327371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=8099 sep_min_mm=7958 acc_max=2512 speed=2028 climb=-715 yaw=-588
+1797518327384 SUM task=radio up=1 tx=9 skip=4 no_time=0 tx_err=0 rx=22 rej=37 hidden=0 air_ms=418 duty_pct=0.844 credit_ms=26
+1797518327385 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518327388 STATE x=68176 y=24814 z=45791 vx=1617 vy=982 vz=-613 hdg=3118
+1797518327850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/39 tot_n=2452 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518327850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=201/662 tot_n=491 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518327850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=500000..500004 exec_us=365/499 tot_n=97 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518327888 STATE x=69102 y=25352 z=45453 vx=1840 vy=1049 vz=-616 hdg=2969
+1797518327889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518328353 SKIP need_us=47000 credit_us=35209
+1797518328371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9043 sep_min_mm=8182 acc_max=1855 speed=1999 climb=-499 yaw=445
+1797518328388 STATE x=69996 y=25870 z=45170 vx=1717 vy=1024 vz=-499 hdg=3082
+1797518328403 NBR id=f024f9ae755c age_ms=1273 interval_ms=5182 rx=8 missed=0 rssi=-43.0 snr=9.2
+1797518328404 NBR id=f024f9ae6000 age_ms=4759 interval_ms=6283 rx=7 missed=0 rssi=-44.0 snr=10.2
+1797518328404 NBR id=901506d85d30 age_ms=4217 interval_ms=5978 rx=7 missed=0 rssi=-31.0 snr=10.0
+1797518328404 SUM task=radio up=1 tx=9 skip=5 no_time=0 tx_err=0 rx=22 rej=37 hidden=0 air_ms=418 duty_pct=0.827 credit_ms=36
+1797518328405 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518328851 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/40 tot_n=2502 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518328851 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=202/664 tot_n=501 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518328851 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=424/500 tot_n=99 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518328888 STATE x=70822 y=26390 z=44946 vx=1576 vy=1052 vz=-386 hdg=3371
+1797518328889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518329116 REJ reason=TEAM len=47 rssi=-38.0 snr=1.2 claims=901506d85d74 ver=1 team=69
+1797518329366 SUM task=radio up=1 tx=9 skip=5 no_time=0 tx_err=0 rx=22 rej=38 hidden=0 air_ms=418 duty_pct=0.812 credit_ms=45
+1797518329367 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518329371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9867 sep_min_mm=8506 acc_max=395 speed=1811 climb=-278 yaw=940
+1797518329388 STATE x=71575 y=26932 z=44777 vx=1430 vy=1112 vz=-278 hdg=3786
+1797518329850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=17/39 tot_n=2552 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518329850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=197/661 tot_n=512 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518329850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=453/547 tot_n=101 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518329888 STATE x=72257 y=27512 z=44655 vx=1306 vy=1207 vz=-219 hdg=4274
+1797518329889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518330321 ATTACK event=capture from=f024f9ae6000 seq=27907
+1797518330323 RX from=f024f9ae6000 seq=27907 ts=1797518330.251 pos=67038,21910,35939 vel=2590,-14,-246 hdg=1732 flags=0 rssi=-45.0 snr=10.0 age_ms=72
+1797518330371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10587 sep_min_mm=8680 acc_max=862 speed=1813 climb=-237 yaw=1327
+1797518330373 SUM task=radio up=1 tx=9 skip=5 no_time=0 tx_err=0 rx=23 rej=38 hidden=0 air_ms=418 duty_pct=0.796 credit_ms=54
+1797518330374 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518330388 STATE x=72881 y=28142 z=44555 vx=1223 vy=1338 vz=-237 hdg=4757
+1797518330448 ATTACK event=capture from=901506d85d30 seq=8038
+1797518330450 RX from=901506d85d30 seq=8038 ts=1797518330.389 pos=70870,31167,50334 vel=2994,0,-172 hdg=4265 flags=0 rssi=-31.0 snr=9.8 age_ms=60
+1797518330850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/39 tot_n=2602 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518330850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=196/672 tot_n=523 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518330850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=489/556 tot_n=103 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518330888 STATE x=73664 y=28920 z=44286 vx=1986 vy=1747 vz=-910 hdg=4121
+1797518330889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518331371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=7394 sep_min_mm=6825 acc_max=2611 speed=2659 climb=-800 yaw=-573
+1797518331388 STATE x=74708 y=29751 z=43826 vx=2136 vy=1583 vz=-800 hdg=3653
+1797518331400 SUM task=radio up=1 tx=9 skip=5 no_time=0 tx_err=0 rx=24 rej=38 hidden=0 air_ms=418 duty_pct=0.781 credit_ms=63
+1797518331401 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518331792 REJ reason=TEAM len=47 rssi=-53.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518331850 SUM task=physics period_us=20000 n=51 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/44 tot_n=2653 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518331850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500000 exec_us=471/516 tot_n=105 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518331882 REJ reason=TEAM len=47 rssi=-62.0 snr=9.8 claims=901506dacf10 ver=1 team=69
+1797518331888 STATE x=75791 y=30521 z=43450 vx=2181 vy=1512 vz=-691 hdg=3474
+1797518331889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518331962 ATTACK event=capture from=f024f9ae755c seq=2323
+1797518331963 RX from=f024f9ae755c seq=2323 ts=1797518331.900 pos=74790,26376,54201 vel=2490,-1576,847 hdg=33023 flags=0 rssi=-48.0 snr=10.2 age_ms=63
+1797518332371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=8159 sep_min_mm=7474 acc_max=2026 speed=2460 climb=-505 yaw=-86
+1797518332388 STATE x=76829 y=31223 z=43160 vx=2051 vy=1359 vz=-505 hdg=3353
+1797518332414 SUM task=radio up=1 tx=9 skip=5 no_time=0 tx_err=0 rx=25 rej=40 hidden=0 air_ms=418 duty_pct=0.766 credit_ms=72
+1797518332415 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518332663 ATTACK event=tx seq=2323 ok=1 toa_us=47000 air_us=46506 credit_ms=28
+1797518332850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=18/39 tot_n=2703 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518332850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=190/653 tot_n=534 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518332888 STATE x=77850 y=31899 z=42930 vx=2026 vy=1351 vz=-406 hdg=3369
+1797518332889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518333371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=8847 sep_min_mm=8230 acc_max=459 speed=2373 climb=-314 yaw=389
+1797518333388 STATE x=78852 y=32580 z=42747 vx=1946 vy=1357 vz=-314 hdg=3489
+1797518333415 SUM task=radio up=1 tx=10 skip=5 no_time=0 tx_err=0 rx=25 rej=40 hidden=0 air_ms=465 duty_pct=0.836 credit_ms=35
+1797518333416 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518333693 REJ reason=TEAM len=47 rssi=-46.0 snr=10.2 claims=901506d5d4a0 ver=1 team=69
+1797518333763 REJ reason=TEAM len=47 rssi=-44.0 snr=10.0 claims=901506d85d74 ver=1 team=69
+1797518333850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=17/39 tot_n=2753 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518333850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=204/671 tot_n=544 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518333850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=524/619 tot_n=108 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518333888 STATE x=79778 y=33258 z=42609 vx=1747 vy=1348 vz=-230 hdg=3765
+1797518333889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518334371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9461 sep_min_mm=8913 acc_max=453 speed=2090 climb=-155 yaw=955
+1797518334388 STATE x=80605 y=33945 z=42511 vx=1557 vy=1395 vz=-155 hdg=4185
+1797518334412 SUM task=radio up=1 tx=10 skip=5 no_time=0 tx_err=0 rx=25 rej=42 hidden=0 air_ms=465 duty_pct=0.821 credit_ms=44
+1797518334413 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518334850 SUM task=physics period_us=20000 n=51 miss=0 late_us=768/768/775/775/768 period_us_range=19999..20000 exec_us=17/39 tot_n=2804 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518334850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=206/672 tot_n=554 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518334850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=463/563 tot_n=111 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518334888 STATE x=81339 y=34664 z=42448 vx=1380 vy=1477 vz=-92 hdg=4693
+1797518334889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518335371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9967 sep_min_mm=9517 acc_max=420 speed=1992 climb=-38 yaw=1114
+1797518335388 STATE x=81987 y=35430 z=42414 vx=1215 vy=1579 vz=-38 hdg=5242
+1797518335413 SUM task=radio up=1 tx=10 skip=5 no_time=0 tx_err=0 rx=25 rej=42 hidden=0 air_ms=465 duty_pct=0.807 credit_ms=53
+1797518335414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518335771 ATTACK event=capture from=901506d85d30 seq=8039
+1797518335773 RX from=901506d85d30 seq=8039 ts=1797518335.712 pos=78723,44647,50020 vel=2981,0,-10 hdg=7799 flags=0 rssi=-32.0 snr=9.5 age_ms=60
+1797518335850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/39 tot_n=2854 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518335850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=206/673 tot_n=564 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518335888 STATE x=82551 y=36244 z=42400 vx=1084 vy=1719 vz=17 hdg=5798
+1797518335889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518336371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=12590 sep_min_mm=10012 acc_max=2528 speed=2262 climb=138 yaw=1264
+1797518336373 SUM task=radio up=1 tx=10 skip=5 no_time=0 tx_err=0 rx=26 rej=42 hidden=0 air_ms=465 duty_pct=0.794 credit_ms=62
+1797518336374 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518336388 STATE x=83079 y=37226 z=42461 vx=956 vy=2050 vz=138 hdg=6501
+1797518336483 REJ reason=TEAM len=47 rssi=-50.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518336620 ATTACK event=capture from=f024f9ae6000 seq=27908
+1797518336622 RX from=f024f9ae6000 seq=27908 ts=1797518336.551 pos=82968,31266,35544 vel=2796,-394,417 hdg=5256 flags=0 rssi=-40.0 snr=10.0 age_ms=70
+1797518336683 PKT seq=2755 hex=010025f024f9ad69f00ac36b23f40002a800014591000093dd0000a60900000912fffffffb000000d11ad0971e89f3
+1797518336729 TX seq=2755 len=47 ok=1 toa_us=47000 air_us=46509 gap_ms=4065 credit_ms=18
+1797518336850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=2904 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518336850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/1 period_us_range=99999..100001 exec_us=205/677 tot_n=574 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518336850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=500000..500004 exec_us=471/542 tot_n=114 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518336888 STATE x=83510 y=38302 z=42569 vx=792 vy=2258 vz=340 hdg=7068
+1797518336889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518336891 ATTACK event=capture from=f024f9ae755c seq=2324
+1797518336893 RX from=f024f9ae755c seq=2324 ts=1797518336.830 pos=88003,27418,54613 vel=291,3507,-765 hdg=4181 flags=0 rssi=-48.0 snr=9.8 age_ms=63
+1797518337371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13095 sep_min_mm=9466 acc_max=2607 speed=2925 climb=144 yaw=1288
+1797518337388 STATE x=83877 y=39612 z=42669 vx=623 vy=2857 vz=144 hdg=7771
+1797518337393 SUM task=radio up=1 tx=11 skip=5 no_time=0 tx_err=0 rx=28 rej=43 hidden=0 air_ms=511 duty_pct=0.858 credit_ms=24
+1797518337394 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518337850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/44 tot_n=2954 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518337850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=209/683 tot_n=584 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518337850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=398/511 tot_n=117 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518337850 HIST task=physics bin_us=25 counts=59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2895
+1797518337850 HIST task=ctrl bin_us=25 counts=584
+1797518337850 HIST task=telem bin_us=25 counts=113,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+1797518337850 SYS free_heap=179036 min_free_heap=174192 log_drops=0 stack_free=physics:3500,radio_io:4380,ctrl:4856,telem:5136,sys_evt:3008,tcpip:2052
+1797518337888 STATE x=84111 y=41062 z=42732 vx=335 vy=2926 vz=98 hdg=8347
+1797518337889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518338371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13246 sep_min_mm=9639 acc_max=635 speed=2936 climb=63 yaw=832
+1797518338388 STATE x=84215 y=42527 z=42771 vx=98 vy=2935 vz=63 hdg=8808
+1797518338394 NBR id=f024f9ae755c age_ms=1505 interval_ms=5052 rx=10 missed=0 rssi=-48.0 snr=9.8
+1797518338395 NBR id=f024f9ae6000 age_ms=1776 interval_ms=6359 rx=9 missed=0 rssi=-40.0 snr=10.0
+1797518338395 NBR id=901506d85d30 age_ms=2625 interval_ms=5866 rx=9 missed=0 rssi=-32.0 snr=9.5
+1797518338396 SUM task=radio up=1 tx=11 skip=5 no_time=0 tx_err=0 rx=28 rej=43 hidden=0 air_ms=511 duty_pct=0.844 credit_ms=33
+1797518338396 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518338554 REJ reason=TEAM len=47 rssi=-38.8 snr=-0.8 claims=901506d85d74 ver=1 team=69
+1797518338655 SKIP at=replay need_us=47000 credit_us=35644
+1797518338850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/44 tot_n=3004 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518338850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=192/659 tot_n=595 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518338850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=500000..500000 exec_us=522/541 tot_n=119 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518338888 STATE x=84210 y=43999 z=42803 vx=-103 vy=2956 vz=65 hdg=9200
+1797518338889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518339371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13338 sep_min_mm=10130 acc_max=418 speed=2973 climb=65 yaw=672
+1797518339388 STATE x=84111 y=45478 z=42835 vx=-286 vy=2959 vz=65 hdg=9552
+1797518339405 SUM task=radio up=1 tx=11 skip=6 no_time=0 tx_err=0 rx=28 rej=44 hidden=0 air_ms=511 duty_pct=0.830 credit_ms=43
+1797518339406 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518339850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/51 tot_n=3054 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518339850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=191/657 tot_n=606 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518339888 STATE x=83923 y=46955 z=42868 vx=-455 vy=2947 vz=65 hdg=9878
+1797518339889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518340371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13386 sep_min_mm=10803 acc_max=345 speed=2983 climb=65 yaw=610
+1797518340388 STATE x=83654 y=48422 z=42900 vx=-615 vy=2919 vz=65 hdg=10189
+1797518340406 SUM task=radio up=1 tx=11 skip=6 no_time=0 tx_err=0 rx=28 rej=44 hidden=0 air_ms=511 duty_pct=0.817 credit_ms=52
+1797518340407 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518340850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/44 tot_n=3104 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518340850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=196/663 tot_n=616 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518340850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=505/585 tot_n=122 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518340888 STATE x=83307 y=49872 z=42933 vx=-767 vy=2883 vz=64 hdg=10490
+1797518340889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518341122 REJ reason=TEAM len=47 rssi=-53.0 snr=10.2 claims=901506d5d368 ver=1 team=69
+1797518341363 REJ reason=TEAM len=47 rssi=-56.0 snr=10.5 claims=901506dacf10 ver=1 team=69
+1797518341371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13412 sep_min_mm=11651 acc_max=315 speed=2984 climb=64 yaw=585
+1797518341388 STATE x=82884 y=51303 z=42965 vx=-915 vy=2841 vz=64 hdg=10785
+1797518341413 SUM task=radio up=1 tx=11 skip=6 no_time=0 tx_err=0 rx=28 rej=46 hidden=0 air_ms=511 duty_pct=0.804 credit_ms=61
+1797518341414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518341850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/44 tot_n=3154 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518341850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=197/665 tot_n=626 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518341850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=500000..500004 exec_us=389/495 tot_n=125 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518341888 STATE x=82390 y=52711 z=42996 vx=-1058 vy=2791 vz=63 hdg=11076
+1797518341889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518342324 REJ reason=CRC len=47 rssi=-23.2 snr=-0.2
+1797518342371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13422 sep_min_mm=12619 acc_max=303 speed=2985 climb=61 yaw=573
+1797518342374 SUM task=radio up=1 tx=11 skip=6 no_time=0 tx_err=0 rx=28 rej=47 hidden=0 air_ms=511 duty_pct=0.792 credit_ms=70
+1797518342375 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518342388 STATE x=81824 y=54092 z=43027 vx=-1197 vy=2735 vz=61 hdg=11363
+1797518342511 ATTACK event=capture from=f024f9ae755c seq=2325
+1797518342513 RX from=f024f9ae755c seq=2325 ts=1797518342.450 pos=98166,36289,51420 vel=2775,1079,-171 hdg=2734 flags=0 rssi=-48.0 snr=10.0 age_ms=62
+1797518342850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=3204 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518342850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=197/663 tot_n=636 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518342850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=440/524 tot_n=127 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518342888 STATE x=81239 y=55388 z=43077 vx=-1123 vy=2493 vz=126 hdg=11425
+1797518342889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518343214 REJ reason=TEAM len=47 rssi=-44.0 snr=0.2 claims=901506d85d74 ver=1 team=69
+1797518343371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13566 sep_min_mm=13422 acc_max=2099 speed=2713 climb=129 yaw=249
+1797518343388 STATE x=80675 y=56628 z=43140 vx=-1140 vy=2461 vz=129 hdg=11485
+1797518343414 SUM task=radio up=1 tx=11 skip=6 no_time=0 tx_err=0 rx=29 rej=48 hidden=0 air_ms=511 duty_pct=0.780 credit_ms=79
+1797518343415 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518343850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=3254 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518343850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=205/659 tot_n=646 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518343850 SUM task=telem period_us=500000 n=2 miss=0 late_us=4/4/25/25/4 period_us_range=500000..500004 exec_us=508/632 tot_n=129 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518343888 STATE x=80090 y=57847 z=43206 vx=-1199 vy=2409 vz=133 hdg=11646
+1797518343889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518344371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13791 sep_min_mm=13588 acc_max=235 speed=2670 climb=137 yaw=497
+1797518344388 STATE x=79469 y=59035 z=43273 vx=-1282 vy=2342 vz=137 hdg=11871
+1797518344416 SUM task=radio up=1 tx=11 skip=6 no_time=0 tx_err=0 rx=29 rej=48 hidden=0 air_ms=511 duty_pct=0.768 credit_ms=88
+1797518344417 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518344714 ATTACK event=tx seq=2325 ok=1 toa_us=47000 air_us=46513 credit_ms=44
+1797518344849 SKIP need_us=47000 credit_us=45423
+1797518344850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=3304 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518344850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=212/683 tot_n=656 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518344888 STATE x=78803 y=60187 z=43342 vx=-1378 vy=2264 vz=140 hdg=12133
+1797518344889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518345371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14034 sep_min_mm=13815 acc_max=276 speed=2632 climb=144 yaw=595
+1797518345388 STATE x=78087 y=61297 z=43413 vx=-1479 vy=2176 vz=144 hdg=12421
+1797518345399 SUM task=radio up=1 tx=12 skip=7 no_time=0 tx_err=0 rx=29 rej=48 hidden=0 air_ms=558 duty_pct=0.826 credit_ms=50
+1797518345400 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518345742 REJ reason=TEAM len=47 rssi=-52.0 snr=10.2 claims=901506d5d368 ver=1 team=69
+1797518345850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=19/44 tot_n=3354 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518345850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=215/678 tot_n=666 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518345850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=454/513 tot_n=132 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518345888 STATE x=77321 y=62361 z=43486 vx=-1582 vy=2081 vz=147 hdg=12724
+1797518345889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518346371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14281 sep_min_mm=14059 acc_max=291 speed=2596 climb=150 yaw=637
+1797518346388 STATE x=76503 y=63375 z=43560 vx=-1682 vy=1977 vz=150 hdg=13038
+1797518346392 SUM task=radio up=1 tx=12 skip=7 no_time=0 tx_err=0 rx=29 rej=49 hidden=0 air_ms=558 duty_pct=0.814 credit_ms=60
+1797518346393 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518346850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/44 tot_n=3404 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518346850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=219/689 tot_n=676 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518346850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=469/557 tot_n=134 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518346888 STATE x=75637 y=64336 z=43636 vx=-1779 vy=1868 vz=153 hdg=13360
+1797518346889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518347371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14528 sep_min_mm=14306 acc_max=297 speed=2563 climb=156 yaw=660
+1797518347388 STATE x=74723 y=65240 z=43713 vx=-1871 vy=1752 vz=156 hdg=13688
+1797518347393 SUM task=radio up=1 tx=12 skip=7 no_time=0 tx_err=0 rx=29 rej=49 hidden=0 air_ms=558 duty_pct=0.802 credit_ms=69
+1797518347394 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518347411 ATTACK event=capture from=f024f9ae755c seq=2326
+1797518347413 RX from=f024f9ae755c seq=2326 ts=1797518347.350 pos=100000,36779,51257 vel=0,-13,59 hdg=1441 flags=0 rssi=-48.0 snr=10.0 age_ms=62
+1797518347793 REJ reason=TEAM len=47 rssi=-46.0 snr=10.2 claims=901506d5d4a0 ver=1 team=69
+1797518347850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=3454 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518347850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=213/689 tot_n=687 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518347850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=813/1242 tot_n=136 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518347856 REJ reason=TEAM len=47 rssi=-44.0 snr=10.8 claims=901506d85d74 ver=1 team=69
+1797518347888 STATE x=73731 y=66081 z=43802 vx=-2082 vy=1594 vz=183 hdg=14256
+1797518347889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518348148 ATTACK event=capture from=901506d85d30 seq=8041
+1797518348150 RX from=901506d85d30 seq=8041 ts=1797518348.089 pos=63950,75812,50000 vel=2984,0,0 hdg=15156 flags=0 rssi=-25.0 snr=9.2 age_ms=61
+1797518348371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14533 sep_min_mm=14511 acc_max=739 speed=2679 climb=188 yaw=203
+1797518348388 STATE x=72648 y=66844 z=43894 vx=-2216 vy=1505 vz=188 hdg=14582
+1797518348400 NBR id=f024f9ae755c age_ms=991 interval_ms=5119 rx=12 missed=0 rssi=-48.0 snr=10.0
+1797518348401 NBR id=f024f9ae6000 age_ms=11782 interval_ms=6359 rx=9 missed=0 rssi=-40.0 snr=10.0
+1797518348401 NBR id=901506d85d30 age_ms=254 interval_ms=5946 rx=10 missed=1 rssi=-25.0 snr=9.2
+1797518348402 SUM task=radio up=1 tx=12 skip=7 no_time=0 tx_err=0 rx=31 rej=51 hidden=0 air_ms=558 duty_pct=0.790 credit_ms=78
+1797518348402 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518348850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=3504 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518348850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=212/683 tot_n=698 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518348850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=464/521 tot_n=139 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518348888 STATE x=71532 y=67583 z=43988 vx=-2248 vy=1448 vz=188 hdg=14721
+1797518348889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518349371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14623 sep_min_mm=14544 acc_max=210 speed=2669 climb=187 yaw=449
+1797518349388 STATE x=70397 y=68287 z=44082 vx=-2293 vy=1366 vz=187 hdg=14921
+1797518349402 SUM task=radio up=1 tx=12 skip=7 no_time=0 tx_err=0 rx=31 rej=51 hidden=0 air_ms=558 duty_pct=0.779 credit_ms=87
+1797518349403 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518349850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=3554 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518349850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=213/679 tot_n=708 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518349888 STATE x=69237 y=68945 z=44175 vx=-2344 vy=1268 vz=186 hdg=15159
+1797518349889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518350371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14680 sep_min_mm=14630 acc_max=250 speed=2661 climb=185 yaw=538
+1797518350388 STATE x=68051 y=69551 z=44268 vx=-2395 vy=1158 vz=185 hdg=15420
+1797518350403 SUM task=radio up=1 tx=12 skip=7 no_time=0 tx_err=0 rx=31 rej=51 hidden=0 air_ms=558 duty_pct=0.769 credit_ms=96
+1797518350404 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518350452 REJ reason=TEAM len=47 rssi=-52.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518350750 ATTACK event=tx seq=8041 ok=1 toa_us=47000 air_us=46501 credit_ms=53
+1797518350850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/772 period_us_range=19996..20004 exec_us=19/45 tot_n=3604 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518350850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=255/685 tot_n=719 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518350850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=486/572 tot_n=142 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518350888 STATE x=66841 y=70100 z=44360 vx=-2444 vy=1041 vz=184 hdg=15694
+1797518350889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518351371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14710 sep_min_mm=14684 acc_max=265 speed=2652 climb=183 yaw=573
+1797518351388 STATE x=65607 y=70588 z=44452 vx=-2488 vy=917 vz=183 hdg=15977
+1797518351402 SUM task=radio up=1 tx=13 skip=7 no_time=0 tx_err=0 rx=31 rej=52 hidden=0 air_ms=604 duty_pct=0.821 credit_ms=59
+1797518351403 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518351850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/37 tot_n=3654 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518351850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=212/683 tot_n=729 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518351850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=468/549 tot_n=145 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518351888 STATE x=64352 y=71014 z=44543 vx=-2527 vy=790 vz=181 hdg=16265
+1797518351889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518352371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14715 sep_min_mm=14711 acc_max=271 speed=2643 climb=179 yaw=587
+1797518352388 STATE x=63079 y=71375 z=44633 vx=-2560 vy=659 vz=179 hdg=16557
+1797518352403 SUM task=radio up=1 tx=13 skip=7 no_time=0 tx_err=0 rx=31 rej=52 hidden=0 air_ms=604 duty_pct=0.810 credit_ms=68
+1797518352404 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518352423 REJ reason=TEAM len=47 rssi=-46.0 snr=10.5 claims=901506d5d4a0 ver=1 team=69
+1797518352763 ATTACK event=capture from=f024f9ae755c seq=2327
+1797518352765 RX from=f024f9ae755c seq=2327 ts=1797518352.702 pos=95849,36889,51806 vel=-3076,-1560,-40 hdg=16731 flags=0 rssi=-49.0 snr=10.0 age_ms=63
+1797518352815 REJ reason=TEAM len=47 rssi=-43.0 snr=10.2 claims=901506d85d74 ver=1 team=69
+1797518352850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/37 tot_n=3704 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518352850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=209/678 tot_n=740 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518352888 STATE x=61815 y=71666 z=44721 vx=-2310 vy=485 vz=169 hdg=16816
+1797518352889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518353164 ATTACK event=capture from=f024f9ae6000 seq=27911
+1797518353165 RX from=f024f9ae6000 seq=27911 ts=1797518353.091 pos=92006,79348,37578 vel=2997,-124,261 hdg=8299 flags=0 rssi=-45.0 snr=10.0 age_ms=74
+1797518353366 SUM task=radio up=1 tx=13 skip=7 no_time=0 tx_err=0 rx=33 rej=54 hidden=0 air_ms=604 duty_pct=0.800 credit_ms=77
+1797518353367 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518353371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14873 sep_min_mm=14710 acc_max=2025 speed=2072 climb=139 yaw=105
+1797518353388 STATE x=60715 y=71882 z=44800 vx=-2036 vy=388 vz=139 hdg=16922
+1797518353769 PKT seq=2756 hex=010025f024f9ad69f00ac46b23f41102fe0000ea26000119590000af3500000812000000010000008e42604acf2308
+1797518353815 TX seq=2756 len=47 ok=1 toa_us=47000 air_us=46516 gap_ms=3064 credit_ms=34
+1797518353850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=3754 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518353850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=200/662 tot_n=751 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518353850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=500000..500004 exec_us=469/543 tot_n=148 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518353888 STATE x=59698 y=72067 z=44870 vx=-2031 vy=348 vz=144 hdg=17028
+1797518353889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518354367 SUM task=radio up=1 tx=14 skip=7 no_time=0 tx_err=0 rx=33 rej=54 hidden=0 air_ms=651 duty_pct=0.850 credit_ms=39
+1797518354368 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518354371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=15288 sep_min_mm=14917 acc_max=166 speed=2052 climb=147 yaw=461
+1797518354388 STATE x=58682 y=72224 z=44943 vx=-2033 vy=277 vz=147 hdg=17223
+1797518354669 ATTACK event=capture from=901506d85d30 seq=8042
+1797518354670 RX from=901506d85d30 seq=8042 ts=1797518354.609 pos=45102,78929,50000 vel=2984,0,0 hdg=18955 flags=0 rssi=-31.0 snr=10.2 age_ms=61
+1797518354850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=3804 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518354850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=200/661 tot_n=761 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518354850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500000 exec_us=392/508 tot_n=151 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518354888 STATE x=57662 y=72341 z=45017 vx=-2050 vy=193 vz=151 hdg=17461
+1797518354889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518355052 REJ reason=TEAM len=47 rssi=-52.0 snr=9.8 claims=901506d5d368 ver=1 team=69
+1797518355371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=15722 sep_min_mm=15328 acc_max=194 speed=2054 climb=154 yaw=531
+1797518355388 STATE x=56637 y=72415 z=45093 vx=-2051 vy=105 vz=154 hdg=17706
+1797518355402 SUM task=radio up=1 tx=14 skip=7 no_time=0 tx_err=0 rx=34 rej=55 hidden=0 air_ms=651 duty_pct=0.839 credit_ms=48
+1797518355403 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518355850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=3854 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518355850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=203/746 tot_n=772 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518355850 SUM task=telem period_us=500000 n=2 miss=0 late_us=4/4/25/25/4 period_us_range=500000..500004 exec_us=513/579 tot_n=153 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518355888 STATE x=55611 y=72442 z=45171 vx=-2049 vy=6 vz=156 hdg=17984
+1797518355889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518356371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16084 sep_min_mm=15759 acc_max=218 speed=2046 climb=157 yaw=611
+1797518356388 STATE x=54588 y=72418 z=45249 vx=-2044 vy=-101 vz=157 hdg=18282
+1797518356403 SUM task=radio up=1 tx=14 skip=7 no_time=0 tx_err=0 rx=34 rej=55 hidden=0 air_ms=651 duty_pct=0.828 credit_ms=57
+1797518356404 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518356752 ATTACK event=tx seq=8042 ok=1 toa_us=47000 air_us=46513 credit_ms=14
+1797518356850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=3904 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518356850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=201/675 tot_n=782 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518356888 STATE x=53569 y=72339 z=45328 vx=-2033 vy=-211 vz=159 hdg=18592
+1797518356889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518357143 REJ reason=TEAM len=47 rssi=-45.0 snr=10.5 claims=901506d5d4a0 ver=1 team=69
+1797518357371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16427 sep_min_mm=16119 acc_max=228 speed=2042 climb=160 yaw=641
+1797518357388 STATE x=52556 y=72204 z=45407 vx=-2016 vy=-323 vz=160 hdg=18909
+1797518357393 SUM task=radio up=1 tx=15 skip=7 no_time=0 tx_err=0 rx=34 rej=56 hidden=0 air_ms=697 duty_pct=0.876 credit_ms=19
+1797518357394 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518357534 REJ reason=TEAM len=47 rssi=-43.0 snr=10.5 claims=901506d85d74 ver=1 team=69
+1797518357850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=3954 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518357850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=201/667 tot_n=792 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518357850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=475/541 tot_n=156 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518357888 STATE x=51554 y=72014 z=45487 vx=-1994 vy=-435 vz=160 hdg=19232
+1797518357889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518358182 ATTACK event=capture from=f024f9ae755c seq=2328
+1797518358184 RX from=f024f9ae755c seq=2328 ts=1797518358.120 pos=88501,53700,50493 vel=-8756,1182,-306 hdg=14769 flags=0 rssi=-50.0 snr=10.2 age_ms=63
+1797518358371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16764 sep_min_mm=16460 acc_max=1626 speed=1946 climb=131 yaw=2362
+1797518358385 NBR id=f024f9ae755c age_ms=205 interval_ms=5237 rx=14 missed=0 rssi=-50.0 snr=10.2
+1797518358385 NBR id=f024f9ae6000 age_ms=5223 interval_ms=6147 rx=10 missed=2 rssi=-45.0 snr=10.0
+1797518358385 NBR id=901506d85d30 age_ms=3718 interval_ms=6089 rx=11 missed=1 rssi=-31.0 snr=10.2
+1797518358386 SUM task=radio up=1 tx=15 skip=7 no_time=0 tx_err=0 rx=35 rej=57 hidden=0 air_ms=697 duty_pct=0.866 credit_ms=29
+1797518358386 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518358388 STATE x=50579 y=71766 z=45564 vx=-1853 vy=-595 vz=131 hdg=19780
+1797518358850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4004 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518358850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=208/685 tot_n=802 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518358850 SUM task=telem period_us=500000 n=3 miss=0 late_us=4/4/25/25/4 period_us_range=500000..500004 exec_us=408/516 tot_n=159 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518358888 STATE x=49654 y=71365 z=45630 vx=-1855 vy=-983 vz=132 hdg=20793
+1797518358889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518359371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=17208 sep_min_mm=16809 acc_max=844 speed=2204 climb=133 yaw=1226
+1797518359386 SUM task=radio up=1 tx=15 skip=7 no_time=0 tx_err=0 rx=35 rej=57 hidden=0 air_ms=697 duty_pct=0.855 credit_ms=38
+1797518359387 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518359388 STATE x=48743 y=70797 z=45696 vx=-1801 vy=-1270 vz=133 hdg=21520
+1797518359842 REJ reason=TEAM len=47 rssi=-51.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518359851 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=4054 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518359851 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=222/787 tot_n=812 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518359888 STATE x=47862 y=70104 z=45763 vx=-1735 vy=-1491 vz=134 hdg=22068
+1797518359889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518359924 ATTACK event=capture from=f024f9ae6000 seq=27912
+1797518359926 RX from=f024f9ae6000 seq=27912 ts=1797518359.851 pos=83850,88958,42486 vel=2999,83,1000 hdg=19571 flags=0 rssi=-46.0 snr=9.8 age_ms=74
+1797518360371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=17553 sep_min_mm=17252 acc_max=2214 speed=2872 climb=218 yaw=801
+1797518360376 SUM task=radio up=1 tx=15 skip=7 no_time=0 tx_err=0 rx=36 rej=58 hidden=0 air_ms=697 duty_pct=0.845 credit_ms=47
+1797518360377 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518360388 STATE x=46901 y=69201 z=45864 vx=-2022 vy=-2039 vz=218 hdg=22524
+1797518360850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=19/45 tot_n=4104 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518360850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=199/663 tot_n=823 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518360850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=498/648 tot_n=162 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518360888 STATE x=45916 y=68137 z=45972 vx=-1930 vy=-2212 vz=215 hdg=22889
+1797518360889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518361008 ATTACK event=capture from=901506d85d30 seq=8043
+1797518361012 RX from=901506d85d30 seq=8043 ts=1797518360.949 pos=28696,70174,50000 vel=2984,0,0 hdg=22650 flags=0 rssi=-30.0 snr=10.2 age_ms=62
+1797518361371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=17651 sep_min_mm=17565 acc_max=409 speed=2986 climb=212 yaw=560
+1797518361388 STATE x=44974 y=66994 z=46079 vx=-1841 vy=-2351 vz=212 hdg=23194
+1797518361414 SUM task=radio up=1 tx=15 skip=7 no_time=0 tx_err=0 rx=37 rej=58 hidden=0 air_ms=697 duty_pct=0.834 credit_ms=56
+1797518361415 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518361850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4154 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518361850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/668 tot_n=833 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518361850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=412/474 tot_n=165 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518361888 STATE x=44083 y=65796 z=46185 vx=-1732 vy=-2436 vz=210 hdg=23459
+1797518361889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518362022 REJ reason=CRC len=47 rssi=-38.2 snr=-2.2
+1797518362371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=17734 sep_min_mm=17660 acc_max=285 speed=2990 climb=207 yaw=457
+1797518362372 SUM task=radio up=1 tx=15 skip=7 no_time=0 tx_err=0 rx=37 rej=59 hidden=0 air_ms=697 duty_pct=0.825 credit_ms=65
+1797518362373 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518362380 PKT seq=2757 hex=010025f024f9ad69f00ac56b23f41a01790000a8ec0000fc2f0000b4d100000baf00000001000000cf5c9294022b77
+1797518362388 STATE x=43244 y=64559 z=46289 vx=-1629 vy=-2508 vz=207 hdg=23698
+1797518362426 TX seq=2757 len=47 ok=1 toa_us=47000 air_us=46520 gap_ms=5673 credit_ms=19
+1797518362729 SKIP at=replay need_us=47000 credit_us=21322
+1797518362850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=19/45 tot_n=4204 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518362850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=204/671 tot_n=843 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518362888 STATE x=42455 y=63289 z=46392 vx=-1532 vy=-2570 vz=204 hdg=23921
+1797518362889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518363213 ATTACK event=capture from=f024f9ae755c seq=2329
+1797518363215 RX from=f024f9ae755c seq=2329 ts=1797518363.150 pos=67713,69892,49670 vel=-3191,3817,-23 hdg=10311 flags=0 rssi=-51.0 snr=10.0 age_ms=64
+1797518363371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=17770 sep_min_mm=17741 acc_max=1135 speed=2930 climb=232 yaw=-1244
+1797518363388 STATE x=41712 y=62002 z=46497 vx=-1502 vy=-2515 vz=232 hdg=23915
+1797518363415 SUM task=radio up=1 tx=16 skip=8 no_time=0 tx_err=0 rx=38 rej=59 hidden=0 air_ms=744 duty_pct=0.869 credit_ms=28
+1797518363416 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518363850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/771 period_us_range=19997..20003 exec_us=20/54 tot_n=4254 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518363850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=453/561 tot_n=168 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518363888 STATE x=40894 y=60770 z=46612 vx=-1734 vy=-2428 vz=227 hdg=23446
+1797518363889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518364371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=17344 sep_min_mm=17344 acc_max=584 speed=2998 climb=220 yaw=-207
+1797518364389 STATE x=39998 y=59572 z=46724 vx=-1830 vy=-2375 vz=220 hdg=23238
+1797518364390 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518364415 SUM task=radio up=1 tx=16 skip=8 no_time=0 tx_err=0 rx=38 rej=59 hidden=0 air_ms=744 duty_pct=0.859 credit_ms=37
+1797518364416 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518364562 REJ reason=TEAM len=47 rssi=-52.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518364850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4304 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518364850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/3 period_us_range=100000..100003 exec_us=198/671 tot_n=854 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518364850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=516/640 tot_n=170 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518364888 STATE x=39076 y=58389 z=46833 vx=-1849 vy=-2362 vz=212 hdg=23195
+1797518365371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16499 sep_min_mm=16499 acc_max=109 speed=2998 climb=204 yaw=205
+1797518365388 STATE x=38157 y=57204 z=46937 vx=-1823 vy=-2380 vz=204 hdg=23255
+1797518365414 SUM task=radio up=1 tx=16 skip=8 no_time=0 tx_err=0 rx=38 rej=60 hidden=0 air_ms=744 duty_pct=0.849 credit_ms=46
+1797518365414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518365449 ATTACK event=capture from=f024f9ae6000 seq=27913
+1797518365451 RX from=f024f9ae6000 seq=27913 ts=1797518365.391 pos=69385,81069,46583 vel=3000,12,495 hdg=21195 flags=0 rssi=-44.0 snr=10.2 age_ms=60
+1797518365850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4354 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518365850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=99997..100000 exec_us=198/671 tot_n=865 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518365850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/314/25/950/938 period_us_range=499066..500938 exec_us=440/623 tot_n=173 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518365888 STATE x=37265 y=56003 z=47014 vx=-1743 vy=-2432 vz=140 hdg=23436
+1797518365889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518366371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=15488 sep_min_mm=15488 acc_max=605 speed=2939 climb=131 yaw=458
+1797518366388 STATE x=36421 y=54777 z=47082 vx=-1621 vy=-2452 vz=131 hdg=23654
+1797518366401 SUM task=radio up=1 tx=16 skip=8 no_time=0 tx_err=0 rx=39 rej=60 hidden=0 air_ms=744 duty_pct=0.840 credit_ms=55
+1797518366402 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518366794 REJ reason=TEAM len=47 rssi=-45.0 snr=1.2 claims=901506d85d74 ver=1 team=69
+1797518366850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4404 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518366850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=209/674 tot_n=875 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518366888 STATE x=35646 y=53548 z=47145 vx=-1481 vy=-2455 vz=122 hdg=23890
+1797518366889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518367018 ATTACK event=capture from=901506d85d30 seq=8044
+1797518367020 RX from=901506d85d30 seq=8044 ts=1797518366.960 pos=20971,54263,50000 vel=2984,0,0 hdg=26159 flags=0 rssi=-31.0 snr=10.2 age_ms=60
+1797518367370 SUM task=radio up=1 tx=16 skip=8 no_time=0 tx_err=0 rx=40 rej=61 hidden=0 air_ms=744 duty_pct=0.831 credit_ms=64
+1797518367371 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518367371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14433 sep_min_mm=14433 acc_max=299 speed=2791 climb=113 yaw=529
+1797518367388 STATE x=34942 y=52318 z=47204 vx=-1334 vy=-2452 vz=113 hdg=24145
+1797518367850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4454 tot_miss=0 tot_late_max_us=772 tot_exec_max_us=88
+1797518367850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=207/675 tot_n=886 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518367850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=487/580 tot_n=176 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518367888 STATE x=34313 y=51092 z=47259 vx=-1183 vy=-2443 vz=104 hdg=24416
+1797518367889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518368271 ATTACK event=capture from=f024f9ae755c seq=2330
+1797518368273 RX from=f024f9ae755c seq=2330 ts=1797518368.210 pos=56585,64534,51078 vel=-1305,-1864,667 hdg=17817 flags=0 rssi=-53.0 snr=10.2 age_ms=63
+1797518368371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13400 sep_min_mm=13400 acc_max=2294 speed=2452 climb=169 yaw=2005
+1797518368375 NBR id=f024f9ae755c age_ms=106 interval_ms=5153 rx=16 missed=0 rssi=-53.0 snr=10.2
+1797518368376 NBR id=f024f9ae6000 age_ms=2928 interval_ms=6106 rx=12 missed=2 rssi=-44.0 snr=10.2
+1797518368378 NBR id=901506d85d30 age_ms=1359 interval_ms=6115 rx=13 missed=1 rssi=-31.0 snr=10.2
+1797518368378 SUM task=radio up=1 tx=16 skip=8 no_time=0 tx_err=0 rx=41 rej=61 hidden=0 air_ms=744 duty_pct=0.822 credit_ms=73
+1797518368379 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518368389 STATE x=33760 y=49873 z=47309 vx=-1006 vy=-2372 vz=123 hdg=24729
+1797518368389 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518368776 ATTACK event=tx seq=2330 ok=1 toa_us=47000 air_us=46516 credit_ms=30
+1797518368850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/773 period_us_range=19995..20005 exec_us=19/45 tot_n=4504 tot_miss=0 tot_late_max_us=773 tot_exec_max_us=88
+1797518368850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/1 period_us_range=99999..100001 exec_us=230/862 tot_n=896 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518368850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/62/25/200/184 period_us_range=499996..500184 exec_us=541/736 tot_n=179 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518368889 STATE x=33414 y=48810 z=47391 vx=-521 vy=-2120 vz=162 hdg=25619
+1797518369162 REJ reason=TEAM len=47 rssi=-46.0 snr=10.5 claims=901506d5d368 ver=1 team=69
+1797518369371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=12709 sep_min_mm=12709 acc_max=2134 speed=2214 climb=157 yaw=1227
+1797518369388 STATE x=33222 y=47728 z=47471 vx=-266 vy=-2198 vz=157 hdg=26311
+1797518369412 SUM task=radio up=1 tx=17 skip=8 no_time=0 tx_err=0 rx=41 rej=62 hidden=0 air_ms=790 duty_pct=0.863 credit_ms=36
+1797518369413 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518369850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4554 tot_miss=0 tot_late_max_us=773 tot_exec_max_us=88
+1797518369850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/1 period_us_range=99999..100001 exec_us=199/661 tot_n=907 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518369888 STATE x=33148 y=46619 z=47549 vx=-47 vy=-2233 vz=153 hdg=26879
+1797518369889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518370371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=12258 sep_min_mm=12258 acc_max=460 speed=2248 climb=150 yaw=915
+1797518370388 STATE x=33175 y=45500 z=47624 vx=144 vy=-2243 vz=150 hdg=27369
+1797518370413 SUM task=radio up=1 tx=17 skip=8 no_time=0 tx_err=0 rx=41 rej=62 hidden=0 air_ms=790 duty_pct=0.854 credit_ms=45
+1797518370414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518370831 ATTACK event=capture from=f024f9ae6000 seq=27914
+1797518370833 RX from=f024f9ae6000 seq=27914 ts=1797518370.771 pos=57118,70760,47845 vel=2999,-93,-529 hdg=22023 flags=0 rssi=-46.0 snr=10.2 age_ms=62
+1797518370850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4604 tot_miss=0 tot_late_max_us=773 tot_exec_max_us=88
+1797518370850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/662 tot_n=917 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518370850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/350/25/1050/1047 period_us_range=498957..500863 exec_us=431/538 tot_n=182 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518370870 PKT seq=2758 hex=010025f024f9ad69f00ac66b23f4220363000082060000ad890000ba50000008d100000000000000946c8eac1e66a0
+1797518370888 STATE x=33292 y=44381 z=47697 vx=311 vy=-2209 vz=73 hdg=27806
+1797518370889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518370916 TX seq=2758 len=47 ok=1 toa_us=47000 air_us=46517 gap_ms=2139 credit_ms=2
+1797518371305 REJ reason=TEAM len=47 rssi=-46.0 snr=10.2 claims=901506d5d4a0 ver=1 team=69
+1797518371371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11919 sep_min_mm=11919 acc_max=1183 speed=2223 climb=39 yaw=729
+1797518371375 REJ reason=TEAM len=47 rssi=-44.0 snr=10.5 claims=901506d85d74 ver=1 team=69
+1797518371376 SUM task=radio up=1 tx=18 skip=8 no_time=0 tx_err=0 rx=42 rej=64 hidden=0 air_ms=837 duty_pct=0.895 credit_ms=7
+1797518371376 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518371388 STATE x=33486 y=43287 z=47717 vx=457 vy=-2176 vz=39 hdg=28186
+1797518371850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=4654 tot_miss=0 tot_late_max_us=773 tot_exec_max_us=88
+1797518371850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/664 tot_n=927 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518371850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=396/479 tot_n=185 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518371888 STATE x=33750 y=42207 z=47737 vx=592 vy=-2147 vz=39 hdg=28540
+1797518371889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518372371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11624 sep_min_mm=11624 acc_max=279 speed=2231 climb=39 yaw=661
+1797518372377 SUM task=radio up=1 tx=18 skip=8 no_time=0 tx_err=0 rx=42 rej=64 hidden=0 air_ms=837 duty_pct=0.885 credit_ms=16
+1797518372378 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518372388 STATE x=34079 y=41142 z=47756 vx=718 vy=-2112 vz=39 hdg=28877
+1797518372850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/800/778 period_us_range=19990..20010 exec_us=19/46 tot_n=4704 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518372850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/4 period_us_range=99998..100004 exec_us=211/743 tot_n=937 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518372889 STATE x=34469 y=40097 z=47776 vx=838 vy=-2071 vz=39 hdg=29204
+1797518372889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518373371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11334 sep_min_mm=11334 acc_max=256 speed=2237 climb=39 yaw=635
+1797518373377 SUM task=radio up=1 tx=18 skip=8 no_time=0 tx_err=0 rx=42 rej=64 hidden=0 air_ms=837 duty_pct=0.876 credit_ms=25
+1797518373378 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518373388 STATE x=34919 y=39074 z=47795 vx=954 vy=-2024 vz=39 hdg=29525
+1797518373850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4754 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518373850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=99996..100000 exec_us=198/664 tot_n=948 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518373850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/213/25/650/640 period_us_range=499996..500640 exec_us=477/624 tot_n=188 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518373871 ATTACK event=capture from=f024f9ae755c seq=2331
+1797518373873 RX from=f024f9ae755c seq=2331 ts=1797518373.810 pos=48377,58785,50735 vel=1379,1139,-100 hdg=32385 flags=0 rssi=-48.0 snr=10.0 age_ms=62
+1797518373888 STATE x=35425 y=38075 z=47815 vx=1066 vy=-1971 vz=39 hdg=29841
+1797518373889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518373931 REJ reason=TEAM len=47 rssi=-50.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518374020 ATTACK event=capture from=901506d85d30 seq=8045
+1797518374022 RX from=901506d85d30 seq=8045 ts=1797518373.960 pos=25238,34261,50001 vel=2967,0,16 hdg=30227 flags=0 rssi=-31.0 snr=10.0 age_ms=62
+1797518374371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11045 sep_min_mm=11045 acc_max=2135 speed=2418 climb=-39 yaw=379
+1797518374372 SUM task=radio up=1 tx=18 skip=8 no_time=0 tx_err=0 rx=44 rej=65 hidden=0 air_ms=837 duty_pct=0.867 credit_ms=34
+1797518374373 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518374388 STATE x=36012 y=37036 z=47802 vx=1220 vy=-2087 vz=-39 hdg=30029
+1797518374774 SKIP at=replay need_us=47000 credit_us=37735
+1797518374779 REJ reason=TEAM len=47 rssi=-55.0 snr=7.2 claims=901506dacf10 ver=1 team=69
+1797518374850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=4804 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518374850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=204/674 tot_n=958 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518374850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499360..500004 exec_us=372/512 tot_n=191 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518374888 STATE x=36641 y=36005 z=47782 vx=1292 vy=-2038 vz=-40 hdg=30237
+1797518374889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518375371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10712 sep_min_mm=10712 acc_max=211 speed=2410 climb=-41 yaw=501
+1797518375379 SUM task=radio up=1 tx=18 skip=9 no_time=0 tx_err=0 rx=44 rej=66 hidden=0 air_ms=837 duty_pct=0.858 credit_ms=43
+1797518375380 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518375388 STATE x=37308 y=35000 z=47762 vx=1374 vy=-1980 vz=-41 hdg=30476
+1797518375850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=20/58 tot_n=4854 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518375850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/660 tot_n=968 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518375888 STATE x=38017 y=34027 z=47741 vx=1460 vy=-1914 vz=-42 hdg=30733
+1797518375889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518376371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10320 sep_min_mm=10320 acc_max=228 speed=2405 climb=-43 yaw=542
+1797518376380 SUM task=radio up=1 tx=18 skip=9 no_time=0 tx_err=0 rx=44 rej=66 hidden=0 air_ms=837 duty_pct=0.849 credit_ms=52
+1797518376381 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518376388 STATE x=38770 y=33088 z=47720 vx=1546 vy=-1842 vz=-43 hdg=31000
+1797518376808 ATTACK event=capture from=f024f9ae6000 seq=27915
+1797518376810 RX from=f024f9ae6000 seq=27915 ts=1797518376.751 pos=48891,55299,45372 vel=2992,220,-960 hdg=25599 flags=0 rssi=-44.0 snr=9.8 age_ms=59
+1797518376850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=4904 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518376850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/669 tot_n=978 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518376850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500000 exec_us=454/579 tot_n=194 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518376888 STATE x=39566 y=32186 z=47698 vx=1682 vy=-1824 vz=-61 hdg=31275
+1797518376889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518377371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9921 sep_min_mm=9921 acc_max=1836 speed=2599 climb=-91 yaw=664
+1797518377389 STATE x=40470 y=31263 z=47656 vx=1870 vy=-1806 vz=-91 hdg=31600
+1797518377389 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518377410 SUM task=radio up=1 tx=18 skip=9 no_time=0 tx_err=0 rx=45 rej=66 hidden=0 air_ms=837 duty_pct=0.840 credit_ms=62
+1797518377411 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518377850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=4954 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518377850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=204/666 tot_n=988 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518377850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=450/611 tot_n=196 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518377888 STATE x=41438 y=30384 z=47607 vx=1999 vy=-1713 vz=-106 hdg=31941
+1797518378371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9588 sep_min_mm=9588 acc_max=338 speed=2668 climb=-120 yaw=706
+1797518378388 STATE x=42470 y=29556 z=47551 vx=2129 vy=-1609 vz=-120 hdg=32292
+1797518378413 NBR id=f024f9ae755c age_ms=4542 interval_ms=5264 rx=17 missed=0 rssi=-48.0 snr=10.0
+1797518378413 NBR id=f024f9ae6000 age_ms=1605 interval_ms=5937 rx=14 missed=2 rssi=-44.0 snr=9.8
+1797518378414 NBR id=901506d85d30 age_ms=4395 interval_ms=6336 rx=14 missed=1 rssi=-31.0 snr=10.0
+1797518378414 SUM task=radio up=1 tx=18 skip=9 no_time=0 tx_err=0 rx=45 rej=66 hidden=0 air_ms=837 duty_pct=0.832 credit_ms=71
+1797518378414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518378752 REJ reason=TEAM len=47 rssi=-49.0 snr=10.5 claims=901506d5d368 ver=1 team=69
+1797518378850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/800/775 period_us_range=19994..20007 exec_us=19/45 tot_n=5004 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518378850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=205/668 tot_n=998 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518378850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/73/25/225/219 period_us_range=499781..500215 exec_us=450/594 tot_n=199 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518378888 STATE x=43566 y=28781 z=47487 vx=2253 vy=-1495 vz=-134 hdg=32643
+1797518378889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518379189 PKT seq=2759 hex=010025f024f9ad69f00ac76b23f42b00ba0000acdc00006eb80000b95600000aa600000000ffffff728052fb4702b5
+1797518379235 TX seq=2759 len=47 ok=1 toa_us=47000 air_us=46517 gap_ms=8319 credit_ms=32
+1797518379371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9332 sep_min_mm=9332 acc_max=338 speed=2740 climb=-147 yaw=673
+1797518379387 SUM task=radio up=1 tx=19 skip=9 no_time=0 tx_err=0 rx=45 rej=67 hidden=0 air_ms=883 duty_pct=0.870 credit_ms=33
+1797518379388 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518379388 STATE x=44722 y=28065 z=47417 vx=2370 vy=-1376 vz=-147 hdg=32986
+1797518379421 ATTACK event=capture from=f024f9ae755c seq=2332
+1797518379422 RX from=f024f9ae755c seq=2332 ts=1797518379.360 pos=44249,57333,50117 vel=3479,-1604,-68 hdg=28621 flags=0 rssi=-45.0 snr=10.2 age_ms=62
+1797518379518 REJ reason=TEAM len=47 rssi=-64.0 snr=9.2 claims=901506dacf10 ver=1 team=69
+1797518379850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=5054 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518379850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=205/663 tot_n=1008 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518379888 STATE x=45891 y=27387 z=47342 vx=2323 vy=-1366 vz=-161 hdg=32954
+1797518379889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518380368 SUM task=radio up=1 tx=19 skip=9 no_time=0 tx_err=0 rx=46 rej=68 hidden=0 air_ms=883 duty_pct=0.862 credit_ms=42
+1797518380369 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518380371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=8990 sep_min_mm=8990 acc_max=477 speed=2694 climb=-185 yaw=276
+1797518380388 STATE x=47054 y=26709 z=47256 vx=2337 vy=-1340 vz=-185 hdg=33017
+1797518380648 ATTACK event=capture from=901506d85d30 seq=8046
+1797518380650 RX from=901506d85d30 seq=8046 ts=1797518380.589 pos=36544,20245,50447 vel=2914,0,-230 hdg=34627 flags=0 rssi=-31.0 snr=10.0 age_ms=61
+1797518380713 REJ reason=TEAM len=47 rssi=-45.0 snr=9.8 claims=901506d5d4a0 ver=1 team=69
+1797518380773 REJ reason=TEAM len=47 rssi=-43.0 snr=10.2 claims=901506d85d74 ver=1 team=69
+1797518380824 SKIP at=replay need_us=47000 credit_us=46193
+1797518380850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=19/45 tot_n=5104 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518380850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=213/668 tot_n=1018 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518380850 SUM task=telem period_us=500000 n=3 miss=0 late_us=4/20/25/75/53 period_us_range=499951..500049 exec_us=459/568 tot_n=202 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518380888 STATE x=48182 y=26079 z=47147 vx=2069 vy=-1134 vz=-263 hdg=33128
+1797518380889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518381371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=12445 sep_min_mm=8903 acc_max=2096 speed=2333 climb=-274 yaw=445
+1797518381373 SUM task=radio up=1 tx=19 skip=10 no_time=0 tx_err=0 rx=47 rej=70 hidden=0 air_ms=883 duty_pct=0.853 credit_ms=51
+1797518381374 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518381388 STATE x=49218 y=25528 z=47013 vx=2076 vy=-1065 vz=-274 hdg=33284
+1797518381850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=5154 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518381850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=253/672 tot_n=1029 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518381850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=455/577 tot_n=204 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518381888 STATE x=50263 y=25021 z=46873 vx=2100 vy=-960 vz=-287 hdg=33544
+1797518381889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518382371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11477 sep_min_mm=11477 acc_max=267 speed=2263 climb=-287 yaw=634
+1797518382374 SUM task=radio up=1 tx=19 skip=10 no_time=0 tx_err=0 rx=47 rej=70 hidden=0 air_ms=883 duty_pct=0.845 credit_ms=60
+1797518382375 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518382388 STATE x=51317 y=24574 z=46729 vx=2106 vy=-829 vz=-287 hdg=33852
+1797518382850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/37 tot_n=5204 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518382850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=207/665 tot_n=1040 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518382850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/8 period_us_range=499992..500004 exec_us=398/468 tot_n=207 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518382888 STATE x=52372 y=24194 z=46585 vx=2106 vy=-694 vz=-288 hdg=34176
+1797518382889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518383342 REJ reason=TEAM len=47 rssi=-48.0 snr=10.8 claims=901506d5d368 ver=1 team=69
+1797518383371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10490 sep_min_mm=10490 acc_max=279 speed=2172 climb=-289 yaw=698
+1797518383388 STATE x=53425 y=23882 z=46441 vx=2100 vy=-556 vz=-289 hdg=34516
+1797518383392 SUM task=radio up=1 tx=19 skip=10 no_time=0 tx_err=0 rx=47 rej=71 hidden=0 air_ms=883 duty_pct=0.837 credit_ms=70
+1797518383393 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518383500 ATTACK event=capture from=f024f9ae6000 seq=27916
+1797518383502 RX from=f024f9ae6000 seq=27916 ts=1797518383.431 pos=54380,37360,45195 vel=2984,311,-116 hdg=32232 flags=0 rssi=-44.0 snr=10.2 age_ms=70
+1797518383850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=5254 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518383850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=212/676 tot_n=1050 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518383850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=406/484 tot_n=209 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518383888 STATE x=54501 y=23640 z=46330 vx=2185 vy=-401 vz=-183 hdg=34961
+1797518383889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518384259 REJ reason=TEAM len=47 rssi=-54.0 snr=10.0 claims=901506dacf10 ver=1 team=69
+1797518384371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9579 sep_min_mm=9579 acc_max=1346 speed=2299 climb=-227 yaw=999
+1797518384388 STATE x=55618 y=23487 z=46228 vx=2289 vy=-219 vz=-227 hdg=35454
+1797518384410 SUM task=radio up=1 tx=19 skip=10 no_time=0 tx_err=0 rx=48 rej=72 hidden=0 air_ms=883 duty_pct=0.829 credit_ms=79
+1797518384411 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518384850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/800/778 period_us_range=19990..20010 exec_us=19/45 tot_n=5304 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518384850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=213/679 tot_n=1060 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518384850 SUM task=telem period_us=500000 n=2 miss=0 late_us=4/4/25/25/4 period_us_range=500000..500000 exec_us=442/504 tot_n=211 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518384888 STATE x=56783 y=23428 z=46106 vx=2373 vy=-21 vz=-268 hdg=35949
+1797518384889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518385125 ATTACK event=capture from=f024f9ae755c seq=2333
+1797518385127 RX from=f024f9ae755c seq=2333 ts=1797518385.061 pos=44313,36495,49576 vel=5754,-2437,-224 hdg=30355 flags=0 rssi=-49.0 snr=10.0 age_ms=66
+1797518385371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=8983 sep_min_mm=8983 acc_max=2013 speed=2843 climb=-313 yaw=147
+1797518385377 SUM task=radio up=1 tx=19 skip=10 no_time=0 tx_err=0 rx=49 rej=72 hidden=0 air_ms=883 duty_pct=0.821 credit_ms=88
+1797518385378 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518385388 STATE x=58041 y=23462 z=45961 vx=2841 vy=116 vz=-313 hdg=234
+1797518385514 REJ reason=TEAM len=47 rssi=-44.5 snr=-0.5 claims=901506d85d74 ver=1 team=69
+1797518385850 SUM task=physics period_us=20000 n=51 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=5355 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518385850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=214/676 tot_n=1070 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518385888 STATE x=59461 y=23533 z=45802 vx=2840 vy=173 vz=-322 hdg=348
+1797518385889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518386308 ATTACK event=capture from=901506d85d30 seq=8047
+1797518386310 RX from=901506d85d30 seq=8047 ts=1797518386.249 pos=52456,20449,50270 vel=2653,0,41 hdg=1128 flags=0 rssi=-31.0 snr=10.0 age_ms=61
+1797518386371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9925 sep_min_mm=8900 acc_max=2531 speed=2638 climb=-176 yaw=-852
+1797518386388 STATE x=60877 y=23641 z=45641 vx=2763 vy=248 vz=-278 hdg=501
+1797518386410 SUM task=radio up=1 tx=19 skip=10 no_time=0 tx_err=0 rx=50 rej=73 hidden=0 air_ms=883 duty_pct=0.814 credit_ms=97
+1797518386411 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518386850 SUM task=physics period_us=20000 n=51 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/39 tot_n=5406 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518386850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=209/679 tot_n=1081 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518386850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=490/576 tot_n=214 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518386888 STATE x=62131 y=23713 z=45623 vx=2493 vy=90 vz=2 hdg=206
+1797518386889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518386909 ATTACK event=tx seq=8047 ok=1 toa_us=47000 air_us=46512 credit_ms=55
+1797518387371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9750 sep_min_mm=9750 acc_max=2329 speed=2517 climb=-13 yaw=24
+1797518387388 STATE x=63384 y=23747 z=45621 vx=2516 vy=59 vz=-13 hdg=135
+1797518387413 SUM task=radio up=1 tx=20 skip=10 no_time=0 tx_err=0 rx=50 rej=73 hidden=0 air_ms=930 duty_pct=0.849 credit_ms=60
+1797518387414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518387572 PKT seq=2760 hex=010025f024f9ad69f00ac86b23f43302390000f95d00005cce0000b232000009d800000000fffffff00090ac7c6762
+1797518387618 TX seq=2760 len=47 ok=1 toa_us=47000 air_us=46517 gap_ms=708 credit_ms=14
+1797518387850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=17/39 tot_n=5456 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518387850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=100000..100003 exec_us=210/682 tot_n=1091 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518387850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500000 exec_us=396/505 tot_n=217 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518387888 STATE x=64645 y=23781 z=45611 vx=2527 vy=84 vz=-26 hdg=191
+1797518387889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518388012 REJ reason=TEAM len=47 rssi=-48.0 snr=10.2 claims=901506d5d368 ver=1 team=69
+1797518388371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9613 sep_min_mm=9613 acc_max=136 speed=2532 climb=-35 yaw=306
+1797518388388 STATE x=65909 y=23837 z=45596 vx=2529 vy=141 vz=-35 hdg=318
+1797518388412 NBR id=f024f9ae755c age_ms=3289 interval_ms=5427 rx=19 missed=0 rssi=-49.0 snr=10.0
+1797518388413 NBR id=f024f9ae6000 age_ms=4914 interval_ms=6125 rx=15 missed=2 rssi=-44.0 snr=10.2
+1797518388413 NBR id=901506d85d30 age_ms=2106 interval_ms=6221 rx=16 missed=1 rssi=-31.0 snr=10.0
+1797518388414 SUM task=radio up=1 tx=21 skip=10 no_time=0 tx_err=0 rx=50 rej=74 hidden=0 air_ms=976 duty_pct=0.883 credit_ms=22
+1797518388414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518388850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/773 period_us_range=19995..20005 exec_us=17/39 tot_n=5506 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518388850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=99997..100000 exec_us=213/686 tot_n=1101 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518388850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=498/538 tot_n=219 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518388888 STATE x=67171 y=23926 z=45577 vx=2518 vy=214 vz=-40 hdg=485
+1797518388889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518388999 REJ reason=TEAM len=47 rssi=-53.0 snr=10.0 claims=901506dacf10 ver=1 team=69
+1797518389371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9587 sep_min_mm=9584 acc_max=175 speed=2515 climb=-41 yaw=392
+1797518389388 STATE x=68426 y=24054 z=45557 vx=2497 vy=294 vz=-41 hdg=672
+1797518389399 SUM task=radio up=1 tx=21 skip=10 no_time=0 tx_err=0 rx=50 rej=75 hidden=0 air_ms=976 duty_pct=0.875 credit_ms=31
+1797518389400 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518389850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/39 tot_n=5556 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518389850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=218/686 tot_n=1111 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518389888 STATE x=69667 y=24223 z=45537 vx=2465 vy=378 vz=-38 hdg=873
+1797518389889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518390001 ATTACK event=capture from=f024f9ae6000 seq=27917
+1797518390003 RX from=f024f9ae6000 seq=27917 ts=1797518389.931 pos=72333,33171,43731 vel=2991,-235,-213 hdg=938 flags=0 rssi=-46.0 snr=9.8 age_ms=72
+1797518390072 REJ reason=TEAM len=47 rssi=-45.0 snr=10.5 claims=901506d5d4a0 ver=1 team=69
+1797518390371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9644 sep_min_mm=9402 acc_max=641 speed=2424 climb=-13 yaw=-92
+1797518390372 SUM task=radio up=1 tx=21 skip=10 no_time=0 tx_err=0 rx=51 rej=76 hidden=0 air_ms=976 duty_pct=0.868 credit_ms=40
+1797518390373 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518390388 STATE x=70878 y=24416 z=45526 vx=2396 vy=368 vz=-13 hdg=873
+1797518390454 REJ reason=TEAM len=47 rssi=-44.0 snr=10.0 claims=901506d85d74 ver=1 team=69
+1797518390771 ATTACK event=capture from=f024f9ae755c seq=2334
+1797518390773 RX from=f024f9ae755c seq=2334 ts=1797518390.710 pos=63329,29460,49602 vel=2565,401,82 hdg=1242 flags=0 rssi=-46.0 snr=10.2 age_ms=63
+1797518390850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=17/39 tot_n=5606 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518390850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/1 period_us_range=99999..100001 exec_us=205/680 tot_n=1122 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518390850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=541/631 tot_n=222 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518390888 STATE x=72075 y=24600 z=45520 vx=2455 vy=399 vz=17 hdg=929
+1797518390889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518391371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9822 sep_min_mm=9473 acc_max=1209 speed=2561 climb=32 yaw=1328
+1797518391373 SUM task=radio up=1 tx=21 skip=10 no_time=0 tx_err=0 rx=52 rej=77 hidden=0 air_ms=976 duty_pct=0.860 credit_ms=49
+1797518391374 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518391388 STATE x=73304 y=24897 z=45533 vx=2447 vy=757 vz=32 hdg=1719
+1797518391850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/41 tot_n=5656 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518391850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/1 period_us_range=99999..100001 exec_us=188/651 tot_n=1133 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518391850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=367/504 tot_n=225 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518391888 STATE x=74509 y=25346 z=45552 vx=2377 vy=1014 vz=46 hdg=2312
+1797518391889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518392371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10069 sep_min_mm=9770 acc_max=567 speed=2610 climb=48 yaw=825
+1797518392374 SUM task=radio up=1 tx=21 skip=10 no_time=0 tx_err=0 rx=52 rej=77 hidden=0 air_ms=976 duty_pct=0.852 credit_ms=58
+1797518392375 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518392388 STATE x=75677 y=25907 z=45577 vx=2309 vy=1217 vz=48 hdg=2780
+1797518392704 REJ reason=TEAM len=47 rssi=-50.0 snr=10.8 claims=901506d5d368 ver=1 team=69
+1797518392851 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=17/39 tot_n=5706 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518392888 STATE x=76815 y=26559 z=45599 vx=2249 vy=1383 vz=42 hdg=3159
+1797518392889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518392954 ATTACK event=tx seq=2334 ok=1 toa_us=47000 air_us=46513 credit_ms=16
+1797518393298 ATTACK event=capture from=901506d85d30 seq=8048
+1797518393300 RX from=901506d85d30 seq=8048 ts=1797518393.239 pos=69401,25427,50838 vel=1836,0,-131 hdg=763 flags=0 rssi=-32.0 snr=10.0 age_ms=61
+1797518393371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9996 sep_min_mm=9936 acc_max=2583 speed=2445 climb=-96 yaw=-2075
+1797518393388 STATE x=77919 y=27283 z=45619 vx=2126 vy=1462 vz=-4 hdg=3423
+1797518393401 SUM task=radio up=1 tx=22 skip=10 no_time=0 tx_err=0 rx=53 rej=78 hidden=0 air_ms=1023 duty_pct=0.885 credit_ms=20
+1797518393402 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518393739 REJ reason=TEAM len=47 rssi=-57.0 snr=10.0 claims=901506dacf10 ver=1 team=69
+1797518393850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/39 tot_n=5756 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518393850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=187/656 tot_n=1144 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518393850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=500000..500004 exec_us=460/609 tot_n=228 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518393889 STATE x=78832 y=27807 z=45573 vx=1693 vy=824 vz=-95 hdg=2596
+1797518393889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518394371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10058 sep_min_mm=9936 acc_max=2129 speed=1677 climb=-104 yaw=-514
+1797518394388 SUM task=radio up=1 tx=22 skip=10 no_time=0 tx_err=0 rx=53 rej=79 hidden=0 air_ms=1023 duty_pct=0.878 credit_ms=30
+1797518394389 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518394390 STATE x=79655 y=28165 z=45525 vx=1558 vy=621 vz=-104 hdg=2174
+1797518394390 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518394765 REJ reason=TEAM len=47 rssi=-45.0 snr=10.2 claims=901506d5d4a0 ver=1 team=69
+1797518394850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/40 tot_n=5806 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518394850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=184/648 tot_n=1155 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518394850 SUM task=telem period_us=500000 n=2 miss=0 late_us=4/102/25/225/200 period_us_range=500000..500196 exec_us=481/561 tot_n=230 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518394888 STATE x=80395 y=28445 z=45466 vx=1377 vy=502 vz=-139 hdg=2002
+1797518395155 REJ reason=TEAM len=47 rssi=-44.0 snr=10.0 claims=901506d85d74 ver=1 team=69
+1797518395371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9794 sep_min_mm=9509 acc_max=457 speed=1277 climb=-198 yaw=92
+1797518395388 STATE x=81044 y=28679 z=45384 vx=1201 vy=433 vz=-198 hdg=1983
+1797518395406 SUM task=radio up=1 tx=22 skip=10 no_time=0 tx_err=0 rx=53 rej=81 hidden=0 air_ms=1023 duty_pct=0.870 credit_ms=39
+1797518395407 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518395850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=17/39 tot_n=5856 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518395850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=190/655 tot_n=1165 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518395850 SUM task=telem period_us=500000 n=3 miss=0 late_us=4/409/25/1225/1221 period_us_range=498783..501021 exec_us=388/487 tot_n=233 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518395888 STATE x=81608 y=28887 z=45270 vx=1042 vy=394 vz=-269 hdg=2070
+1797518395889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518395921 ATTACK event=capture from=f024f9ae755c seq=2335
+1797518395924 RX from=f024f9ae755c seq=2335 ts=1797518395.860 pos=73594,33377,48519 vel=1628,737,-347 hdg=5240 flags=0 rssi=-48.0 snr=10.0 age_ms=64
+1797518396079 SKIP need_us=47000 credit_us=45031
+1797518396103 ATTACK event=capture from=f024f9ae6000 seq=27918
+1797518396105 RX from=f024f9ae6000 seq=27918 ts=1797518396.031 pos=89162,35959,42948 vel=2364,-23,-114 hdg=815 flags=0 rssi=-43.0 snr=10.0 age_ms=74
+1797518396371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=9326 sep_min_mm=9307 acc_max=1030 speed=983 climb=-245 yaw=383
+1797518396388 STATE x=82108 y=29094 z=45150 vx=899 vy=397 vz=-245 hdg=2384
+1797518396405 SUM task=radio up=1 tx=22 skip=11 no_time=0 tx_err=0 rx=55 rej=81 hidden=0 air_ms=1023 duty_pct=0.863 credit_ms=48
+1797518396406 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518396850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=17/39 tot_n=5906 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518396850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=193/659 tot_n=1175 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518396850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=444/495 tot_n=235 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518396888 STATE x=82532 y=29292 z=45016 vx=791 vy=393 vz=-301 hdg=2645
+1797518396889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518397371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=8752 sep_min_mm=8752 acc_max=255 speed=808 climb=-362 yaw=922
+1797518397388 STATE x=82906 y=29494 z=44852 vx=697 vy=409 vz=-362 hdg=3042
+1797518397405 SUM task=radio up=1 tx=22 skip=11 no_time=0 tx_err=0 rx=55 rej=81 hidden=0 air_ms=1023 duty_pct=0.855 credit_ms=57
+1797518397406 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518397451 REJ reason=TEAM len=47 rssi=-51.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518397850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=17/39 tot_n=5956 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518397850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=196/657 tot_n=1186 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518397850 HIST task=physics bin_us=25 counts=59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5894,3
+1797518397850 HIST task=ctrl bin_us=25 counts=1186
+1797518397850 HIST task=telem bin_us=25 counts=223,0,1,0,0,0,0,1,2,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+1797518397850 SYS free_heap=179044 min_free_heap=173504 log_drops=0 stack_free=physics:3500,radio_io:4380,ctrl:4856,telem:5136,sys_evt:3008,tcpip:2052
+1797518397888 STATE x=83235 y=29706 z=44657 vx=616 vy=438 vz=-425 hdg=3543
+1797518397889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518398371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=8275 sep_min_mm=8275 acc_max=220 speed=723 climb=-485 yaw=1196
+1797518398388 STATE x=83525 y=29936 z=44431 vx=544 vy=475 vz=-485 hdg=4115
+1797518398402 NBR id=f024f9ae755c age_ms=2483 interval_ms=5398 rx=21 missed=0 rssi=-48.0 snr=10.0
+1797518398403 NBR id=f024f9ae6000 age_ms=2301 interval_ms=6189 rx=17 missed=2 rssi=-43.0 snr=10.0
+1797518398403 NBR id=901506d85d30 age_ms=5106 interval_ms=6413 rx=17 missed=1 rssi=-32.0 snr=10.0
+1797518398404 SUM task=radio up=1 tx=22 skip=11 no_time=0 tx_err=0 rx=55 rej=82 hidden=0 air_ms=1023 duty_pct=0.848 credit_ms=66
+1797518398404 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518398478 REJ reason=TEAM len=47 rssi=-53.0 snr=10.8 claims=901506dacf10 ver=1 team=69
+1797518398850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=17/39 tot_n=6006 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518398850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=203/670 tot_n=1196 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518398850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=459/533 tot_n=238 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518398888 STATE x=83780 y=30185 z=44177 vx=478 vy=516 vz=-537 hdg=4721
+1797518398889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518398976 ATTACK event=tx seq=27918 ok=1 toa_us=47000 air_us=46513 credit_ms=25
+1797518399218 ATTACK event=capture from=901506d85d30 seq=8049
+1797518399220 RX from=901506d85d30 seq=8049 ts=1797518399.159 pos=76655,32270,50899 vel=2158,0,52 hdg=5970 flags=0 rssi=-31.0 snr=10.5 age_ms=61
+1797518399370 SUM task=radio up=1 tx=23 skip=11 no_time=0 tx_err=0 rx=56 rej=83 hidden=0 air_ms=1069 duty_pct=0.880 credit_ms=28
+1797518399371 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518399371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10236 sep_min_mm=8061 acc_max=2548 speed=1095 climb=-260 yaw=2581
+1797518399388 STATE x=84014 y=30471 z=43916 vx=553 vy=784 vz=-362 hdg=5512
+1797518399604 REJ reason=TEAM len=47 rssi=-38.0 snr=1.2 claims=901506d85d74 ver=1 team=69
+1797518399850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/39 tot_n=6056 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518399850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/670 tot_n=1206 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518399850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=441/508 tot_n=241 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518399888 STATE x=84360 y=31113 z=43885 vx=707 vy=1598 vz=25 hdg=6614
+1797518399889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518400371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10233 sep_min_mm=10233 acc_max=2557 speed=1827 climb=25 yaw=1302
+1797518400388 STATE x=84658 y=31953 z=43898 vx=503 vy=1756 vz=25 hdg=7401
+1797518400404 SUM task=radio up=1 tx=23 skip=11 no_time=0 tx_err=0 rx=56 rej=84 hidden=0 air_ms=1069 duty_pct=0.872 credit_ms=38
+1797518400405 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518400841 ATTACK event=capture from=f024f9ae755c seq=2336
+1797518400843 RX from=f024f9ae755c seq=2336 ts=1797518400.780 pos=82759,33648,46053 vel=2949,185,-1484 hdg=816 flags=0 rssi=-51.0 snr=9.8 age_ms=63
+1797518400853 SUM task=physics period_us=20000 n=51 miss=0 late_us=768/768/775/775/771 period_us_range=19997..20003 exec_us=19/45 tot_n=6107 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518400853 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/1 period_us_range=99999..100001 exec_us=211/739 tot_n=1216 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518400853 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500000 exec_us=421/493 tot_n=243 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518400888 STATE x=84865 y=32854 z=43909 vx=329 vy=1778 vz=-24 hdg=7963
+1797518400889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518401371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=10357 sep_min_mm=1731 acc_max=2512 speed=1196 climb=-876 yaw=620
+1797518401388 STATE x=84965 y=33524 z=43694 vx=138 vy=1177 vz=-805 hdg=8338
+1797518401396 SUM task=radio up=1 tx=23 skip=11 no_time=0 tx_err=0 rx=57 rej=84 hidden=0 air_ms=1069 duty_pct=0.865 credit_ms=47
+1797518401397 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518401586 ATTACK event=capture from=f024f9ae6000 seq=27919
+1797518401588 RX from=f024f9ae6000 seq=27919 ts=1797518401.531 pos=95252,40220,42541 vel=2019,102,-131 hdg=7965 flags=0 rssi=-45.0 snr=9.8 age_ms=57
+1797518401850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/44 tot_n=6157 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518401850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=199/672 tot_n=1227 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518401850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=428/490 tot_n=245 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518401889 STATE x=85002 y=34125 z=43103 vx=-68 vy=919 vz=-1524 hdg=9490
+1797518401889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518402292 REJ reason=TEAM len=47 rssi=-48.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518402371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11546 sep_min_mm=1428 acc_max=2668 speed=1785 climb=-1339 yaw=1394
+1797518402388 STATE x=84880 y=34707 z=42273 vx=-432 vy=1591 vz=-1441 hdg=10538
+1797518402392 SUM task=radio up=1 tx=23 skip=11 no_time=0 tx_err=0 rx=58 rej=85 hidden=0 air_ms=1069 duty_pct=0.859 credit_ms=56
+1797518402393 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518402850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=20/44 tot_n=6207 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518402850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/3 period_us_range=100000..100003 exec_us=197/674 tot_n=1238 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518402850 SUM task=telem period_us=500000 n=2 miss=0 late_us=4/92/25/200/180 period_us_range=499824..500180 exec_us=506/557 tot_n=247 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518402888 STATE x=84536 y=35741 z=41752 vx=-907 vy=2483 vz=-685 hdg=11012
+1797518402889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518403218 REJ reason=TEAM len=47 rssi=-53.0 snr=10.5 claims=901506dacf10 ver=1 team=69
+1797518403369 SUM task=radio up=1 tx=23 skip=11 no_time=0 tx_err=0 rx=58 rej=86 hidden=0 air_ms=1069 duty_pct=0.852 credit_ms=65
+1797518403370 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518403371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11757 sep_min_mm=3193 acc_max=2534 speed=2392 climb=-179 yaw=-466
+1797518403388 STATE x=84080 y=36965 z=41571 vx=-825 vy=2261 vz=-186 hdg=11002
+1797518403850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/53 tot_n=6257 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518403850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=99997..100000 exec_us=240/672 tot_n=1249 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518403888 STATE x=83734 y=38007 z=41508 vx=-546 vy=1872 vz=-87 hdg=10623
+1797518403889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518404241 REJ reason=CRC len=47 rssi=-37.5 snr=-1.5
+1797518404371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=11873 sep_min_mm=7381 acc_max=984 speed=1770 climb=-87 yaw=-777
+1797518404388 STATE x=83527 y=38890 z=41465 vx=-322 vy=1740 vz=-87 hdg=10047
+1797518404391 SUM task=radio up=1 tx=23 skip=11 no_time=0 tx_err=0 rx=58 rej=87 hidden=0 air_ms=1069 duty_pct=0.845 credit_ms=74
+1797518404392 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518404850 SUM task=physics period_us=20000 n=51 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/37 tot_n=6308 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518404850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=197/669 tot_n=1259 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518404850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/13/25/50/40 period_us_range=499960..500040 exec_us=468/575 tot_n=250 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518404857 PKT seq=2761 hex=010025f024f9ad69f00ac96b23f4440356000145c300009b2b0000a1cf000006d000000000ffffffa926607617d7d9
+1797518404888 STATE x=83390 y=39757 z=41421 vx=-248 vy=1718 vz=-84 hdg=9822
+1797518404889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518404903 TX seq=2761 len=47 ok=1 toa_us=47000 air_us=46515 gap_ms=5926 credit_ms=32
+1797518404956 SKIP at=replay need_us=47000 credit_us=32403
+1797518405358 ATTACK event=capture from=901506d85d30 seq=8050
+1797518405360 RX from=901506d85d30 seq=8050 ts=1797518405.299 pos=79639,48779,50173 vel=2993,0,-90 hdg=9135 flags=0 rssi=-31.0 snr=10.2 age_ms=61
+1797518405371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=12590 sep_min_mm=11647 acc_max=2279 speed=1902 climb=-168 yaw=-1514
+1797518405388 STATE x=83265 y=40608 z=41382 vx=-267 vy=1753 vz=-106 hdg=9847
+1797518405410 SUM task=radio up=1 tx=24 skip=12 no_time=0 tx_err=0 rx=59 rej=87 hidden=0 air_ms=1116 duty_pct=0.875 credit_ms=37
+1797518405411 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518405850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/36 tot_n=6358 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518405850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=203/671 tot_n=1269 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518405850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=500000..500004 exec_us=394/470 tot_n=253 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518405888 STATE x=83164 y=41732 z=41303 vx=-127 vy=2485 vz=-152 hdg=9293
+1797518405889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518406371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13075 sep_min_mm=12665 acc_max=2057 speed=2479 climb=-140 yaw=-166
+1797518406388 STATE x=83130 y=42975 z=41229 vx=-34 vy=2479 vz=-140 hdg=9079
+1797518406410 SUM task=radio up=1 tx=24 skip=12 no_time=0 tx_err=0 rx=59 rej=87 hidden=0 air_ms=1116 duty_pct=0.868 credit_ms=46
+1797518406411 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518406702 REJ reason=TEAM len=47 rssi=-49.0 snr=10.2 claims=901506d5d368 ver=1 team=69
+1797518406850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=18/37 tot_n=6408 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518406850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=200/674 tot_n=1279 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518406850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=490/551 tot_n=255 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518406888 STATE x=83117 y=44210 z=41162 vx=-30 vy=2458 vz=-128 hdg=9069
+1797518406889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518407371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=13568 sep_min_mm=13121 acc_max=150 speed=2438 climb=-115 yaw=336
+1797518407388 STATE x=83091 y=45434 z=41101 vx=-79 vy=2436 vz=-115 hdg=9186
+1797518407402 SUM task=radio up=1 tx=24 skip=12 no_time=0 tx_err=0 rx=59 rej=88 hidden=0 air_ms=1116 duty_pct=0.861 credit_ms=55
+1797518407403 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518407850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/46 tot_n=6458 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518407850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=202/676 tot_n=1289 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518407888 STATE x=83031 y=46648 z=41046 vx=-162 vy=2416 vz=-102 hdg=9383
+1797518407889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518407958 REJ reason=TEAM len=47 rssi=-51.0 snr=9.8 claims=901506dacf10 ver=1 team=69
+1797518408371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14096 sep_min_mm=13620 acc_max=228 speed=2411 climb=-90 yaw=537
+1797518408388 STATE x=82923 y=47851 z=40998 vx=-265 vy=2397 vz=-90 hdg=9632
+1797518408408 NBR id=f024f9ae755c age_ms=7569 interval_ms=5278 rx=22 missed=0 rssi=-51.0 snr=9.8
+1797518408409 NBR id=f024f9ae6000 age_ms=6824 interval_ms=6012 rx=18 missed=2 rssi=-45.0 snr=9.8
+1797518408409 NBR id=901506d85d30 age_ms=3052 interval_ms=6251 rx=19 missed=1 rssi=-31.0 snr=10.2
+1797518408410 SUM task=radio up=1 tx=24 skip=12 no_time=0 tx_err=0 rx=59 rej=89 hidden=0 air_ms=1116 duty_pct=0.855 credit_ms=64
+1797518408410 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518408467 ATTACK event=capture from=f024f9ae6000 seq=27920
+1797518408469 RX from=f024f9ae6000 seq=27920 ts=1797518408.411 pos=94009,56180,40323 vel=2995,-181,-491 hdg=10575 flags=0 rssi=-52.0 snr=9.5 age_ms=57
+1797518408853 REJ reason=TEAM len=47 rssi=-45.0 snr=10.0 claims=901506d5d4a0 ver=1 team=69
+1797518408854 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/36 tot_n=6508 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518408854 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=198/665 tot_n=1300 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518408854 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=514/613 tot_n=258 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518408888 STATE x=82748 y=49090 z=40939 vx=-427 vy=2486 vz=-120 hdg=9975
+1797518408889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518409245 REJ reason=TEAM len=47 rssi=-43.0 snr=9.8 claims=901506d85d74 ver=1 team=69
+1797518409371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14557 sep_min_mm=13794 acc_max=1203 speed=2527 climb=-111 yaw=692
+1797518409388 STATE x=82495 y=50326 z=40881 vx=-579 vy=2460 vz=-111 hdg=10324
+1797518409395 SUM task=radio up=1 tx=24 skip=12 no_time=0 tx_err=0 rx=60 rej=91 hidden=0 air_ms=1116 duty_pct=0.848 credit_ms=73
+1797518409396 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518409850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=18/44 tot_n=6558 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518409850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/3 period_us_range=99997..100003 exec_us=215/719 tot_n=1310 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518409850 SUM task=telem period_us=500000 n=3 miss=0 late_us=4/4/25/25/4 period_us_range=500000..500004 exec_us=471/507 tot_n=261 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518409888 STATE x=82167 y=51548 z=40827 vx=-728 vy=2429 vz=-103 hdg=10667
+1797518409889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518410371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14966 sep_min_mm=13853 acc_max=305 speed=2549 climb=-97 yaw=673
+1797518410388 STATE x=81765 y=52753 z=40777 vx=-874 vy=2394 vz=-97 hdg=11006
+1797518410396 SUM task=radio up=1 tx=24 skip=12 no_time=0 tx_err=0 rx=60 rej=91 hidden=0 air_ms=1116 duty_pct=0.842 credit_ms=82
+1797518410397 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518410850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=6608 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518410850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=211/678 tot_n=1320 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518410888 STATE x=81290 y=53939 z=40730 vx=-1019 vy=2354 vz=-91 hdg=11341
+1797518410889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518411045 ATTACK event=tx seq=27920 ok=1 toa_us=47000 air_us=46512 credit_ms=41
+1797518411371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=15326 sep_min_mm=14025 acc_max=301 speed=2586 climb=-86 yaw=653
+1797518411388 STATE x=80744 y=55104 z=40685 vx=-1162 vy=2310 vz=-86 hdg=11671
+1797518411398 SUM task=radio up=1 tx=25 skip=12 no_time=0 tx_err=0 rx=60 rej=91 hidden=0 air_ms=1162 duty_pct=0.870 credit_ms=44
+1797518411399 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518411432 REJ reason=TEAM len=47 rssi=-48.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518411850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=6658 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518411850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/2 period_us_range=99998..100002 exec_us=206/677 tot_n=1331 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518411850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=531/639 tot_n=264 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518411888 STATE x=80126 y=56246 z=40644 vx=-1303 vy=2261 vz=-82 hdg=11995
+1797518411889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518412371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=15630 sep_min_mm=14306 acc_max=298 speed=2635 climb=-78 yaw=628
+1797518412381 SUM task=radio up=1 tx=25 skip=12 no_time=0 tx_err=0 rx=60 rej=92 hidden=0 air_ms=1162 duty_pct=0.864 credit_ms=53
+1797518412382 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518412388 STATE x=79439 y=57362 z=40603 vx=-1440 vy=2207 vz=-78 hdg=12313
+1797518412698 REJ reason=TEAM len=47 rssi=-56.0 snr=10.2 claims=901506dacf10 ver=1 team=69
+1797518412850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=6708 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518412850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=210/676 tot_n=1341 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518412850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=406/496 tot_n=267 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518412888 STATE x=78685 y=58449 z=40565 vx=-1575 vy=2148 vz=-76 hdg=12624
+1797518412889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518412909 PKT seq=2762 hex=010025f024f9ad69f00aca6b23f44c038a0001333d0000e47c00009e7300000a68ffffffffffffffb4315d6d010ad6
+1797518412955 TX seq=2762 len=47 ok=1 toa_us=47000 air_us=46518 gap_ms=1909 credit_ms=12
+1797518413371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=15878 sep_min_mm=14691 acc_max=293 speed=2693 climb=-74 yaw=597
+1797518413388 STATE x=77864 y=59506 z=40527 vx=-1705 vy=2085 vz=-74 hdg=12928
+1797518413407 SUM task=radio up=1 tx=26 skip=12 no_time=0 tx_err=0 rx=60 rej=93 hidden=0 air_ms=1209 duty_pct=0.892 credit_ms=16
+1797518413408 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518413664 REJ reason=TEAM len=47 rssi=-42.0 snr=4.0 claims=901506d85d74 ver=1 team=69
+1797518413850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=6758 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518413850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=211/672 tot_n=1351 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518413850 SUM task=telem period_us=500000 n=2 miss=0 late_us=0/2/25/25/4 period_us_range=499996..500004 exec_us=455/496 tot_n=269 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518413888 STATE x=76979 y=60530 z=40491 vx=-1831 vy=2017 vz=-73 hdg=13223
+1797518413889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518414107 ATTACK event=capture from=f024f9ae6000 seq=27921
+1797518414109 RX from=f024f9ae6000 seq=27921 ts=1797518414.051 pos=92124,72981,37353 vel=3000,-12,-513 hdg=9506 flags=0 rssi=-41.0 snr=10.8 age_ms=58
+1797518414371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16078 sep_min_mm=15174 acc_max=657 speed=2680 climb=-75 yaw=304
+1797518414388 STATE x=76047 y=61511 z=40454 vx=-1876 vy=1913 vz=-75 hdg=13445
+1797518414409 SUM task=radio up=1 tx=26 skip=12 no_time=0 tx_err=0 rx=61 rej=94 hidden=0 air_ms=1209 duty_pct=0.885 credit_ms=25
+1797518414410 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518414850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/44 tot_n=6808 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518414850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=214/680 tot_n=1361 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518414850 SUM task=telem period_us=500000 n=2 miss=0 late_us=4/4/25/25/4 period_us_range=500000..500004 exec_us=499/548 tot_n=271 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518414888 STATE x=75092 y=62456 z=40416 vx=-1945 vy=1869 vz=-74 hdg=13615
+1797518414889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518415371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16266 sep_min_mm=16100 acc_max=200 speed=2715 climb=-74 yaw=415
+1797518415388 STATE x=74100 y=63375 z=40379 vx=-2021 vy=1812 vz=-74 hdg=13813
+1797518415410 SUM task=radio up=1 tx=26 skip=12 no_time=0 tx_err=0 rx=61 rej=94 hidden=0 air_ms=1209 duty_pct=0.879 credit_ms=34
+1797518415411 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518415850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/770 period_us_range=19998..20002 exec_us=19/44 tot_n=6858 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518415850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/4 period_us_range=99996..100004 exec_us=218/692 tot_n=1371 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518415888 STATE x=73070 y=64264 z=40342 vx=-2100 vy=1747 vz=-74 hdg=14025
+1797518415889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518416371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16401 sep_min_mm=16282 acc_max=212 speed=2747 climb=-75 yaw=438
+1797518416388 STATE x=72000 y=65119 z=40304 vx=-2177 vy=1675 vz=-75 hdg=14242
+1797518416413 REJ reason=TEAM len=47 rssi=-48.0 snr=10.0 claims=901506d5d368 ver=1 team=69
+1797518416414 SUM task=radio up=1 tx=26 skip=12 no_time=0 tx_err=0 rx=61 rej=95 hidden=0 air_ms=1209 duty_pct=0.872 credit_ms=43
+1797518416414 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518416850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=6908 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518416850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=222/692 tot_n=1381 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518416850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/0/25/25/0 period_us_range=499996..500000 exec_us=518/555 tot_n=274 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518416888 STATE x=70893 y=65936 z=40267 vx=-2251 vy=1599 vz=-77 hdg=14461
+1797518416889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518417062 ATTACK event=tx seq=27921 ok=1 toa_us=47000 air_us=46513 credit_ms=2
+1797518417249 ATTACK event=capture from=901506d85d30 seq=8052
+1797518417251 RX from=901506d85d30 seq=8052 ts=1797518417.189 pos=61550,76971,50000 vel=2984,0,0 hdg=15675 flags=0 rssi=-30.0 snr=10.0 age_ms=62
+1797518417371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16671 sep_min_mm=16411 acc_max=1170 speed=2747 climb=29 yaw=779
+1797518417388 STATE x=69751 y=66712 z=40240 vx=-2310 vy=1487 vz=29 hdg=14723
+1797518417401 SUM task=radio up=1 tx=27 skip=12 no_time=0 tx_err=0 rx=62 rej=95 hidden=0 air_ms=1255 duty_pct=0.900 credit_ms=5
+1797518417402 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518417438 REJ reason=TEAM len=47 rssi=-55.0 snr=10.0 claims=901506dacf10 ver=1 team=69
+1797518417851 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=6958 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518417851 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=215/688 tot_n=1392 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518417851 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/2/25/25/4 period_us_range=500000..500004 exec_us=419/516 tot_n=277 tot_miss=0 tot_late_max_us=1752 tot_exec_max_us=1947
+1797518417889 STATE x=68569 y=67418 z=40254 vx=-2413 vy=1348 vz=25 hdg=15082
+1797518417889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518418371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16657 sep_min_mm=16657 acc_max=361 speed=2775 climb=20 yaw=563
+1797518418389 NBR id=f024f9ae755c age_ms=17549 interval_ms=5278 rx=22 missed=0 rssi=-51.0 snr=9.8
+1797518418389 NBR id=f024f9ae6000 age_ms=4283 interval_ms=6081 rx=20 missed=2 rssi=-41.0 snr=10.8
+1797518418390 NBR id=901506d85d30 age_ms=1141 interval_ms=6174 rx=20 missed=2 rssi=-30.0 snr=10.0
+1797518418390 SUM task=radio up=1 tx=27 skip=12 no_time=0 tx_err=0 rx=62 rej=96 hidden=0 air_ms=1255 duty_pct=0.893 credit_ms=15
+1797518418390 SUM task=nbr active=3 leader=901506d85d30 self=0 full=0
+1797518418390 STATE x=67341 y=68059 z=40265 vx=-2491 vy=1223 vz=20 hdg=15386
+1797518418391 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518418464 REJ reason=TEAM len=47 rssi=-43.0 snr=2.5 claims=901506d85d74 ver=1 team=69
+1797518418715 GONE id=f024f9ae755c silent_ms=17875 limit_ms=17834 interval_ms=5278 rx=22 missed=0 active=2
+1797518418850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=7008 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518418850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=209/684 tot_n=1403 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518418850 SUM task=telem period_us=500000 n=2 miss=0 late_us=196/1187/200/1600/2178 period_us_range=500192..501982 exec_us=516/520 tot_n=279 tot_miss=0 tot_late_max_us=2178 tot_exec_max_us=1947
+1797518418888 STATE x=66064 y=68652 z=40290 vx=-2707 vy=1251 vz=215 hdg=15519
+1797518419371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16441 sep_min_mm=16441 acc_max=2521 speed=2938 climb=202 yaw=-116
+1797518419388 STATE x=64730 y=69298 z=40395 vx=-2630 vy=1309 vz=202 hdg=15355
+1797518419415 SUM task=radio up=1 tx=27 skip=12 no_time=0 tx_err=0 rx=62 rej=97 hidden=0 air_ms=1255 duty_pct=0.887 credit_ms=24
+1797518419416 SUM task=nbr active=2 leader=901506d85d30 self=0 full=0
+1797518419850 SUM task=physics period_us=20000 n=51 miss=0 late_us=768/768/775/775/768 period_us_range=19999..20000 exec_us=20/52 tot_n=7059 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518419888 STATE x=63426 y=69949 z=40493 vx=-2580 vy=1283 vz=189 hdg=15356
+1797518419889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518420366 SUM task=radio up=1 tx=27 skip=12 no_time=0 tx_err=0 rx=62 rej=97 hidden=0 air_ms=1255 duty_pct=0.881 credit_ms=33
+1797518420367 SUM task=nbr active=2 leader=901506d85d30 self=0 full=0
+1797518420371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=16075 sep_min_mm=16075 acc_max=185 speed=2822 climb=177 yaw=285
+1797518420388 STATE x=62143 y=70574 z=40585 vx=-2549 vy=1211 vz=177 hdg=15458
+1797518420850 SUM task=physics period_us=20000 n=51 miss=0 late_us=768/768/775/775/769 period_us_range=19999..20001 exec_us=19/45 tot_n=7110 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518420850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=187/673 tot_n=1414 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518420850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=497826..500000 exec_us=459/588 tot_n=282 tot_miss=0 tot_late_max_us=2178 tot_exec_max_us=1947
+1797518420888 STATE x=60872 y=71156 z=40670 vx=-2529 vy=1113 vz=165 hdg=15624
+1797518420889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518420965 SKIP need_us=47000 credit_us=38152
+1797518420991 ATTACK event=capture from=f024f9ae6000 seq=27922
+1797518420993 RX from=f024f9ae6000 seq=27922 ts=1797518420.931 pos=86134,88920,37368 vel=2832,-108,1000 hdg=17258 flags=0 rssi=-47.0 snr=10.0 age_ms=61
+1797518421062 REJ reason=TEAM len=47 rssi=-48.0 snr=10.5 claims=901506d5d368 ver=1 team=69
+1797518421371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=15687 sep_min_mm=15687 acc_max=2296 speed=2938 climb=397 yaw=1167
+1797518421388 STATE x=59546 y=71684 z=40816 vx=-2780 vy=950 vz=397 hdg=16113
+1797518421413 SUM task=radio up=1 tx=27 skip=13 no_time=0 tx_err=0 rx=63 rej=98 hidden=0 air_ms=1255 duty_pct=0.874 credit_ms=42
+1797518421414 SUM task=nbr active=2 leader=901506d85d30 self=0 full=0
+1797518421850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=7160 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518421850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=190/654 tot_n=1424 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518421850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/3/25/25/5 period_us_range=499995..500005 exec_us=408/481 tot_n=285 tot_miss=0 tot_late_max_us=2178 tot_exec_max_us=1947
+1797518421888 STATE x=58128 y=72091 z=41011 vx=-2879 vy=700 vz=380 hdg=16633
+1797518421889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518422178 REJ reason=TEAM len=47 rssi=-52.0 snr=10.5 claims=901506dacf10 ver=1 team=69
+1797518422371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=15140 sep_min_mm=15140 acc_max=572 speed=2975 climb=365 yaw=747
+1797518422378 SUM task=radio up=1 tx=27 skip=13 no_time=0 tx_err=0 rx=63 rej=99 hidden=0 air_ms=1255 duty_pct=0.869 credit_ms=51
+1797518422379 SUM task=nbr active=2 leader=901506d85d30 self=0 full=0
+1797518422388 STATE x=56674 y=72386 z=41198 vx=-2934 vy=492 vz=365 hdg=17047
+1797518422850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=19/45 tot_n=7210 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518422850 SUM task=ctrl period_us=100000 n=11 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=178/635 tot_n=1435 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518422888 STATE x=55199 y=72584 z=41377 vx=-2964 vy=313 vz=349 hdg=17398
+1797518422889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
+1797518423077 ATTACK event=tx seq=27922 ok=1 toa_us=47000 air_us=46514 credit_ms=11
+1797518423143 REJ reason=TEAM len=47 rssi=-43.0 snr=1.5 claims=901506d85d74 ver=1 team=69
+1797518423371 SUM task=swarm lead=0 leader=901506d85d30 dist_mm=14613 sep_min_mm=14613 acc_max=378 speed=2984 climb=335 yaw=600
+1797518423388 STATE x=53712 y=72698 z=41548 vx=-2980 vy=150 vz=335 hdg=17712
+1797518423393 SUM task=radio up=1 tx=28 skip=13 no_time=0 tx_err=0 rx=63 rej=100 hidden=0 air_ms=1302 duty_pct=0.894 credit_ms=13
+1797518423394 SUM task=nbr active=2 leader=901506d85d30 self=0 full=0
+1797518423608 ATTACK event=capture from=901506d85d30 seq=8053
+1797518423610 RX from=901506d85d30 seq=8053 ts=1797518423.549 pos=42959,78483,50000 vel=2984,0,0 hdg=19383 flags=0 rssi=-31.0 snr=10.0 age_ms=61
+1797518423850 SUM task=physics period_us=20000 n=50 miss=0 late_us=768/768/775/775/768 period_us_range=20000..20000 exec_us=20/51 tot_n=7260 tot_miss=0 tot_late_max_us=778 tot_exec_max_us=88
+1797518423850 SUM task=ctrl period_us=100000 n=10 miss=0 late_us=0/0/25/25/0 period_us_range=100000..100000 exec_us=184/651 tot_n=1445 tot_miss=0 tot_late_max_us=4 tot_exec_max_us=1204
+1797518423850 SUM task=telem period_us=500000 n=3 miss=0 late_us=0/1/25/25/4 period_us_range=499996..500004 exec_us=490/615 tot_n=288 tot_miss=0 tot_late_max_us=2178 tot_exec_max_us=1947
+1797518423888 STATE x=52228 y=72730 z=41711 vx=-2945 vy=-24 vz=313 hdg=18047
+1797518423889 SUM task=mqtt wifi=1 ntp=1 mqtt=0 conns=0 pub=0 skip=0 busy=0 err=0 enq_max_us=0
