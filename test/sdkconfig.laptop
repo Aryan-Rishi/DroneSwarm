@@ -1,7 +1,0 @@
-# Overlay: testing away from the lab, with the broker on a laptop (test/mosquitto.conf)
-# and the time from the internet. First replace LAPTOP_IP with the laptop's address on
-# the same Wi-Fi network as the board (hostname -I).
-# Build:  idf.py -B build_laptop -D SDKCONFIG=build_laptop/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.laptop" build
-# If you change this file after building, delete build_laptop/sdkconfig first.
-CONFIG_CW1_BROKER_URI="mqtt://LAPTOP_IP:1883"
-CONFIG_CW1_NTP_SERVER="pool.ntp.org"

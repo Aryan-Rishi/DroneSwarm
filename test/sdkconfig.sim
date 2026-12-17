@@ -1,7 +1,0 @@
-# Overlay: one board with three simulated neighbours (main/simnodes.h), to see the
-# swarm controller work before several boards are together. The simulated packets stay
-# inside the board. For testing only: never for the demo or for evidence of a real swarm.
-# The time comes from the internet; in the lab, delete the NTP line.
-# Build:  idf.py -B build_sim -D SDKCONFIG=build_sim/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.sim" build
-CONFIG_CW1_SIM_NODES=3
-CONFIG_CW1_NTP_SERVER="pool.ntp.org"

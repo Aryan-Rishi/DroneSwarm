@@ -1,7 +1,7 @@
 # Phases C and D: our board with a friend's board and visualiser
 
 - **Captured:** 2026-12-15 16:16 to 16:26 (local), `idf.py monitor` log, originally `log.cw1_node.20261215161649.txt`.
-- **Firmware:** commit `bcb8d99` with the `test/sdkconfig.friend` overlay: team 169, 868.1 MHz, demo key, a public MQTT broker, time from pool.ntp.org.
+- **Firmware:** commit `bcb8d99` with the `test/sdkconfig.friend` overlay (removed later; in git at `f42c5ad`): team 169, 868.1 MHz, demo key, a public MQTT broker, time from pool.ntp.org.
 - **Boards:** ours is `f024f9ad69f0`. The other one runs the friend's own firmware, with node_id `000000000001`.
 - **File:** our log only. It holds two runs, because the board was reset once logging was on. The run checked is the second one, 497 s from its `BOOT` line.
 
@@ -23,7 +23,7 @@
 | Log lines dropped / crashes | 0 / 0 |
 | Least free heap | 169512 bytes |
 
-- Firmware written separately by another person makes packets that ours accepts: same layout, byte order, tag bytes (C7) and radio settings.
+- Firmware written separately by another person makes packets that ours accepts: same layout, byte order, tag bytes and radio settings.
 - The three packets not received are explained. Two (seq 562 and 594) ended within 16 ms of the end of one of our own transmissions, when we cannot receive. The third (seq 622) coincides with a CRC error, so it probably collided with another packet.
 
 ## Not shown by this run

@@ -28,7 +28,7 @@
 | Log lines dropped | 0 | 0 | 0 |
 | Least free heap (bytes) | 164832 | 173504 | 163496 |
 
-- **Sequence numbers in flight (15:40):** `SEQ ok=1 first=3008 ... writes=2 write_us=831 slot=18`, about 9 min after boot, with no `erase=1`, and physics `tot_miss=0` over the 12 min. This is the check for the flash-stall fix in `Tests_Required.md`: a reservation written in flight, under 1 ms, no erase.
+- **Sequence numbers in flight (15:40):** `SEQ ok=1 first=3008 ... writes=2 write_us=831 slot=18`, about 9 min after boot, with no `erase=1`, and physics `tot_miss=0` over the 12 min. This is the check for the flash-stall fix: a reservation written in flight, under 1 ms, no erase.
 - **Attack (15:37):** `ATTACK event=start kind=replay` at boot, captures from all three neighbours, then one replay about every 6 s, each `ok=1`. The node kept flying and broadcasting its own state. Own broadcasts and replays share the airtime bucket, so 13 broadcasts were skipped when credit ran low (`SKIP at=replay` / `SKIP need_us=`), and the duty cycle stayed under 1 %. Physics lateness sat at about 775 us for the whole run instead of near 0, still with no missed deadline. Only our board's log is here, so the effect on the other boards is not shown.
 - **Freshness (15:40):** `f024f9ae755c` was reset several times (`GONE` and `NEW back=1`, up to 28 missed). Two of its packets were refused as `REPLAY` (seq 2600 and 2700); each restart was accepted again.
 - **Swarm:** followed `901506d85d30` from its first packet in every run. Smallest `sep_min_mm` in `SUM`: 1.2 m, 1.4 m and 3.1 m. These are distances to predicted positions, and there is no other board's log to check them against.

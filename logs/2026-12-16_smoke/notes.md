@@ -1,7 +1,7 @@
 # Smoke test: our board with two friends' boards
 
 - **Captured:** 2026-12-16 19:04 to 20:39 (local), `idf.py monitor` logs, originally `log.cw1_node.20261216<HHMMSS>.txt`.
-- **Build:** the `test/sdkconfig.smoke` overlay: team 37, 868.1 MHz, demo key, the broker and visualiser on a friend's laptop (`mqtt://192.168.137.1:1883`, topic `COMP0221/swarm/0/state`, private broker), time from `216.239.35.0`.
+- **Build:** the `test/sdkconfig.smoke` overlay (removed later; in git at `f42c5ad`): team 37, 868.1 MHz, demo key, the broker and visualiser on a friend's laptop (`mqtt://192.168.137.1:1883`, topic `COMP0221/swarm/0/state`, private broker), time from `216.239.35.0`.
 - **Boards:** ours is `f024f9ad69f0`. The others ran the friends' own firmware: `901506d85d30`, and later `901506d5d4a0` / `901506d5d49f`. Ids `000000000001` and `fe0000000001` were also heard, from firmware that is not ours.
 - **Files:** our log only, one file per run. Each file holds one boot.
 
@@ -47,7 +47,7 @@ The app version in the log reads `2bfa8d9` for all four, without `-dirty`, becau
 - **SELF (main run):** 24 packets claiming our own `node_id`, `f024f9ad69f0`, with seq 1526 onwards, 5 s apart. Some other board was sending with our id. All were rejected.
 - **Other boards' logs:** not collected, so it is not shown that they accepted our packets.
 - **Visualiser:** what it showed was not written down.
-- **Checker scripts:** they were not run during the test. See the merge sweep report.
+- **Checker scripts:** they were not run during the test.
 - **Moved to `logs/raw/` (not committed):** three other logs from the same evening.
   - 18:54 and 18:57: no Wi-Fi or NTP, so nothing was sent.
   - 20:48: an attack build on team 169, from before MQTT was turned back on in that build.

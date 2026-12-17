@@ -1,3 +1,0 @@
-# Overlay: our key but another team_id. Our nodes must reject its packets with TEAM.
-# Build:  idf.py -B build_otherteam -D SDKCONFIG=build_otherteam/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.otherteam" build
-CONFIG_CW1_TEAM_ID=21

@@ -27,4 +27,4 @@
 
 ## Not covered
 
-- Timing under artificial CPU and serial load. That test was removed from the firmware; it is optional evidence in `CW1_Plan.md` (Phase J).
+- Timing under artificial CPU and serial load. That test was removed from the firmware.

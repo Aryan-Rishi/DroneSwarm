@@ -1,3 +1,0 @@
-# Overlay: the normal test build with a different key from ours. Our nodes must reject its packets with TAG.
-# Build:  idf.py -B build_wrongkey -D SDKCONFIG=build_wrongkey/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.wrongkey" build
-CONFIG_CW1_USE_DEMO_KEY=y

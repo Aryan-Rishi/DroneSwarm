@@ -9,6 +9,8 @@ main/secrets.h
 
 # Raw serial captures can contain anything; curated logs go in logs/<run>/
 logs/raw/
+# idf.py monitor saves its log here
+/log.*.txt
 
 # Editor / tooling
 .vscode/
