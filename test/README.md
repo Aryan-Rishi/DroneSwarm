@@ -51,7 +51,7 @@ gcc -O2 -Wall -Wextra -fsanitize=address,undefined -Imain test/test_swarm.c main
 
 `tools/rehearse.py` runs Steps 2 and 3 of Lab10 and records them. It needs 3 or 4 boards on the same channel, `team_id` and key, all with NTP. Boards with other firmware can take part; then use `--nodes` and the MQTT recording, which needs `sudo apt install mosquitto-clients`.
 
-1. `tools/demo.sh build 37`, or another team_id of 20 or more, and flash the normal build to the boards.
+1. `tools/demo.sh build 37` (868.1 MHz, never 868.5 MHz for a rehearsal), and flash the normal build to the boards.
 2. Connect as many boards as possible to this laptop, and close their monitors. On other laptops, start logging in the monitor and then reset the board.
 3. Run the sequence. It takes about 8 min and tells you what to do for boards on other laptops:
 

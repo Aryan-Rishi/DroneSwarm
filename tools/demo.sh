@@ -2,15 +2,16 @@
 # Builds and flashes the two firmwares of the group demo (Lab10): the normal node, and
 # the same node with the replay attack.
 #
-#   tools/demo.sh build TEAM_ID              both builds; about 5 min
+#   tools/demo.sh build TEAM_ID [MHZ]        both builds; about 5 min
 #   tools/demo.sh flash normal|attack PORT   flash a finished build, then open the monitor
 #
-# The team_id picks the channel. 0-19 are reserved for the demo and use 868.5 MHz. 20 and
-# above are for testing and use 868.1 MHz, so a test never disturbs a demo (Lab10 p.1).
+# MHZ is 868.1, 868.3 or 868.5. Without it the team_id picks the channel: 0-19 are the
+# demonstrator's IDs and use 868.5 MHz, 20 and above use 868.1 MHz. 868.5 MHz is for the
+# demo only: test on 868.1 or 868.3, so a test never disturbs a demo (Lab10 p.1).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-usage() { sed -n '2,9s/^# \{0,1\}//p' "$0"; exit 2; }
+usage() { sed -n '2,10s/^# \{0,1\}//p' "$0"; exit 2; }
 fail() { echo "ERROR: $*" >&2; exit 1; }
 
 need_idf() {
@@ -58,10 +59,15 @@ build_one() {   # kind team_id khz overlays
 
 case "${1:-}" in
 build)
-    [ $# -eq 2 ] || usage
+    [ $# -eq 2 ] || [ $# -eq 3 ] || usage
     [[ "$2" =~ ^(0|[1-9][0-9]{0,2})$ ]] && [ "$2" -le 255 ] || fail "team_id must be 0 to 255"
+    case "${3:-}" in
+        868.1|868.3|868.5) khz=$(( ${3/./} * 100 )) ;;
+        "") if [ "$2" -lt 20 ]; then khz=868500; else khz=868100; fi ;;
+        *) fail "the channel must be 868.1, 868.3 or 868.5" ;;
+    esac
     need_idf
-    if [ "$2" -lt 20 ]; then khz=868500; echo "DEMO builds (868.5 MHz)"; else khz=868100; echo "TEST builds (868.1 MHz)"; fi
+    if [ "$khz" = 868500 ]; then echo "DEMO builds (868.5 MHz)"; else echo "TEST builds (${khz:0:3}.${khz:3:1} MHz)"; fi
     build_one normal "$2" "$khz" "sdkconfig.defaults;sdkconfig.demo"
     build_one attack "$2" "$khz" "sdkconfig.defaults;sdkconfig.demo;test/sdkconfig.attack_demo"
     echo "Both are ready. Next: tools/demo.sh flash normal PORT"

@@ -19,7 +19,7 @@ If `idf.py` says the project was configured with a different Python (`python` an
 | Profile | Command |
 |---|---|
 | Testing (default): team 20, 868.3 MHz, team key | `idf.py build` |
-| **Group demo**: the normal node and the attack node, with the demo key. The team_id picks the channel: 0 to 19 is demo day (868.5 MHz), 20 and above is testing (868.1 MHz) | `tools/demo.sh build TEAM_ID` |
+| **Group demo**: the normal node and the attack node, with the demo key. Our group is team 37. Testing on 868.1 MHz, then the demo itself on 868.5 MHz | `tools/demo.sh build 37`, then `tools/demo.sh build 37 868.5` |
 
 How to flash and run the demo builds is under Demo day.
 
@@ -45,11 +45,11 @@ The Week 10 demo (Lab10) uses two firmwares: the normal node, and the same node 
 **Before the demo**
 
 1. Fill in the lab's Wi-Fi details in `main/secrets.h`.
-2. Build both with the team_id from the demonstrator, 0 to 19. This also selects 868.5 MHz and the demo key:
+2. Build both for the demo channel, 868.5 MHz, with our team_id. The demo key is always used:
 
    ```bash
    source ~/.espressif/tools/activate_idf_v6.1.sh
-   tools/demo.sh build TEAM_ID
+   tools/demo.sh build 37 868.5
    ```
 
 3. `tools/demo.sh flash normal PORT` flashes the node without rebuilding it, then opens the monitor.
@@ -73,7 +73,7 @@ The Week 10 demo (Lab10) uses two firmwares: the normal node, and the same node 
 - A defender with our firmware that heard the original rejects the replay as `REPLAY`, however old it is, because the sequence number is checked before the clock. If it missed the original, or has just rebooted, the clock check decides: `SKEW` if the packet is more than 2 s old, and accepted once if it is newer. The node whose packet is replayed logs `SELF`.
 - The attack build does not publish to the broker (Lab10 p.1), so its drone stands still in the visualiser until the normal firmware is back.
 
-**Afterwards**, build again with a team_id of 20 or more. That is also the way to rehearse: it uses 868.1 MHz and leaves the demo channel free. `test/README.md` describes a recorded and checked rehearsal.
+**Afterwards**, build again for testing with `tools/demo.sh build 37`, which uses 868.1 MHz. That is also the way to rehearse, and it leaves the demo channel free. `tools/demo.sh flash` prints the team_id and channel of the build it flashes. `test/README.md` describes a recorded and checked rehearsal.
 
 ## Secrets
 
