@@ -1,6 +1,6 @@
 // neighbours.h - the nodes we can hear, and the leader among them.
 //
-// Expiry (CW1_Context §3.4): a neighbour may miss two broadcasts in a row and is
+// Expiry: a neighbour may miss two broadcasts in a row and is
 // GONE at the third. Teams broadcast at different rates, so the interval is
 // measured for each sender, and the limit is 3 x interval + 2 s. At our own rate
 // (8 to 9 s) that is about 27.5 s.

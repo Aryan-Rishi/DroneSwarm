@@ -17,9 +17,9 @@
 // That covers what the window cannot: after we reboot, all windows are empty.
 //
 // A window is kept when its sender goes GONE from the neighbour table: deleting
-// it would let the sender's old packets in again (NB-05).
+// it would let the sender's old packets in again (Lab08 Ex2).
 //
-// These are our defaults for the class freshness rules (CW1_Context G1, G3).
+// These are our defaults for the class freshness rules, which it has not published.
 //
 // No RTOS or hardware calls: tested on the laptop (test/test_replay.c).
 #pragma once

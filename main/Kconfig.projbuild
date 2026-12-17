@@ -71,7 +71,7 @@ menu "CW1 node"
         range -1 65535
         default -1
         help
-            For the rollover test only (test/sdkconfig.rollover). It repeats
+            For testing the rollover from 65535 to 0 only. It repeats
             numbers after a reboot, which the node otherwise never does.
 
     config CW1_NTP_SERVER
@@ -96,13 +96,13 @@ menu "CW1 node"
         help
             For testing: COMP0221/test/<your group>. The visualisation topic is
             COMP0221/swarm/0/state. Use it only once the JSON number format has
-            been confirmed with the module lead (CW1_Context G8).
+            been confirmed with the module lead.
 
     choice CW1_JSON_NODE_ID
         prompt "node_id in the JSON message"
         default CW1_JSON_NODE_ID_HEX
         help
-            The brief does not say which form the visualiser expects (G8).
+            The brief does not say which form the visualiser expects.
 
         config CW1_JSON_NODE_ID_HEX
             bool "string of hex digits: \"f024f9ad69f0\""

@@ -10,7 +10,7 @@
 #include "freertos/FreeRTOS.h"
 
 // ---------------------------------------------------------------------------
-// Radio: the class-agreed settings (CW1_Context §3.1). Do not change these
+// Radio: the class-agreed settings. Do not change these
 // alone: every node in the class must match.
 // ---------------------------------------------------------------------------
 #define LORA_FREQ_MHZ        (CONFIG_CW1_LORA_FREQ_KHZ / 1000.0f)
@@ -59,10 +59,10 @@
 #define NB_LOG_PERIOD_MS     10000   // one NBR line per neighbour this often
 #define NB_COPY_WAIT_MS      5       // longest wait for the shared copy of the table
 
-#define RADIO_LOG_PER_S      5       // RX + REJ lines per second; the rest are counted (RT-12)
+#define RADIO_LOG_PER_S      5       // RX + REJ lines per second; the rest are counted (Lab09 Ex1)
 
 // ---------------------------------------------------------------------------
-// Tasks (RT-01: at least 4, distinct roles and priorities).
+// Tasks (Brief p.2: at least 4, distinct roles and priorities).
 //
 // configMAX_PRIORITIES is 25 on ESP-IDF, so 24 is the highest. ESP-IDF's own
 // tasks that matter: Wi-Fi (23, core 0), esp_timer (22, core 0),
@@ -108,7 +108,7 @@ static_assert((CTRL_PERIOD_MS * configTICK_RATE_HZ) % 1000 == 0, "ctrl period mu
 static_assert((TELEM_PERIOD_MS * configTICK_RATE_HZ) % 1000 == 0, "telemetry period must be whole ticks");
 static_assert(configTICK_RATE_HZ == 1000, "sdkconfig.defaults sets CONFIG_FREERTOS_HZ=1000; delete sdkconfig to re-apply");
 
-// Legality checks (HW-07, HW-13)
+// Legality checks (Lab04 Ex3, Lab10 p.1)
 static_assert(LORA_POWER_DBM >= 2 && LORA_POWER_DBM <= 14, "power must be 2..14 dBm");
 static_assert(CONFIG_CW1_LORA_FREQ_KHZ == 868100 || CONFIG_CW1_LORA_FREQ_KHZ == 868300 ||
                CONFIG_CW1_LORA_FREQ_KHZ == 868500, "agreed channels only");

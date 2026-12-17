@@ -92,7 +92,7 @@ static bool nvs_init_once()
 
 extern "C" void app_main(void)
 {
-    // 1. Why did we (re)boot? Printed before anything else can fail (SEC-13).
+    // 1. Why did we (re)boot? Printed before anything else can fail (Lab06 Ex4).
     esp_reset_reason_t reason = esp_reset_reason();
 
     // 2. Persistent storage

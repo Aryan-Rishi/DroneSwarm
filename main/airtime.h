@@ -1,4 +1,4 @@
-// airtime.h - the 1 % duty-cycle budget, enforced in code (HW-08, HW-09).
+// airtime.h - the 1 % duty-cycle budget, enforced in code (Lab04 Ex3).
 //
 // A token bucket, from Lab4 ex4.cpp. Credit is measured in microseconds of
 // airtime. It builds up at a steady rate, up to a cap, and every packet spends

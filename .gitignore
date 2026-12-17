@@ -4,7 +4,7 @@ managed_components/
 sdkconfig
 sdkconfig.old
 
-# Never commit or submit keys or Wi-Fi credentials (SEC-05, C10)
+# Never commit or submit keys or Wi-Fi credentials
 main/secrets.h
 
 # Raw serial captures can contain anything; curated logs go in logs/<run>/

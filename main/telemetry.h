@@ -1,4 +1,4 @@
-// telemetry.h - publishes our state to the MQTT broker at 2 Hz (RT-05, MQ-01..08).
+// telemetry.h - publishes our state to the MQTT broker at 2 Hz (Brief p.4).
 #pragma once
 
 #include <stdbool.h>

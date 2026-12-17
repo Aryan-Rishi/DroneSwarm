@@ -6,7 +6,7 @@ CONFIG_IDF_TARGET="esp32"
 CONFIG_FREERTOS_HZ=1000
 
 # Task watchdog: 5 s, and a stalled subscribed task PANICS (then reboots),
-# so a hung node restores itself well inside the 15 min rule (SEC-13, SEC-17).
+# so a hung node restores itself well inside the 15 min rule (Brief p.5).
 CONFIG_ESP_TASK_WDT_EN=y
 CONFIG_ESP_TASK_WDT_INIT=y
 CONFIG_ESP_TASK_WDT_PANIC=y
@@ -17,7 +17,7 @@ CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=y
 # After a panic, reboot instead of halting in the debugger stub.
 CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
 
-# AES-CMAC for the packet tag (Phase C). Enabled now so nothing changes later.
+# AES-CMAC for the packet tag (main/cmac_psa.c).
 CONFIG_MBEDTLS_CMAC_C=y
 
 # app_main does set-up only, but Wi-Fi/NVS init needs some stack.

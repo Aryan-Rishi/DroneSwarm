@@ -1,7 +1,7 @@
 // period_monitor.h - measures how well a periodic task keeps its schedule.
 //
-// For RP-02 ("latency and jitter of periodic tasks") and RT-08 ("provide
-// evidence that the target rates are met"). Each periodic task owns one
+// For the brief's evidence (p.6: "latency and jitter of periodic tasks"; p.2:
+// evidence that the target rates are met). Each periodic task owns one
 // monitor and calls:
 //
 //     BaseType_t delayed = xTaskDelayUntil(&wake, period);

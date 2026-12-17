@@ -1,7 +1,7 @@
-// packet_json.h - a packet as the JSON message for the visualiser (MQ-03).
+// packet_json.h - a packet as the JSON message for the visualiser (Brief p.4).
 //
 // Exactly the 15 LoRa field names, in packet order. The brief does not say how
-// to write node_id and mac_tag (G8), so both forms are supported.
+// to write node_id and mac_tag, so both forms are supported.
 //
 // No RTOS or hardware calls, so it is tested on the laptop (test/test_json.c).
 #pragma once

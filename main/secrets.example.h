@@ -2,7 +2,7 @@
 //
 // secrets.h is in .gitignore and must never be committed, submitted, posted,
 // screenshotted or printed in logs (Brief p.4, Lab06 p.2). The submitted zip
-// contains only this template (CW1_Context C10).
+// contains only this template.
 //
 // Until TEAM_KEY is filled in, the node runs with its radio off and publishes
 // nothing. Until the Wi-Fi details are filled in, it has no time from NTP, so it

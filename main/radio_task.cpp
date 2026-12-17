@@ -11,7 +11,7 @@
 // looks at the level of DIO0 itself, so a missed interrupt only costs time
 // (at most RADIO_WAIT_MS), never a stuck radio.
 //
-// Every wait is at most RADIO_WAIT_MS, so the watchdog is always fed (RT-06).
+// Every wait is at most RADIO_WAIT_MS, so the watchdog is always fed.
 #include "radio_task.h"
 #include <cstdio>
 #include <cstring>
@@ -150,7 +150,7 @@ static void enter_rx()
     s_state = RX;
 }
 
-// Reset the chip and apply the class-agreed settings (CW1_Context §3.1)
+// Reset the chip and apply the class-agreed settings
 static void radio_up()
 {
     int16_t err = s_lora.begin(LORA_FREQ_MHZ, LORA_BW_KHZ, LORA_SF, LORA_CR, LORA_SYNC_WORD,
@@ -435,7 +435,7 @@ static void start_broadcast(int64_t now)
 {
     s_next_bcast_us = now + bcast_delay_us();
 
-    // Without NTP the packet would say 1970, and receivers may check its age (G3)
+    // Without NTP the packet would say 1970, and receivers may check its age
     if (!time_is_synced()) {
         s_n.no_time++;
         log_line("SKIP", "at=no_time");

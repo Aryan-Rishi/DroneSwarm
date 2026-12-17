@@ -21,7 +21,7 @@ static void physics_task(void *arg)
     phys_t p = *(const phys_t *)arg;
     phys_cmd_t cmd = { 0 };
 
-    // Stalling for 5 s panics and reboots the node (SEC-13)
+    // Stalling for 5 s panics and reboots the node (Lab06 Ex4)
     ESP_ERROR_CHECK(esp_task_wdt_add(NULL));
 
     TickType_t wake = xTaskGetTickCount();

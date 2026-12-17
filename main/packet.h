@@ -1,4 +1,4 @@
-// packet.h - the class-agreed 47-byte state packet (CW1_Context §3.2).
+// packet.h - the class-agreed 47-byte state packet (Brief p.3).
 //
 //   offset  0 version     1        17 x_mm        4 (uint32)
 //           1 flags       1        21 y_mm        4

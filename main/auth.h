@@ -1,6 +1,6 @@
 // auth.h - the packet's authentication tag: AES-128-CMAC, truncated to 4 bytes.
 //
-// The class rule (CW1_Context §3.3): the tag is the LAST four bytes of the
+// The class rule: the tag is the LAST four bytes of the
 // 16-byte CMAC, in order. Using the first four would look just as random, but
 // every other node would reject our packets.
 //

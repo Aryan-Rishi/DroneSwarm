@@ -8,7 +8,7 @@
 // The worst case is bounded. If the MQTT task is stuck in the middle of a send,
 // it holds the client's lock for up to MQTT_TIMEOUT_MS and this task waits for
 // it. Physics, the radio and the controller have higher priorities and never
-// use that lock, so they are not affected (RT-13).
+// use that lock, so they are not affected (Lab05 Ex5).
 #include "telemetry.h"
 #include <stdatomic.h>
 #include <stdio.h>
@@ -68,7 +68,7 @@ static void on_mqtt_event(void *arg, esp_event_base_t base, int32_t id, void *da
     const esp_mqtt_event_handle_t e = data;
     if (id == MQTT_EVENT_CONNECTED) {
         // The node only publishes. If it ever subscribes to anything, do it
-        // here, because a subscription does not survive a reconnection (MQ-06).
+        // here, because a subscription does not survive a reconnection (Lab05 Ex5).
         atomic_store(&s_up, true);
         log_line("MQTT", "up=1 conns=%u", atomic_fetch_add(&s_conns, 1) + 1);
     } else if (id == MQTT_EVENT_DISCONNECTED) {

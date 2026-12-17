@@ -20,7 +20,7 @@ static int failures;
 #define PHYS_HZ   50
 #define CTRL_EVERY 5                      // 10 Hz
 #define MAX_NODES 8
-#define HALF_SEP  (SW_SEPARATION_MM / 2)  // the limit of the Phase F gate
+#define HALF_SEP  (SW_SEPARATION_MM / 2)  // closer than this counts as a bad run
 
 // ---- A simulated swarm -----------------------------------------------------------
 
