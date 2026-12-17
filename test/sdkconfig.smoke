@@ -1,0 +1,12 @@
+# Overlay: smoke test of the swarm with two friends' boards. The module's public demo
+# key, and the time from the internet. The broker and visualiser are on a friend's laptop,
+# which shares its hotspot: main/secrets.h must have that network's details. The topic is
+# the class one, but only on that private broker.
+# Build:  idf.py -B build_smoke -D SDKCONFIG=build_smoke/sdkconfig -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;test/sdkconfig.smoke" build
+# If you change this file after building, delete build_smoke/sdkconfig first.
+CONFIG_CW1_LORA_FREQ_868_1=y
+CONFIG_CW1_TEAM_ID=37
+CONFIG_CW1_USE_DEMO_KEY=y
+CONFIG_CW1_BROKER_URI="mqtt://192.168.137.1:1883"
+CONFIG_CW1_MQTT_TOPIC="COMP0221/swarm/0/state"
+CONFIG_CW1_NTP_SERVER="216.239.35.0"
