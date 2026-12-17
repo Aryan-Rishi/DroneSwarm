@@ -1,0 +1,10 @@
+# Overlay: the replay attack for the group demo (Lab10 Step 4), on top of sdkconfig.demo.
+# The same attack settings as test/sdkconfig.attack, with the demo's channel, key and
+# team_id. tools/demo.sh builds it.
+CONFIG_CW1_ATTACK_BUILD=y
+CONFIG_CW1_ATTACK_INTERVAL_MS=6000
+CONFIG_CW1_ATTACK_AUTOSTART=y
+# Lab10 p.1: attacking firmware must not publish to the broker. The MQTT client refuses
+# an empty address, so it is never created: the node logs "MQTT off=1 reason=bad_config",
+# and its drone stands still in the visualiser until the normal firmware is back.
+CONFIG_CW1_BROKER_URI=""
