@@ -18,8 +18,8 @@ If `idf.py` says the project was configured with a different Python (`python` an
 
 | Profile | Command |
 |---|---|
-| Testing (default): team 20, 868.3 MHz, team key | `idf.py build` |
-| **Group demo**: the normal node and the attack node, with the demo key. Our group is team 37. Testing on 868.1 MHz, then the demo itself on 868.5 MHz | `tools/demo.sh build 37`, then `tools/demo.sh build 37 868.5` |
+| Testing (default): team 37, 868.1 MHz, team key | `idf.py build` |
+| **Group demo**: the normal node and the attack node, with the demo key. Testing as team 37 on 868.1 MHz, then the demo itself on 868.5 MHz with the team_id the demonstrator gives us | `tools/demo.sh build 37`, then `tools/demo.sh build TEAM_ID 868.5` |
 
 How to flash and run the demo builds is under Demo day.
 
@@ -45,15 +45,30 @@ The Week 10 demo (Lab10) uses two firmwares: the normal node, and the same node 
 **Before the demo**
 
 1. Fill in the lab's Wi-Fi details in `main/secrets.h`.
-2. Build both for the demo channel, 868.5 MHz, with our team_id. The demo key is always used:
+2. Build both for the demo channel, 868.5 MHz, with the team_id the demonstrator gives us (see Changing the team_id, below). For example, for team_id 5:
 
    ```bash
    source ~/.espressif/tools/activate_idf_v6.1.sh
-   tools/demo.sh build 37 868.5
+   tools/demo.sh build 5 868.5
    ```
+
+   The demo key is always used.
 
 3. `tools/demo.sh flash normal PORT` flashes the node without rebuilding it, then opens the monitor.
 4. Press Ctrl+T Ctrl+L to save the log to a file, then Ctrl+T Ctrl+R to reset the board, so that the log has its `BOOT` lines. Do this again after every flash: each monitor writes its own file, in the project folder. Ctrl+] leaves the monitor, which must be closed before the next flash.
+
+**Changing the team_id**
+
+The demonstrator chooses the team_id for the demo. It is the first number after `build`, and no file needs editing:
+
+```bash
+tools/demo.sh build TEAM_ID 868.5     # TEAM_ID: the number given, 0 to 255
+```
+
+- This rebuilds both the normal and the attack firmware, which takes about 5 minutes. Then flash again with `tools/demo.sh flash normal PORT`: a board keeps its old team_id until it is flashed.
+- Every board in the group needs the same team_id. A board with another one is ignored, and the others log its packets as `REJ` with reason `TEAM`.
+- To check it, look at the `TEAM_ID=` that `tools/demo.sh flash` prints before flashing, or at `team_id=` in the `BOOT` line of the log.
+- Do not change it in `sdkconfig.demo` or `idf.py menuconfig`. The script sets it from the command and ignores both.
 
 **What to show**
 

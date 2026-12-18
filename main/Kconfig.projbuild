@@ -3,7 +3,7 @@ menu "CW1 node"
     config CW1_TEAM_ID
         int "team_id (testing: >= 20, unique to your group; demo: 0-19 as assigned)"
         range 0 255
-        default 20
+        default 37
         help
             team_id byte in every packet. Values 0-19 are reserved for the Week 10
             demonstration and are assigned by the demonstrator (Lab10 p.1).
@@ -11,7 +11,7 @@ menu "CW1 node"
 
     choice CW1_LORA_FREQ
         prompt "LoRa channel"
-        default CW1_LORA_FREQ_868_3
+        default CW1_LORA_FREQ_868_1
         help
             Testing: 868.1 or 868.3 MHz. Demo day ONLY: 868.5 MHz (Lab10 p.1).
 
@@ -92,7 +92,7 @@ menu "CW1 node"
 
     config CW1_MQTT_TOPIC
         string "MQTT topic"
-        default "COMP0221/test/team20"
+        default "COMP0221/test/team37"
         help
             For testing: COMP0221/test/<your group>. The visualisation topic is
             COMP0221/swarm/0/state. Use it only once the JSON number format has
