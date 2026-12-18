@@ -2,28 +2,111 @@
 
 A simulated multirotor drone on a LILYGO LoRa32 v1.6.1 (ESP32 + SX1276). It runs FreeRTOS tasks under ESP-IDF 6.1.
 
-## Build, flash and monitor
+## Testing or demo: which commands?
+
+| | Testing | Demo day |
+|---|---|---|
+| Commands | `idf.py build`, then `idf.py flash monitor` | `tools/demo.sh build`, then `tools/demo.sh flash` |
+| team_id | 37 | Given by the demonstrator |
+| Channel | 868.1 MHz | 868.5 MHz |
+| Key | Our team key, from `main/secrets.h` | The module's demo key |
+| MQTT topic | `COMP0221/test/team37` | `COMP0221/swarm/0/state` |
+| Firmware | Normal node | Normal node and attack node |
+
+- Never mix the two: use the same kind of build on every board. With different keys, the boards reject each other's packets.
+- Never use `idf.py flash` for the demo: it flashes the testing build.
+- Both need `main/secrets.h`, with the Wi-Fi details filled in (see Secrets).
+- The port is `/dev/ttyACM0` in these examples. Yours may differ, for example `/dev/ttyUSB0` or `/dev/ttyACM1`. To check, run `ls /dev/ttyACM* /dev/ttyUSB*` with the board plugged in.
+
+## Testing
 
 ```bash
+# 1. Once per terminal
 source ~/.espressif/tools/activate_idf_v6.1.sh
+
+# 2. Build
 idf.py build
-idf.py -p /dev/ttyUSB0 flash monitor     # Ctrl+] quits; Ctrl+T Ctrl+L toggles logging to file
+
+# 3. Flash, and open the monitor (Ctrl+] quits; Ctrl+T Ctrl+L toggles logging to file)
+idf.py -p /dev/ttyACM0 flash monitor
 ```
 
-If you change `sdkconfig.defaults`, delete `sdkconfig` (and `build_*/sdkconfig`) so the new defaults are applied.
+After changing the code, repeat steps 2 and 3.
 
-If `idf.py` says the project was configured with a different Python (`python` and `python3`), VS Code and the terminal have both used the same build folder. Run `idf.py fullclean` and build again. It deletes only generated files.
+**Rehearsing the demo.** To practise with the demo firmwares, including the attack, build them for the test channel. This leaves the demo channel free:
 
-### Build profiles (one command each)
+```bash
+tools/demo.sh build 37                     # team 37, 868.1 MHz, demo key
+tools/demo.sh flash normal /dev/ttyACM0    # or: flash attack
+```
 
-| Profile | Command |
+`test/README.md` describes a recorded and checked rehearsal.
+
+**If the build fails or has old settings**
+
+- `idf.py` says the project was configured with a different Python (`python` and `python3`): VS Code and the terminal have both used the same build folder. Run `idf.py fullclean` and build again. It deletes only generated files.
+- The `BOOT` line shows an old team_id or channel: `sdkconfig` keeps its old values when the defaults change in `sdkconfig.defaults` or `main/Kconfig.projbuild`. Delete `sdkconfig` and build again. This also removes anything you set in `idf.py menuconfig`.
+
+## Demo day
+
+The Week 10 demo (Lab10) uses two firmwares: the normal node, and the same node with the replay attack. Both are built beforehand, so each change during the demo is only a flash.
+
+```bash
+# 1. Once per terminal
+source ~/.espressif/tools/activate_idf_v6.1.sh
+
+# 2. Build both firmwares (about 5 min). Replace TEAM_ID with the number the demonstrator gives
+tools/demo.sh build TEAM_ID 868.5
+
+# 3. Every board: flash the normal node. This also opens the monitor
+tools/demo.sh flash normal /dev/ttyACM0
+
+# 4. Attack step, on the attacker's board only
+tools/demo.sh flash attack /dev/ttyACM0
+
+# 5. After the attack, on the same board: press BOOT to stop it, then go back to normal
+tools/demo.sh flash normal /dev/ttyACM0
+```
+
+**After every flash**, press Ctrl+T Ctrl+L to save the log to a file, then Ctrl+T Ctrl+R to reset the board, so that the log has its `BOOT` lines. Each monitor writes its own file, in the project folder. Ctrl+] leaves the monitor, which must be closed before the next flash.
+
+### Changing the team_id
+
+The demonstrator chooses the team_id for the demo. It is the first number after `build`, and no file needs editing. For example, for team_id 5:
+
+```bash
+tools/demo.sh build 5 868.5
+tools/demo.sh flash normal /dev/ttyACM0
+```
+
+- A board keeps its old team_id until it is flashed again.
+- Every board in the group needs the same team_id. A board with another one is ignored, and the others log its packets as `REJ` with reason `TEAM`.
+- To check it, look at the `TEAM_ID=` that `tools/demo.sh flash` prints before flashing, or at `team_id=` in the `BOOT` line of the log.
+- Do not change it in `sdkconfig.demo` or `idf.py menuconfig`. The script sets it from the command and ignores both.
+
+### What to show
+
+| Lab10 step | Where to look |
 |---|---|
-| Testing (default): team 37, 868.1 MHz, team key | `idf.py build` |
-| **Group demo**: the normal node and the attack node, with the demo key. Testing as team 37 on 868.1 MHz, then the demo itself on 868.5 MHz with the team_id the demonstrator gives us | `tools/demo.sh build 37`, then `tools/demo.sh build TEAM_ID 868.5` |
+| 2: packets and table | `TX` with rising `seq`, `RX` from every other node, `SUM task=nbr` with `active` one less than the number of nodes. `REJ` gives the reason for each rejection |
+| 3: leader lost and replaced | The others log `GONE` and `LEADER` after 3 of the leader's broadcast intervals + 2 s: about 18 to 21 s if it broadcasts every 5 to 6 s, about 27 s if it runs our firmware. The next lowest `node_id` takes over. When it is back, `NEW ... back=1` and `LEADER` again |
+| 4: attack | See The attack, below |
 
-How to flash and run the demo builds is under Demo day.
+### The attack
 
-Firmware from before the `seqlog` partition must not be flashed onto a board that has run this version: it would start its sequence numbers from 0 again (see Freshness).
+1. The attacker, a follower, runs `tools/demo.sh flash attack /dev/ttyACM0` and starts its log as above.
+2. The replay starts by itself at boot, before NTP has set the clock, so that `ATTACK event=start` has a time in 1970. For a start with the real time, press the BOOT button once to stop it, and again to start it when everyone is watching. One captured packet is then sent again about every 6 s (`ATTACK event=tx`).
+3. After about a minute, **press BOOT to stop, and only then flash**. Only the button logs `ATTACK event=stop`, and Lab10 asks for both start and stop.
+4. `tools/demo.sh flash normal /dev/ttyACM0`, and the node rejoins.
+
+- A defender with our firmware that heard the original rejects the replay as `REPLAY`, however old it is, because the sequence number is checked before the clock. If it missed the original, or has just rebooted, the clock check decides: `SKEW` if the packet is more than 2 s old, and accepted once if it is newer. The node whose packet is replayed logs `SELF`.
+- The attack build does not publish to the broker (Lab10 p.1), so its drone stands still in the visualiser until the normal firmware is back.
+
+### Afterwards
+
+Go back to the commands under Testing, so that the demo channel stays free.
+
+## Node options
 
 All node options are under `idf.py menuconfig` → **CW1 node**:
 - team_id
@@ -38,57 +121,7 @@ All node options are under `idf.py menuconfig` → **CW1 node**:
 - forced sequence number, for the rollover test only
 - simulated neighbours, for testing with one board only
 
-## Demo day
-
-The Week 10 demo (Lab10) uses two firmwares: the normal node, and the same node with the replay attack. Each change during the demo is then only a flash.
-
-**Before the demo**
-
-1. Fill in the lab's Wi-Fi details in `main/secrets.h`.
-2. Build both for the demo channel, 868.5 MHz, with the team_id the demonstrator gives us (see Changing the team_id, below). For example, for team_id 5:
-
-   ```bash
-   source ~/.espressif/tools/activate_idf_v6.1.sh
-   tools/demo.sh build 5 868.5
-   ```
-
-   The demo key is always used.
-
-3. `tools/demo.sh flash normal PORT` flashes the node without rebuilding it, then opens the monitor.
-4. Press Ctrl+T Ctrl+L to save the log to a file, then Ctrl+T Ctrl+R to reset the board, so that the log has its `BOOT` lines. Do this again after every flash: each monitor writes its own file, in the project folder. Ctrl+] leaves the monitor, which must be closed before the next flash.
-
-**Changing the team_id**
-
-The demonstrator chooses the team_id for the demo. It is the first number after `build`, and no file needs editing:
-
-```bash
-tools/demo.sh build TEAM_ID 868.5     # TEAM_ID: the number given, 0 to 255
-```
-
-- This rebuilds both the normal and the attack firmware, which takes about 5 minutes. Then flash again with `tools/demo.sh flash normal PORT`: a board keeps its old team_id until it is flashed.
-- Every board in the group needs the same team_id. A board with another one is ignored, and the others log its packets as `REJ` with reason `TEAM`.
-- To check it, look at the `TEAM_ID=` that `tools/demo.sh flash` prints before flashing, or at `team_id=` in the `BOOT` line of the log.
-- Do not change it in `sdkconfig.demo` or `idf.py menuconfig`. The script sets it from the command and ignores both.
-
-**What to show**
-
-| Lab10 step | Where to look |
-|---|---|
-| 2: packets and table | `TX` with rising `seq`, `RX` from every other node, `SUM task=nbr` with `active` one less than the number of nodes. `REJ` gives the reason for each rejection |
-| 3: leader lost and replaced | The others log `GONE` and `LEADER` after 3 of the leader's broadcast intervals + 2 s: about 18 to 21 s if it broadcasts every 5 to 6 s, about 27 s if it runs our firmware. The next lowest `node_id` takes over. When it is back, `NEW ... back=1` and `LEADER` again |
-| 4: attack | See below |
-
-**The attack**
-
-1. The attacker, a follower, runs `tools/demo.sh flash attack PORT` and starts its log as above.
-2. The replay starts by itself at boot, before NTP has set the clock, so that `ATTACK event=start` has a time in 1970. For a start with the real time, press the BOOT button once to stop it, and again to start it when everyone is watching. One captured packet is then sent again about every 6 s (`ATTACK event=tx`).
-3. After about a minute, **press BOOT to stop, and only then flash**. Only the button logs `ATTACK event=stop`, and Lab10 asks for both start and stop.
-4. `tools/demo.sh flash normal PORT`, and the node rejoins.
-
-- A defender with our firmware that heard the original rejects the replay as `REPLAY`, however old it is, because the sequence number is checked before the clock. If it missed the original, or has just rebooted, the clock check decides: `SKEW` if the packet is more than 2 s old, and accepted once if it is newer. The node whose packet is replayed logs `SELF`.
-- The attack build does not publish to the broker (Lab10 p.1), so its drone stands still in the visualiser until the normal firmware is back.
-
-**Afterwards**, build again for testing with `tools/demo.sh build 37`, which uses 868.1 MHz. That is also the way to rehearse, and it leaves the demo channel free. `tools/demo.sh flash` prints the team_id and channel of the build it flashes. `test/README.md` describes a recorded and checked rehearsal.
+Firmware from before the `seqlog` partition must not be flashed onto a board that has run this version: it would start its sequence numbers from 0 again (see Freshness).
 
 ## Secrets
 
