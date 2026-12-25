@@ -1,6 +1,55 @@
-# COMP0221 Coursework 1 node
+# LoRa Drone Swarm
+
+Simulated drones on ESP32 LoRa boards that fly as a swarm, elect a leader and reject forged or replayed packets. Individual coursework (Coursework 1) for UCL's COMP0221 *Networking, Real-time Operating Systems and Security* module, December 2026.
+
+[Project page with the interactive demo replay](https://www.aryanrishi.com/projects/drone-swarm)
 
 A simulated multirotor drone on a LILYGO LoRa32 v1.6.1 (ESP32 + SX1276). It runs FreeRTOS tasks under ESP-IDF 6.1.
+
+<p align="center">
+  <img src="docs/media/visualiser.webp" alt="Team 37's three drones in teal fly together among team 69's in magenta in the class visualiser, then the camera turns around the swarm" width="560">
+  <br>
+  <em>Team 37 (teal: 5d30, this node 69f0, and 6000) and team 69 (magenta) in the class visualiser during testing after the Lab 10 demo, 18 Dec 2026. Screen recording at 10× speed.</em>
+</p>
+
+| **≈0.55%** | **0** | **376/376** |
+|:---:|:---:|:---:|
+| duty cycle against the 1% limit | missed 50 Hz physics deadlines in a 12-minute run, after the flash-write fix | bit flips rejected by the packet self-test that runs at every boot |
+
+## The problem
+
+Each LILYGO LoRa32 board simulates a multirotor drone, and the boards have to fly together as a swarm, talking only over LoRa. Every node broadcasts the class's agreed 47-byte packet without exceeding the 1% duty cycle of the 868 MHz band. Each packet carries an AES-128-CMAC tag under a shared key, and a receiver has to reject anything forged, damaged, from another team or replayed.
+
+On top of that, each node keeps a table of its neighbours, agrees on a leader (the lowest `node_id`), runs its physics at 50 Hz without missing a deadline, and publishes its state at 2 Hz over MQTT to the class broker, where a visualiser draws every team's drones.
+
+## Results
+
+- **Duty cycle ≈ 0.55 %** against the 1 % limit (0.53–0.55 % in every normal run).
+- **0 missed 50 Hz physics deadlines** in a 12-minute run, after the flash-write fix (see Freshness).
+- **376 of 376 bit flips rejected** by the packet self-test that runs at every boot.
+- **48-minute smoke test** (16 Dec), with two other boards through the broker and visualiser: 341 packets sent at 0.546 %, 751 received, no missed physics deadline (worst lateness 1.0 ms), 5,807 telemetry messages handed over without an error, no log lines dropped.
+- **Separately written firmware** (15 Dec): 91 of its 94 packets received and none rejected for tag, team, version, length or range.
+- **Simulated on a laptop**, four nodes in 10-minute flights: once settled with 3 % packet loss, 0 of 100 runs brought two drones closer than 3.5 m (see Swarm for the harder cases).
+
+### The Lab 10 demo, replayed
+
+At the demo on 18 Dec 2026 this node flew in team 8 with three other boards. These replays come from the MQTT recording of every board on the lab broker: a top-down view of the 100 m arena, and below it each follower's horizontal speed.
+
+**Thrash attack** (a teammate's attack firmware and logs). From 10:11:29 a forged leader, `00:00:00:00:00:01`, sends a packet with the right key and time every 5 s, jumping between (15, 15) and (85, 85) m. Every follower, this node included, takes the lowest id as leader and turns round at each jump. They bunch up in the middle: closest approach 1.4 m, 69f0 and 755c. Over the attack's last 20 s the followers' median speed was 0.3–0.5 m/s. All three are moving again about 21 s after the last forged packet. This is the known limit of the leader rule (see Neighbours and leader).
+
+![Replay of the thrash attack: the followers chase a forged leader that jumps between two corners, and their speeds collapse](docs/media/demo-thrash-attack.gif)
+
+**Leader switched off.** 5d30, the lowest id, leads; this node follows. 5d30 stops sending at 10:03:55. About 18 s later it has missed three broadcasts and is dropped, and 69f0, now the lowest id, takes the lead and flies the leader's 25 m circle at 2.0 m/s. 5d30 is back at 10:05:22 and, with the lower id, takes the lead back 4 s later.
+
+![Replay of the leader being switched off: 69f0 takes the lead, then hands it back when 5d30 returns](docs/media/demo-leader-off.gif)
+
+*Both replays at 12× speed. The interactive version is on [the project page](https://www.aryanrishi.com/projects/drone-swarm).*
+
+## Known limits
+
+- **Leadership can be hijacked.** Any node with the key can lead just by using a low `node_id`, as the thrash attack shows.
+- **The join gap.** A drone that has just booted and the swarm don't know about each other for up to 17 s: 8 s for NTP, then up to 9 s for the next broadcast.
+- **One side of the link.** In the test runs only this board's log was collected, so they don't show that the other boards accepted its packets.
 
 ## Testing or demo: which commands?
 
@@ -48,6 +97,9 @@ tools/demo.sh flash normal /dev/ttyACM0    # or: flash attack
 - The `BOOT` line shows an old team_id or channel: `sdkconfig` keeps its old values when the defaults change in `sdkconfig.defaults` or `main/Kconfig.projbuild`. Delete `sdkconfig` and build again. This also removes anything you set in `idf.py menuconfig`.
 
 ## Demo day
+
+<details>
+<summary>Building and flashing the demo firmwares, what to show, and the replay attack</summary>
 
 The Week 10 demo (Lab10) uses two firmwares: the normal node, and the same node with the replay attack. Both are built beforehand, so each change during the demo is only a flash.
 
@@ -106,7 +158,12 @@ tools/demo.sh flash normal /dev/ttyACM0
 
 Go back to the commands under Testing, so that the demo channel stays free.
 
+</details>
+
 ## Node options
+
+<details>
+<summary>Settings under <code>idf.py menuconfig</code></summary>
 
 All node options are under `idf.py menuconfig` → **CW1 node**:
 - team_id
@@ -122,6 +179,8 @@ All node options are under `idf.py menuconfig` → **CW1 node**:
 - simulated neighbours, for testing with one board only
 
 Firmware from before the `seqlog` partition must not be flashed onto a board that has run this version: it would start its sequence numbers from 0 again (see Freshness).
+
+</details>
 
 ## Secrets
 
@@ -185,6 +244,9 @@ How data passes between tasks:
 
 ## Radio
 
+<details>
+<summary>Interrupts, airtime budget and fault handling</summary>
+
 `radio_task.cpp` is the only code that touches the SX1276. It is a state machine (down, receiving, sending) that never waits more than 50 ms.
 
 - **Interrupt:** DIO0 rises when a packet has arrived or has been sent. The interrupt wakes the task and passes it the time. The task then checks the level of DIO0 itself, so a lost interrupt costs at most 50 ms.
@@ -194,7 +256,12 @@ How data passes between tasks:
 - **Airtime figures:** the exact value for 47 bytes is 46.21 ms. RadioLib's `getTimeOnAir()` rounds up to whole milliseconds, so the node prints and charges 47 ms. `air_us` in each `TX` line is measured.
 - **Faults:** if the radio does not start, the node keeps running and tries again every 5 s. If a packet is never reported as sent, the chip is reset.
 
+</details>
+
 ## Packet and tag
+
+<details>
+<summary>The 47-byte packet, its AES-128-CMAC tag and the order of the checks</summary>
 
 `packet.c` writes and reads the agreed 47-byte packet; the layout is at the top of `packet.h`. `auth.c` makes and checks its tag. Neither calls ESP-IDF, so the laptop tests run the same code.
 
@@ -220,7 +287,12 @@ How data passes between tasks:
 - **Timestamps** come from NTP. Nothing is sent before the first sync.
 - **Self-test:** at every boot, `selftest.c` runs known and broken packets through the same code on the chip, with the demo key. If it fails, the radio stays off.
 
+</details>
+
 ## Freshness
+
+<details>
+<summary>Sequence numbers in flash and the replay window</summary>
 
 A recorded packet still has a correct tag, so the tag alone does not stop a replay.
 
@@ -248,7 +320,12 @@ A recorded packet still has a correct tag, so the tag alone does not stop a repl
 - **Known limit:** a sender that loses its numbers after sending only one packet repeats that number, so one genuine packet is refused.
 - The class has not published its freshness rules, so these are our own. If it does, change `judge()` in `replay.c`.
 
+</details>
+
 ## Neighbours and leader
+
+<details>
+<summary>Neighbour table, expiry and the leader rule</summary>
 
 - **Table** (`neighbours.c`): 16 entries. Only packets that pass every check above get in. If 16 neighbours are active, a new one is ignored and counted (`full` in `SUM task=nbr`).
 - **Expiry:** a neighbour may miss two broadcasts in a row and is `GONE` at the third, after 3 × its interval + 2 s.
@@ -258,7 +335,12 @@ A recorded packet still has a correct tag, so the tag alone does not stop a repl
 - **Leader:** the lowest `node_id` among ourselves and the active neighbours, compared as a 48-bit big-endian number. A change is logged as `LEADER`.
 - **Limit of this rule:** any node with the key can become leader by using a low `node_id`.
 
+</details>
+
 ## Swarm
+
+<details>
+<summary>Leader path, flocking, prediction and simulation results</summary>
 
 `swarm.c` turns our own state and the neighbour table into a forward speed, climb and turn rate. The numbers are at the top of `swarm.h`.
 
@@ -291,7 +373,12 @@ Simulated on the laptop (`test/test_swarm.c`, 10-minute flights of 4 nodes), cou
 
 **Simulated neighbours** (`simnodes.c`, off by default, set under `idf.py menuconfig`): up to three virtual drones inside one board, to see all this work without a second one. Their packets are never transmitted or published.
 
+</details>
+
 ## Network
+
+<details>
+<summary>Wi-Fi, NTP and MQTT</summary>
 
 The node never waits for the network. Wi-Fi, NTP and MQTT start in the background, and everything else runs whether or not they work.
 
@@ -308,7 +395,12 @@ The node never waits for the network. Wi-Fi, NTP and MQTT start in the backgroun
 - **Attack build:** the demo's attack firmware has no broker address, so it publishes nothing and logs `MQTT off=1 reason=bad_config`. The replay goes out over LoRa only.
 - **MQTT client setting:** the client sends one queued message per loop and then waits for incoming data, by default for 1 s. That is too slow for 2 Hz, so `sdkconfig.defaults` shortens it to 100 ms.
 
+</details>
+
 ## Log format
+
+<details>
+<summary>Every log tag and its fields</summary>
 
 Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sync after a power-on, `unix_ms` counts from 1970; the log tools move those lines onto the real timeline.
 
@@ -352,6 +444,8 @@ Every line has the form `<unix_ms> <TAG> key=value ...`. Before the first NTP sy
 - `exec_us`: mean/max run time.
 - Since-boot totals.
 
+</details>
+
 ## Layout
 
 ```
@@ -359,9 +453,13 @@ main/      firmware
 test/      laptop unit tests (airtime budget, packet codec and tag, JSON, sequence numbers and their flash log, replay window, neighbour table, whole swarms), settings of the demo's attack build
 tools/     log analysis scripts, demo builds and rehearsal, Python packet codec, key generator
 logs/      curated run logs (logs/raw/ is git-ignored)
+docs/      README media: visualiser recording, demo replays
 ```
 
 ## Provenance
+
+<details>
+<summary>Where each file came from</summary>
 
 | File | Source | CW1 changes |
 |---|---|---|
@@ -377,3 +475,5 @@ logs/      curated run logs (logs/raw/ is git-ignored)
 | `seqstore`, `seqlog`, `replay`, `neighbours` | new, after Lab06 Ex3, Lab07 Ex2 and Lab08 Ex2 | |
 | `swarm`, `simnodes` | new; simulated neighbours after Lab08, "If you are behind" | |
 | `packet`, `packet_json`, `node`, `selftest`, `radio_task`, `period_monitor`, `logger`, `tasks`, `main.cpp`, `config.h` | new | |
+
+</details>
